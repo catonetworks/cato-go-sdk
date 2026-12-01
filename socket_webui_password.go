@@ -11,7 +11,7 @@ import (
 
 var (
 	ErrSocketPasswordUpdateUnconfirmed = errors.New("the Cato API did not confirm the password update")
-	ErrSocketPasswordUpdateEndpoint    = errors.New("Socket password updates require a valid HTTPS API endpoint")
+	ErrSocketPasswordUpdateEndpoint    = errors.New("password updates require a valid HTTPS API endpoint")
 )
 
 // SocketPasswordUpdateError carries a recognized error code or HTTP status.
@@ -32,7 +32,7 @@ func executeSocketPasswordUpdate(client *http.Client, req *http.Request, result 
 	// Rotation is non-idempotent and its input contains two passwords.
 	// Skip the generic retries, trace capture, and body logging for this operation.
 	req.GetBody = nil
-	response, err := client.Do(req)
+	response, err := client.Do(req) // #nosec G704 -- The caller configures the API endpoint. Redirects are disabled.
 	if err != nil {
 		return ErrSocketPasswordUpdateUnconfirmed
 	}
@@ -42,12 +42,15 @@ func executeSocketPasswordUpdate(client *http.Client, req *http.Request, result 
 	case http.StatusUnauthorized, http.StatusForbidden:
 		return &SocketPasswordUpdateError{StatusCode: response.StatusCode}
 	case http.StatusOK:
+		return decodeSocketPasswordUpdate(response.Body, result)
 	default:
 		return ErrSocketPasswordUpdateUnconfirmed
 	}
+}
 
+func decodeSocketPasswordUpdate(responseBody io.Reader, result any) error {
 	const maxResponseBytes = 1 << 20
-	body, err := io.ReadAll(io.LimitReader(response.Body, maxResponseBytes+1))
+	body, err := io.ReadAll(io.LimitReader(responseBody, maxResponseBytes+1))
 	if err != nil || len(body) > maxResponseBytes {
 		return ErrSocketPasswordUpdateUnconfirmed
 	}
