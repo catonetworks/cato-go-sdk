@@ -101,6 +101,11 @@ mutation policyRemotePortFwdDiscardPolicyRevision ($accountId: ID!, $remotePortF
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

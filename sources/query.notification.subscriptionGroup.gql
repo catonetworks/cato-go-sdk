@@ -12,6 +12,13 @@ query notificationSubscriptionGroup ($accountId: ID!, $subscriptionGroupRefInput
 					id
 					name
 				}
+				audit {
+					updatedTime
+					updatedBy {
+						id
+						name
+					}
+				}
 			}
 			integration {
 				webhookList {
@@ -36,6 +43,11 @@ query notificationSubscriptionGroup ($accountId: ID!, $subscriptionGroupRefInput
 							secretHeaders {
 								name
 							}
+						}
+						... on OAuth2ClientCredentialsAuth {
+							clientId
+							authUrl
+							scope
 						}
 					}
 					header {

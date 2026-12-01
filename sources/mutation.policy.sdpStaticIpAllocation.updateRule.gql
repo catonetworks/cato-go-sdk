@@ -41,6 +41,11 @@ mutation policySdpStaticIpAllocationUpdateRule ($accountId: ID!, $sdpStaticIpAll
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

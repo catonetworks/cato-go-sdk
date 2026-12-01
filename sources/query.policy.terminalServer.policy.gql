@@ -65,6 +65,11 @@ query policyTerminalServerPolicy ($accountId: ID!, $terminalServerPolicyInput: T
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

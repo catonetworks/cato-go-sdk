@@ -382,6 +382,11 @@ mutation policyWanNetworkCreatePolicyRevision ($policyCreateRevisionInput: Polic
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

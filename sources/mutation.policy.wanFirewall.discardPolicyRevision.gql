@@ -446,6 +446,11 @@ mutation policyWanFirewallDiscardPolicyRevision ($policyDiscardRevisionInput: Po
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					subPolicies {
 						policy {

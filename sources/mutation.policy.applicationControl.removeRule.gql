@@ -43,6 +43,10 @@ mutation policyApplicationControlRemoveRule ($applicationControlRemoveRuleInput:
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 								sanctionedAppsCategory {
 									id
 									name
@@ -233,6 +237,10 @@ mutation policyApplicationControlRemoveRule ($applicationControlRemoveRuleInput:
 									name
 								}
 								customCategory {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -453,6 +461,10 @@ mutation policyApplicationControlRemoveRule ($applicationControlRemoveRuleInput:
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 								sanctionedAppsCategory {
 									id
 									name
@@ -652,6 +664,11 @@ mutation policyApplicationControlRemoveRule ($applicationControlRemoveRuleInput:
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

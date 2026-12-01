@@ -137,6 +137,11 @@ mutation policyPrivateAccessPublishPolicyRevision ($accountId: ID!, $privateAcce
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

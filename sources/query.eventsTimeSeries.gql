@@ -1,5 +1,5 @@
-query eventsTimeSeries ($perSecond: Boolean, $withMissingData: Boolean, $buckets: Int!, $accountID: ID!, $timeFrame: TimeFrame!, $measures: [EventsMeasure], $dimensions: [EventsDimension], $filters: [EventsFilter!], $includeEmptyDimension: Boolean, $useDefaultSizeBucket: Boolean) {
-	eventsTimeSeries(accountID: $accountID, timeFrame: $timeFrame, measures: $measures, dimensions: $dimensions, filters: $filters, includeEmptyDimension: $includeEmptyDimension) {
+query eventsTimeSeries ($perSecond: Boolean, $withMissingData: Boolean, $buckets: Int!, $accountID: ID!, $timeFrame: TimeFrame!, $measures: [EventsMeasure], $dimensions: [EventsDimension], $filters: [EventsFilter!], $includeEmptyDimension: Boolean, $useDefaultSizeBucket: Boolean, $eventsFilter: [[EventsFilter!]!]) {
+	eventsTimeSeries(accountID: $accountID, timeFrame: $timeFrame, measures: $measures, dimensions: $dimensions, advancedFilters: $eventsFilter, includeEmptyDimension: $includeEmptyDimension, filters: $filters) {
 		id
 		from
 		to

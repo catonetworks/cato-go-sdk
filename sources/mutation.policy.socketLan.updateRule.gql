@@ -198,6 +198,9 @@ mutation policySocketLanUpdateRule ($socketLanPolicyMutationInput: SocketLanPoli
 								id
 								name
 							}
+							access {
+								action
+							}
 						}
 						site {
 							site {
@@ -309,6 +312,9 @@ mutation policySocketLanUpdateRule ($socketLanPolicyMutationInput: SocketLanPoli
 						id
 						name
 					}
+					access {
+						action
+					}
 				}
 				revision {
 					id
@@ -317,6 +323,11 @@ mutation policySocketLanUpdateRule ($socketLanPolicyMutationInput: SocketLanPoli
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

@@ -419,6 +419,11 @@ mutation policyWanFirewallAddRule ($wanFirewallAddRuleInput: WanFirewallAddRuleI
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

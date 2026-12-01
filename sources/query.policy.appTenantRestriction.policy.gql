@@ -131,6 +131,11 @@ query appTenantRestrictionPolicy ($accountId: ID!, $appTenantRestrictionPolicyIn
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

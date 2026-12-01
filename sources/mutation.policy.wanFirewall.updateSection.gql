@@ -32,6 +32,11 @@ mutation policyWanFirewallUpdateSection ($policyUpdateSectionInput: PolicyUpdate
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

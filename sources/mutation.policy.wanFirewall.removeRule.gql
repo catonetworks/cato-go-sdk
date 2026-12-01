@@ -419,6 +419,11 @@ mutation policyWanFirewallRemoveRule ($wanFirewallRemoveRuleInput: WanFirewallRe
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

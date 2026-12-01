@@ -1,5 +1,5 @@
-query events ($limit: Int, $from: Int, $accountID: ID!, $timeFrame: TimeFrame!, $measures: [EventsMeasure], $dimensions: [EventsDimension], $filters: [EventsFilter!], $sort: [EventsSort!], $eventsPostAggFilter: [EventsPostAggFilter!], $includeEmptyDimension: Boolean) {
-	events(accountID: $accountID, timeFrame: $timeFrame, measures: $measures, dimensions: $dimensions, filters: $filters, postAggFilters: $eventsPostAggFilter, sort: $sort, includeEmptyDimension: $includeEmptyDimension) {
+query events ($limit: Int, $from: Int, $accountID: ID!, $timeFrame: TimeFrame!, $measures: [EventsMeasure], $dimensions: [EventsDimension], $filters: [EventsFilter!], $sort: [EventsSort!], $eventsPostAggFilter: [EventsPostAggFilter!], $includeEmptyDimension: Boolean, $eventsFilter: [[EventsFilter!]!]) {
+	events(accountID: $accountID, timeFrame: $timeFrame, measures: $measures, dimensions: $dimensions, advancedFilters: $eventsFilter, postAggFilters: $eventsPostAggFilter, sort: $sort, includeEmptyDimension: $includeEmptyDimension, filters: $filters) {
 		id
 		from
 		to

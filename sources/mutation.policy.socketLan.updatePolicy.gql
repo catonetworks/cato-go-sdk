@@ -203,6 +203,9 @@ mutation policySocketLanUpdatePolicy ($socketLanPolicyMutationInput: SocketLanPo
 									id
 									name
 								}
+								access {
+									action
+								}
 							}
 							site {
 								site {
@@ -314,6 +317,9 @@ mutation policySocketLanUpdatePolicy ($socketLanPolicyMutationInput: SocketLanPo
 							id
 							name
 						}
+						access {
+							action
+						}
 					}
 					sections {
 						audit {
@@ -344,6 +350,11 @@ mutation policySocketLanUpdatePolicy ($socketLanPolicyMutationInput: SocketLanPo
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					subPolicies {
 						policy {
@@ -358,6 +369,12 @@ mutation policySocketLanUpdatePolicy ($socketLanPolicyMutationInput: SocketLanPo
 							}
 						}
 						properties
+						access {
+							action
+						}
+					}
+					access {
+						action
 					}
 				}
 				status

@@ -113,6 +113,11 @@ mutation policyPrivateAccessRemoveRule ($accountId: ID!, $privateAccessPolicyMut
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

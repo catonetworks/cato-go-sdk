@@ -32,6 +32,11 @@ mutation policyApplicationControlUpdateSection ($policyUpdateSectionInput: Polic
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

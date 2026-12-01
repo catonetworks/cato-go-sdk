@@ -40,6 +40,13 @@ mutation licensingUpdateLicenseForManagedAccount ($accountId: ID!, $updateLicens
 						}
 						allocatedBandwidth
 					}
+					appConnectors {
+						appConnectorPooledBandwidthLicenseAppConnector: appConnector {
+							id
+							name
+						}
+						allocatedBandwidth
+					}
 					accounts {
 						accountPartnerPooledBandwidthLicenseAccount: account {
 							id

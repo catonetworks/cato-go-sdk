@@ -390,6 +390,11 @@ mutation mutationPolicyInternetFirewallDiscardPolicyRevision ($accountId: ID!, $
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					subPolicies {
 						policy {

@@ -13,6 +13,13 @@ mutation notificationCreateSubscriptionGroup ($accountId: ID!, $createSubscripti
 						id
 						name
 					}
+					audit {
+						updatedTime
+						updatedBy {
+							id
+							name
+						}
+					}
 				}
 				integration {
 					webhookList {
@@ -37,6 +44,11 @@ mutation notificationCreateSubscriptionGroup ($accountId: ID!, $createSubscripti
 								secretHeaders {
 									name
 								}
+							}
+							... on OAuth2ClientCredentialsAuth {
+								clientId
+								authUrl
+								scope
 							}
 						}
 						header {

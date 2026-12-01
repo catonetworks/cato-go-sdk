@@ -32,6 +32,11 @@ mutation policyRemotePortFwdAddSection ($policyAddSectionInput: PolicyAddSection
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

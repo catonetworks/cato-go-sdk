@@ -100,6 +100,11 @@ query remotePortFwdPolicy ($accountId: ID!, $remotePortFwdPolicyInput: RemotePor
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

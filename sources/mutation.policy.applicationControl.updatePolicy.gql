@@ -45,6 +45,10 @@ mutation policyApplicationControlUpdatePolicy ($applicationControlPolicyUpdateIn
 										id
 										name
 									}
+									group {
+										id
+										name
+									}
 									sanctionedAppsCategory {
 										id
 										name
@@ -235,6 +239,10 @@ mutation policyApplicationControlUpdatePolicy ($applicationControlPolicyUpdateIn
 										name
 									}
 									customCategory {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -452,6 +460,10 @@ mutation policyApplicationControlUpdatePolicy ($applicationControlPolicyUpdateIn
 										name
 									}
 									customCategory {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -676,6 +688,11 @@ mutation policyApplicationControlUpdatePolicy ($applicationControlPolicyUpdateIn
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					additionalAttributes {
 						dataControlEnabled

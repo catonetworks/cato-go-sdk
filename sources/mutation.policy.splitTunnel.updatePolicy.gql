@@ -94,6 +94,11 @@ mutation policySplitTunnelUpdatePolicy ($accountId: ID!, $splitTunnelPolicyMutat
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

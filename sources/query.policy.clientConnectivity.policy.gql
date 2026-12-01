@@ -85,6 +85,11 @@ query policyClientConnectivityPolicy ($accountId: ID!, $clientConnectivityPolicy
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

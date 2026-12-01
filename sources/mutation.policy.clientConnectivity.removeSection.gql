@@ -32,6 +32,11 @@ mutation policyClientConnectivityRemoveSection ($accountId: ID!, $clientConnecti
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

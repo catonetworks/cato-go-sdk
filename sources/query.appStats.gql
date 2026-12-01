@@ -1,5 +1,5 @@
-query appStats ($limit: Int, $from: Int, $accountID: ID!, $timeFrame: TimeFrame!, $measures: [Measure], $dimensions: [Dimension], $filters: [AppStatsFilter!], $sort: [AppStatsSort!], $appStatsPostAggFilter: [AppStatsPostAggFilter!], $includeEmptyDimension: Boolean) {
-	appStats(accountID: $accountID, timeFrame: $timeFrame, measures: $measures, dimensions: $dimensions, filters: $filters, postAggFilters: $appStatsPostAggFilter, sort: $sort, includeEmptyDimension: $includeEmptyDimension) {
+query appStats ($limit: Int, $from: Int, $accountID: ID!, $timeFrame: TimeFrame!, $measures: [Measure], $dimensions: [Dimension], $filters: [AppStatsFilter!], $sort: [AppStatsSort!], $appStatsPostAggFilter: [AppStatsPostAggFilter!], $includeEmptyDimension: Boolean, $appStatsFilter: [[AppStatsFilter!]!]) {
+	appStats(accountID: $accountID, timeFrame: $timeFrame, measures: $measures, dimensions: $dimensions, advancedFilters: $appStatsFilter, postAggFilters: $appStatsPostAggFilter, sort: $sort, includeEmptyDimension: $includeEmptyDimension, filters: $filters) {
 		id
 		from
 		to

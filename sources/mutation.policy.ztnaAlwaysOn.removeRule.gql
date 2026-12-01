@@ -57,6 +57,11 @@ mutation policyZtnaAlwaysOnRemoveRule ($accountId: ID!, $ztnaAlwaysOnPolicyMutat
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

@@ -32,6 +32,11 @@ mutation policySdpStaticIpAllocationRemoveSection ($accountId: ID!, $policyRemov
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

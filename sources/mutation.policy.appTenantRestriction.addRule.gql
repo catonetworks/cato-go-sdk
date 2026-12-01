@@ -108,6 +108,11 @@ mutation policyAppTenantRestrictionAddRule ($appTenantRestrictionAddRuleInput: A
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

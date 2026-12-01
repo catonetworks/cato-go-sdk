@@ -65,6 +65,11 @@ mutation policySdpStaticIpAllocationPublishPolicyRevision ($accountId: ID!, $pol
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

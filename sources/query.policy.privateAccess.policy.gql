@@ -136,6 +136,11 @@ query policyReadPrivateAccessPolicy ($accountID: ID!, $privateAccessPolicyInput:
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

@@ -108,6 +108,11 @@ mutation policyAppTenantRestrictionRemoveRule ($appTenantRestrictionRemoveRuleIn
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

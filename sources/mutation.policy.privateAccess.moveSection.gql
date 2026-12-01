@@ -32,6 +32,11 @@ mutation policyPrivateAccessMoveSection ($accountId: ID!, $privateAccessPolicyMu
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

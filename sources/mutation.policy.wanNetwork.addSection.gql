@@ -32,6 +32,11 @@ mutation policyWanNetworkAddSection ($policyAddSectionInput: PolicyAddSectionInp
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

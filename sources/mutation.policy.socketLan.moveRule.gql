@@ -198,6 +198,9 @@ mutation policySocketLanMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, $a
 								id
 								name
 							}
+							access {
+								action
+							}
 						}
 						site {
 							site {
@@ -309,6 +312,9 @@ mutation policySocketLanMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, $a
 						id
 						name
 					}
+					access {
+						action
+					}
 				}
 				revision {
 					id
@@ -317,6 +323,11 @@ mutation policySocketLanMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, $a
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

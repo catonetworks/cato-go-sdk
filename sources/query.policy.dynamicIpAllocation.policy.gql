@@ -82,6 +82,11 @@ query policyDynamicIpAllocationPolicy ($accountId: ID!, $dynamicIpAllocationPoli
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

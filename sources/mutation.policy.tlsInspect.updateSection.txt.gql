@@ -32,6 +32,11 @@ mutation policyTlsInspectUpdateSection ($policyUpdateSectionInput: PolicyUpdateS
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}
