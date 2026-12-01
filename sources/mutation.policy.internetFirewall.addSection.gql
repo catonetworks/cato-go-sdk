@@ -32,6 +32,11 @@ mutation policyInternetFirewallAddSection ($internetFirewallPolicyMutationInput:
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

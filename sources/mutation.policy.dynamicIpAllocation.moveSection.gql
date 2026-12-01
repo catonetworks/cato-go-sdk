@@ -32,6 +32,11 @@ mutation policyDynamicIpAllocationMoveSection ($accountId: ID!, $dynamicIpAlloca
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

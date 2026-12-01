@@ -33,20 +33,21 @@ type Query {
   admin(accountId: ID!, adminID: ID!): GetAdminPayload @ga
   admins(accountID: ID!, limit: Int = 50, from: Int = 0, search: String = "", sort: [SortInput], adminIDs: [ID!]): AdminsResult @ga
   aiSecurity(accountId: ID!): AiSecurityQueries
-  appStats(accountID: ID!, timeFrame: TimeFrame!, measures: [Measure], dimensions: [Dimension], filters: [AppStatsFilter!], postAggFilters: [AppStatsPostAggFilter!], sort: [AppStatsSort!], includeEmptyDimension: Boolean): AppStats @ga
-  appStatsTimeSeries(accountID: ID!, timeFrame: TimeFrame!, measures: [Measure], dimensions: [Dimension], filters: [AppStatsFilter!], includeEmptyDimension: Boolean): AppStatsTimeSeries @ga
+  appStats(accountID: ID!, timeFrame: TimeFrame!, measures: [Measure], dimensions: [Dimension], filters: [AppStatsFilter!] @deprecated(reason: "Use advancedFilters instead. A single group in advancedFilters is equivalent to filters."), advancedFilters: [[AppStatsFilter!]!], postAggFilters: [AppStatsPostAggFilter!], sort: [AppStatsSort!], includeEmptyDimension: Boolean): AppStats @ga
+  appStatsTimeSeries(accountID: ID!, timeFrame: TimeFrame!, measures: [Measure], dimensions: [Dimension], filters: [AppStatsFilter!] @deprecated(reason: "Use advancedFilters instead. A single group in advancedFilters is equivalent to filters."), advancedFilters: [[AppStatsFilter!]!], includeEmptyDimension: Boolean): AppStatsTimeSeries @ga
   auditFeed(accountIDs: [ID!], ids: [ID!] @deprecated(reason: "by accountIDs"), timeFrame: TimeFrame!, filters: [AuditFieldFilterInput!], marker: String): AuditFeed @ga
   businessPlatform(accountId: ID!): BusinessPlatformQueries @rollout
   catalogs(accountId: ID!): CatalogQueries
   connectivitySnapshots(accountId: ID!): ConnectivitySnapshotsQueries! @rollout
   container(accountId: ID!): ContainerQueries
+  copilot(accountId: ID!): CopilotQueries
   customAppData(accountId: ID!): CustomAppDataQueries!
   devices(accountId: ID!): DevicesQueries! @beta
   enterpriseDirectory(accountId: ID!): EnterpriseDirectoryQueries
   entityLookup(accountID: ID!, type: EntityType!, limit: Int = 50, from: Int = 0, parent: EntityInput, search: String = "", entityIDs: [ID!], sort: [SortInput], filters: [LookupFilterInput], helperFields: [String!]): EntityLookupResult! @ga
-  events(accountID: ID!, timeFrame: TimeFrame!, measures: [EventsMeasure], dimensions: [EventsDimension], filters: [EventsFilter!], postAggFilters: [EventsPostAggFilter!], sort: [EventsSort!], includeEmptyDimension: Boolean): Events @ga
+  events(accountID: ID!, timeFrame: TimeFrame!, measures: [EventsMeasure], dimensions: [EventsDimension], filters: [EventsFilter!] @deprecated(reason: "Use advancedFilters instead. A single group in advancedFilters is equivalent to filters."), advancedFilters: [[EventsFilter!]!], postAggFilters: [EventsPostAggFilter!], sort: [EventsSort!], includeEmptyDimension: Boolean): Events @ga
   eventsFeed(accountIDs: [ID!], filters: [EventFeedFieldFilterInput!], marker: String): EventsFeedData @ga
-  eventsTimeSeries(accountID: ID!, timeFrame: TimeFrame!, measures: [EventsMeasure], dimensions: [EventsDimension], filters: [EventsFilter!], includeEmptyDimension: Boolean): EventsTimeSeries @ga
+  eventsTimeSeries(accountID: ID!, timeFrame: TimeFrame!, measures: [EventsMeasure], dimensions: [EventsDimension], filters: [EventsFilter!] @deprecated(reason: "Use advancedFilters instead. A single group in advancedFilters is equivalent to filters."), advancedFilters: [[EventsFilter!]!], includeEmptyDimension: Boolean): EventsTimeSeries @ga
   externalAccess(accountId: ID!): ExternalAccessQueries!
   financialDocuments(accountId: ID!): FinancialDocumentQueries @rollout
   groups(accountId: ID!): GroupsQueries
@@ -63,11 +64,12 @@ type Query {
   rateLimit: RateLimit @beta
   rateLimitEstimate(query: String!, variables: Map, operationName: String): RateLimitEstimate @beta
   rbac(accountId: ID!): RBACQueries!
+  reporting(accountId: ID!): ReportingQueries
   sandbox(accountId: ID!): SandboxQueries @rollout
   servicePrincipalAdmin(accountId: ID!, adminID: ID!): GetServicePrincipalAdminPayload @ga
   site(accountId: ID!): SiteQueries!
-  socketPortMetrics(accountID: ID!, timeFrame: TimeFrame!, measures: [SocketPortMetricsMeasure], dimensions: [SocketPortMetricsDimension], filters: [SocketPortMetricsFilter!], postAggFilters: [SocketPortMetricsPostAggFilter!], sort: [SocketPortMetricsSort!]): SocketPortMetrics @ga
-  socketPortMetricsTimeSeries(accountID: ID!, timeFrame: TimeFrame!, measures: [SocketPortMetricsMeasure], dimensions: [SocketPortMetricsDimension], filters: [SocketPortMetricsFilter!]): SocketPortMetricsTimeSeries @ga
+  socketPortMetrics(accountID: ID!, timeFrame: TimeFrame!, measures: [SocketPortMetricsMeasure], dimensions: [SocketPortMetricsDimension], filters: [SocketPortMetricsFilter!] @deprecated(reason: "Use advancedFilters instead. A single group in advancedFilters is equivalent to filters."), advancedFilters: [[SocketPortMetricsFilter!]!], postAggFilters: [SocketPortMetricsPostAggFilter!], sort: [SocketPortMetricsSort!]): SocketPortMetrics @ga
+  socketPortMetricsTimeSeries(accountID: ID!, timeFrame: TimeFrame!, measures: [SocketPortMetricsMeasure], dimensions: [SocketPortMetricsDimension], filters: [SocketPortMetricsFilter!] @deprecated(reason: "Use advancedFilters instead. A single group in advancedFilters is equivalent to filters."), advancedFilters: [[SocketPortMetricsFilter!]!]): SocketPortMetricsTimeSeries @ga
   subDomains(accountID: ID!, managedAccount: Boolean): [SubDomain!]! @ga
   user(accountId: ID!): UserQueries!
   xdr(accountID: ID!): XDR!
@@ -81,6 +83,7 @@ type Mutation {
   admin(accountId: ID!): AdminMutations!
   businessPlatform(accountId: ID!): BusinessPlatformMutations @rollout
   container(accountId: ID!): ContainerMutations
+  copilot(accountId: ID!): CopilotMutations
   customAppData(accountId: ID!): CustomAppDataMutations!
   encryptKeytabFile(accountId: ID!, input: EncryptKeytabFileInput!): EncryptKeytabFilePayload! @beta
   enterpriseDirectory(accountId: ID!): EnterpriseDirectoryMutations
@@ -96,6 +99,7 @@ type Mutation {
   posture(accountId: ID!): PostureMutations!
   privateApplication(accountId: ID!): AccessPrivateApplicationMutations @rollout
   rbac(accountId: ID!): RBACMutations!
+  reporting(accountId: ID!): ReportingMutations
   sandbox(accountId: ID!): SandboxMutations @rollout
   site(accountId: ID!): SiteMutations!
   sites(accountId: ID!): SiteMutations! @deprecated(reason: "in favor of site")
@@ -148,7 +152,7 @@ type AccessPrivateApplicationQueries {
 }
 
 type AccessQueries {
-  remoteAccessEligibility: AccessRemoteAccessEligibility @rollout @beta
+  remoteAccessEligibility: AccessRemoteAccessEligibility @ga
 }
 
 """ Remote access eligibility for an account. """
@@ -160,7 +164,7 @@ type AccessRemoteAccessEligibility {
 
 """ Remote access eligibility mutations. """
 type AccessRemoteAccessEligibilityMutations {
-  setEligibilityList(input: AccessRemoteAccessSetEligibilityListInput!): AccessRemoteAccessSetEligibilityListPayload @rollout @beta
+  setEligibilityList(input: AccessRemoteAccessSetEligibilityListInput!): AccessRemoteAccessSetEligibilityListPayload @ga
 }
 
 """ A user or user group selected for remote access eligibility. """
@@ -241,10 +245,18 @@ type AccountOperationsTimelineEvent implements AccountOperationsTimelineBase {
   created: Time!
   description: String!
   eventIds: [String!]!
+  eventsData: [AccountOperationsTimelineEventData!]!
   id: ID!
   muted: Boolean!
   type: AccountOperationsTimelineType!
   validated: Time!
+}
+
+type AccountOperationsTimelineEventData {
+  createdDate: Time!
+  description: String!
+  eventId: String!
+  title: String!
 }
 
 """ A reference identifying the Account object. ID: Unique Account Identifier, Name: The Account Name """
@@ -263,6 +275,58 @@ type AccountSnapshot {
   sites(siteIDs: [ID!], ids: [Int!] @deprecated(reason: "by siteIDs")): [SiteSnapshot!]
   timestamp: DateTime
   users(userIDs: [ID!], ids: [Int!] @deprecated(reason: "by userIDs")): [UserSnapshot!]
+}
+
+type AdaptiveThreatPreventionPolicy implements IPolicy {
+  audit: PolicyAudit
+  enabled: Boolean!
+  revision: PolicyRevision
+  rules: [AdaptiveThreatPreventionRulePayload!]!
+  sections: [PolicySectionPayload!]!
+}
+
+type AdaptiveThreatPreventionPolicyMutationPayload implements IPolicyMutationPayload {
+  errors: [PolicyMutationError!]!
+  policy: AdaptiveThreatPreventionPolicy
+  status: PolicyMutationStatus!
+}
+
+type AdaptiveThreatPreventionPolicyMutations {
+  createPolicyRevision(input: PolicyCreateRevisionInput!): AdaptiveThreatPreventionPolicyMutationPayload! @beta
+  discardPolicyRevision(input: PolicyDiscardRevisionInput): AdaptiveThreatPreventionPolicyMutationPayload! @beta
+  publishPolicyRevision(input: PolicyPublishRevisionInput): AdaptiveThreatPreventionPolicyMutationPayload! @beta
+  updatePolicy(input: AdaptiveThreatPreventionPolicyUpdateInput!): AdaptiveThreatPreventionPolicyMutationPayload! @beta
+  updateRule(input: AdaptiveThreatPreventionUpdateRuleInput!): AdaptiveThreatPreventionRuleMutationPayload! @beta
+}
+
+type AdaptiveThreatPreventionPolicyQueries {
+  policy(input: AdaptiveThreatPreventionPolicyInput): AdaptiveThreatPreventionPolicy! @beta
+  revisions: PolicyRevisionsPayload @beta
+}
+
+type AdaptiveThreatPreventionRule implements IPolicyRule {
+  description: String!
+  enabled: Boolean!
+  id: ID!
+  index: Int!
+  name: String!
+  section: PolicySectionInfo!
+  tracking: PolicyTracking!
+  type: AdaptiveThreatPreventionRuleType!
+}
+
+type AdaptiveThreatPreventionRuleMutationPayload implements IPolicyRuleMutationPayload {
+  errors: [PolicyMutationError!]!
+  revision: PolicyRevision
+  rule: AdaptiveThreatPreventionRulePayload
+  status: PolicyMutationStatus!
+}
+
+type AdaptiveThreatPreventionRulePayload implements IPolicyRulePayload {
+  audit: PolicyElementAudit!
+  metadata: PolicyElementMetadata
+  properties: [PolicyElementPropertiesEnum!]!
+  rule: AdaptiveThreatPreventionRule!
 }
 
 type AddAdminPayload {
@@ -289,6 +353,7 @@ type AddCloudInterconnectSitePayload {
   siteId: ID!
 }
 
+""" Result of adding a custom application. """
 type AddCustomApplicationPayload {
   customApplication: CustomApplication!
 }
@@ -358,6 +423,7 @@ type AddStaticHostPayload {
   hostId: ID!
 }
 
+""" The comment added to the story. """
 type AddStoryCommentPayload {
   comment: StoryComment!
 }
@@ -557,6 +623,7 @@ type AiSecurityAppsQueries {
   invocation(input: AiSecurityAppsInvocationInput!): AiSecurityAppsInvocation @beta
 }
 
+""" The AI security attributes of an application. """
 type AiSecurityAttributes {
   dataUsagePolicy: AiSecurityDataUsagePolicy
   risk: AiSecurityRisk
@@ -572,6 +639,7 @@ type AiSecurityDataProfileRef implements ObjectRef {
   name: String!
 }
 
+""" The vendor's policy on the use of customer data, for example to train AI models. """
 type AiSecurityDataUsagePolicy {
   description: String
   reference: String
@@ -621,6 +689,7 @@ type AllowlistRuleRef implements ObjectRef {
   name: String!
 }
 
+""" The verdict, severity, and threat details recorded for a story. """
 type AnalystFeedback {
   additionalInfo: String
   severity: SeverityEnum
@@ -629,10 +698,12 @@ type AnalystFeedback {
   verdict: StoryVerdictEnum
 }
 
+""" The story after the analyst feedback was saved. """
 type AnalystFeedbackPayload {
   story: Story
 }
 
+""" The threat type and response guidance recorded in the analyst feedback. """
 type AnalystFeedbackThreatType {
   details: String
   name: String
@@ -795,12 +866,14 @@ type AntiMalwareFileHashRule implements IPolicyRule {
 
 type AntiMalwareFileHashRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
+  revision: PolicyRevision
   rule: AntiMalwareFileHashRulePayload
   status: PolicyMutationStatus!
 }
 
 type AntiMalwareFileHashRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
+  metadata: PolicyElementMetadata
   properties: [PolicyElementPropertiesEnum!]!
   rule: AntiMalwareFileHashRule!
 }
@@ -880,7 +953,7 @@ type AppTenantRestrictionPolicyMutations {
 
 type AppTenantRestrictionPolicyQueries {
   policy(input: AppTenantRestrictionPolicyInput): AppTenantRestrictionPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type AppTenantRestrictionRule implements IPolicyRule {
@@ -980,7 +1053,8 @@ type ApplicationControlApplication {
   application: ApplicationRef
   applicationType: [ApplicationType!]!
   customApp: CustomApplicationRef
-  customCategory: CustomCategoryRef
+  customCategory: CustomCategoryRef @deprecated(reason: "Use an advanced group instead.")
+  group: GroupRef
   sanctionedAppsCategory: SanctionedAppsCategoryRef
 }
 
@@ -1140,7 +1214,7 @@ type ApplicationControlPolicyMutations {
 
 type ApplicationControlPolicyQueries {
   policy(input: ApplicationControlPolicyInput): ApplicationControlPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 """ Application risk """
@@ -1253,6 +1327,7 @@ type AtpLicense implements License {
   status: LicenseStatus!
 }
 
+""" Audit feed details returned by the API. """
 type AuditFeed {
   accounts: [AuditFeedAccountRecords]
   fetchedCount: Int!
@@ -1284,6 +1359,7 @@ type AuditRecord {
   time: DateTime
 }
 
+""" Information about the most recent update to an object. """
 type AuditingMetadata {
   updatedBy: ActorRef!
   updatedTime: DateTime!
@@ -1548,6 +1624,11 @@ type CasbLicense implements License {
   status: LicenseStatus!
 }
 
+"""
+An application of the Cato application catalog, with its vendor information, security and
+compliance attributes, and traffic identifiers. The account's risk score, sanctioned status, and
+category overrides are applied.
+"""
 type CatalogApplication {
   activity: [CatalogApplicationActivity!]!
   aiSecurity: AiSecurityAttributes
@@ -1581,12 +1662,20 @@ type CatalogApplication {
   website: Url
 }
 
+"""
+An action that a user can do in an application, for example login, upload, or share. Use
+activities to control what users do in an application, for example in application control rules.
+"""
 type CatalogApplicationActivity {
   fields: [CatalogApplicationActivityField!]!
   id: ID!
   name: String!
 }
 
+"""
+A field of an application activity, for example the file name of an upload. Use activity fields
+to set conditions on an activity, for example in application control rules.
+"""
 type CatalogApplicationActivityField {
   id: ID!
   name: String!
@@ -1594,6 +1683,7 @@ type CatalogApplicationActivityField {
   possibleValues: [String!]!
 }
 
+""" The compliance standards and regulations that the application supports. """
 type CatalogApplicationComplianceAttributes {
   c5Attestation: CatalogApplicationAttribute
   cjis: CatalogApplicationAttribute
@@ -1631,33 +1721,39 @@ type CatalogApplicationComplianceAttributes {
   trustArcPrivacy: CatalogApplicationAttribute
 }
 
+""" A content type of the Cato application catalog, for example a file type. """
 type CatalogApplicationContentType {
   id: ID!
   name: String!
 }
 
+""" A group of related content types of the Cato application catalog. """
 type CatalogApplicationContentTypeGroup {
   contentType: [CatalogApplicationContentType!]!
   id: ID!
   name: String!
 }
 
+""" A page of content type groups. """
 type CatalogApplicationContentTypeGroupListPayload {
   contentTypeGroup: [CatalogApplicationContentTypeGroup!]!
   pageInfo: PageInfo!
 }
 
+""" The identity and access management features of the application. """
 type CatalogApplicationIdentityAccessManagementAttributes {
   accessControlEnforcement: CatalogApplicationAttribute
   ipBasedAccessRestrictions: CatalogApplicationAttribute
   samlAuthentication: CatalogApplicationAttribute
 }
 
+""" A page of catalog applications. """
 type CatalogApplicationListPayload {
   application: [CatalogApplication!]!
   pageInfo: PageInfo!
 }
 
+""" The security features and data-handling policies of the application. """
 type CatalogApplicationSecurityAttributes {
   auditTrail: CatalogApplicationAttribute!
   dataDeletionPolicy: CatalogApplicationDataDeletionPolicy
@@ -1811,6 +1907,7 @@ type CellularInterface {
   simSlotId: Int
 }
 
+""" Client Connectivity policy information for a specific revision """
 type ClientConnectivityPolicy implements IPolicy {
   audit: PolicyAudit
   enabled: Boolean!
@@ -1819,12 +1916,14 @@ type ClientConnectivityPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Client Connectivity policy information provided in the API response """
 type ClientConnectivityPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: ClientConnectivityPolicy
   status: PolicyMutationStatus!
 }
 
+""" The Client Connectivity Policy information returned to the caller in the API response. """
 type ClientConnectivityPolicyMutations {
   addRule(input: ClientConnectivityAddRuleInput!): ClientConnectivityRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -1840,11 +1939,13 @@ type ClientConnectivityPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Read Client Connectivity policy configuration and revisions. """
 type ClientConnectivityPolicyQueries {
   policy(input: ClientConnectivityPolicyInput): ClientConnectivityPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" A rule in the Client Connectivity policy. """
 type ClientConnectivityRule implements IPolicyRule {
   action: ClientConnectivityActionEnum!
   confidenceLevel: ClientConnectivityConfidenceLevelEnum!
@@ -1862,6 +1963,7 @@ type ClientConnectivityRule implements IPolicyRule {
   sourceRange: [ClientConnectivitySourceRange!]!
 }
 
+""" Client Connectivity information returned when creating rules with the mutation API """
 type ClientConnectivityRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -1869,6 +1971,7 @@ type ClientConnectivityRuleMutationPayload implements IPolicyRuleMutationPayload
   status: PolicyMutationStatus!
 }
 
+""" Client Connectivity policy information for a specific revision """
 type ClientConnectivityRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -1876,13 +1979,13 @@ type ClientConnectivityRulePayload implements IPolicyRulePayload {
   rule: ClientConnectivityRule!
 }
 
-""" Users or user groups that the policy will apply on """
+""" Users or user groups that the rule applies to. """
 type ClientConnectivitySource {
   user: [UserRef!]!
   usersGroup: [UsersGroupRef!]!
 }
 
-""" Public ISP IP Range for source matching """
+""" Public ISP IP Range for source matching. """
 type ClientConnectivitySourceRange {
   globalIpRange: GlobalIpRangeRef!
 }
@@ -1979,10 +2082,43 @@ type ContainerSyncDataAudit {
   lastSynced: DateTime!
 }
 
+""" Notification destinations for container synchronization failures. """
 type ContainerSyncDataNotification {
   mailingList: [SubscriptionMailingListRef!]!
   subscriptionGroup: [SubscriptionGroupRef!]!
   webhook: [SubscriptionWebhookRef!]!
+}
+
+""" The AI setting for requests in CMA. User permissions still apply. """
+type CopilotAccountAgentScope {
+  enabled: Boolean!
+}
+
+""" The AI setting for requests in CMA. User permissions still apply. """
+type CopilotAiAgentModePayload {
+  enabled: Boolean!
+}
+
+""" AI mutations. """
+type CopilotMutations {
+  updateAccountAgentScope(input: CopilotUpdateAccountAgentScopeInput!): CopilotUpdateAccountAgentScopePayload @beta
+  updateAiAgentMode(input: CopilotUpdateAiAgentModeInput!): CopilotUpdateAiAgentModePayload @beta
+}
+
+""" AI queries. """
+type CopilotQueries {
+  aiAgentMode: CopilotAiAgentModePayload @beta
+  getAccountAgentScope: CopilotAccountAgentScope @beta
+}
+
+""" The AI setting after the update. """
+type CopilotUpdateAccountAgentScopePayload {
+  enabled: Boolean!
+}
+
+""" The AI setting after the update. """
+type CopilotUpdateAiAgentModePayload {
+  aiAgentMode: CopilotAiAgentModePayload!
 }
 
 """ A reference identifying the Country object. ID: Unique Country Identifier, Name: The Country Name """
@@ -2005,6 +2141,7 @@ type CreateFqdnContainerFromListPayload {
   container: FqdnContainer!
 }
 
+""" FQDN container created from a URL. """
 type CreateFqdnContainerFromUrlPayload {
   container: FqdnContainer!
 }
@@ -2028,6 +2165,7 @@ type CreateIpAddressRangeContainerFromListPayload {
   container: IpAddressRangeContainer!
 }
 
+""" IP address range container created from a URL. """
 type CreateIpAddressRangeContainerFromUrlPayload {
   container: IpAddressRangeContainer!
 }
@@ -2073,17 +2211,23 @@ type CreateWifiSsidPayload {
   wifiSsid: WifiSsid!
 }
 
+""" Mutations that add, update, and delete the account's custom applications. """
 type CustomAppDataMutations {
   addCustomApplication(input: AddCustomApplicationInput!): AddCustomApplicationPayload @rollout @beta
   deleteCustomApplication(input: DeleteCustomApplicationInput!): DeleteCustomApplicationPayload @rollout @beta
   updateCustomApplication(input: UpdateCustomApplicationInput!): UpdateCustomApplicationPayload @rollout @beta
 }
 
+""" Queries for the account's custom applications. """
 type CustomAppDataQueries {
   customApplication(input: CustomApplicationRefInput!): CustomApplication @rollout @beta
   customApplicationList(input: CustomApplicationListInput!): CustomApplicationListPayload @rollout @beta
 }
 
+"""
+An application that the account defines by traffic criteria. Traffic that matches any of the
+criteria is identified as this application.
+"""
 type CustomApplication {
   category: [ApplicationCategoryRef!]!
   criteria: [CustomApplicationCriteria!]!
@@ -2092,6 +2236,10 @@ type CustomApplication {
   name: String!
 }
 
+"""
+A traffic criterion of a custom application. Traffic matches the criterion only if it matches all
+the fields that are set.
+"""
 type CustomApplicationCriteria {
   destination: CustomApplicationDestination
   port: [Port!]!
@@ -2099,18 +2247,25 @@ type CustomApplicationCriteria {
   protocol: IpProtocol!
 }
 
+"""
+The destinations of a custom application criterion. Traffic must match any specified domain or
+FQDN and must also match any specified destination IP address, subnet, or IP range. An omitted
+or empty hostname or IP group does not restrict matching.
+"""
 type CustomApplicationDestination {
   destinationIp: CustomApplicationIp
   domain: [CustomDomain!]!
   fqdn: [Fqdn!]!
 }
 
+""" The destination IP addresses of a custom application criterion. """
 type CustomApplicationIp {
   ip: [IPAddress!]!
   ipRange: [IpAddressRange!]!
   subnet: [NetworkSubnet!]!
 }
 
+""" A page of custom applications. """
 type CustomApplicationListPayload {
   items: [CustomApplication!]!
   paging: PageInfo!
@@ -2174,6 +2329,7 @@ type DataQuery {
   measures: [MeasuresParameters!]!
 }
 
+""" Date value details returned by the API. """
 type DateValue {
   date: DateTime
 }
@@ -2220,10 +2376,12 @@ type DeleteBgpPeerBulkPayload {
   bgpPeer: [BgpPeer!]!
 }
 
+""" Container data returned after a container is deleted. """
 type DeleteContainerPayload {
   container: Container!
 }
 
+""" Result of deleting a custom application. """
 type DeleteCustomApplicationPayload {
   customApplication: CustomApplication!
 }
@@ -2260,6 +2418,7 @@ type DeleteStaticHostBulkPayload {
   host: [SiteStaticHost!]!
 }
 
+""" The comment removed from the story. """
 type DeleteStoryCommentPayload {
   comment: StoryComment!
 }
@@ -2297,6 +2456,7 @@ type DeviceAttributeCatalogPayload {
   pageInfo: PageInfo!
 }
 
+""" Device category, type, model, manufacturer, operating-system, and version matching criteria. """
 type DeviceAttributes {
   category: [String!]!
   manufacturer: [String!]!
@@ -2530,6 +2690,7 @@ type DownloadIpAddressRangeContainerFilePayload {
   name: String!
 }
 
+""" Dynamic IP Allocation policy information for a specific revision """
 type DynamicIpAllocationPolicy implements IPolicy {
   audit: PolicyAudit
   enabled: Boolean!
@@ -2538,12 +2699,14 @@ type DynamicIpAllocationPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Dynamic IP Allocation policy information provided in the API response """
 type DynamicIpAllocationPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: DynamicIpAllocationPolicy
   status: PolicyMutationStatus!
 }
 
+""" The Dynamic IP Allocation Policy information returned to the caller in the API response. """
 type DynamicIpAllocationPolicyMutations {
   addRule(input: DynamicIpAllocationAddRuleInput!): DynamicIpAllocationRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -2559,15 +2722,18 @@ type DynamicIpAllocationPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Read Dynamic IP Allocation policy configuration and revisions. """
 type DynamicIpAllocationPolicyQueries {
   policy(input: DynamicIpAllocationPolicyInput): DynamicIpAllocationPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" A global IP range from which an address can be allocated dynamically. """
 type DynamicIpAllocationRange {
   globalIpRange: GlobalIpRangeRef!
 }
 
+""" A rule in the Dynamic IP Allocation policy. """
 type DynamicIpAllocationRule implements IPolicyRule {
   country: [CountryRef!]!
   description: String!
@@ -2582,6 +2748,7 @@ type DynamicIpAllocationRule implements IPolicyRule {
   source: DynamicIpAllocationSource!
 }
 
+""" Dynamic IP Allocation information returned when creating rules with the mutation API """
 type DynamicIpAllocationRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -2589,6 +2756,7 @@ type DynamicIpAllocationRuleMutationPayload implements IPolicyRuleMutationPayloa
   status: PolicyMutationStatus!
 }
 
+""" Dynamic IP Allocation policy information for a specific revision """
 type DynamicIpAllocationRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -2596,6 +2764,7 @@ type DynamicIpAllocationRulePayload implements IPolicyRulePayload {
   rule: DynamicIpAllocationRule!
 }
 
+""" Users and user groups eligible for dynamic IP allocation. """
 type DynamicIpAllocationSource {
   user: [UserRef!]!
   usersGroup: [UsersGroupRef!]!
@@ -2670,6 +2839,7 @@ type EnterpriseDirectoryUpdateLocationPayload {
   location: Location!
 }
 
+""" Entity details returned by the API. """
 type Entity {
   id: ID!
   name: String
@@ -2798,6 +2968,7 @@ type ExternalAccessMutations {
   cancelPartnerAccess(input: CancelPartnerAccessInput!): CancelPartnerAccessPayload @beta
   resolveIncomingAccessRequest(input: ResolveIncomingAccessRequestInput!): ResolveIncomingAccessRequestPayload @beta
   revokePartnerAccess(input: RevokePartnerAccessInput!): RevokePartnerAccessPayload @beta
+  updatePartnerAccessRequest(input: ExternalAccessUpdatePartnerAccessRequestInput!): ExternalAccessUpdatePartnerAccessRequestPayload @beta
 }
 
 type ExternalAccessQueries {
@@ -2820,6 +2991,11 @@ type ExternalAccessRequest {
   requestedDate: DateTime!
   roles: [RBACRole!]!
   status: AccessRequestStatus!
+}
+
+""" Persisted partner access request after a successful update. """
+type ExternalAccessUpdatePartnerAccessRequestPayload {
+  invitation: ExternalAccessRequest!
 }
 
 """
@@ -3205,7 +3381,9 @@ type HardwareManagementQueries {
 }
 
 type HardwareMutations {
+  moveSocketsToAccount(input: MoveSocketsToAccountInput!): MoveSocketsToAccountPayload @beta
   updateHwShipping(input: UpdateHwShippingInput!): HardwarePayload @beta
+  updateSettings(input: HardwareShippingSettingsUpdateSettingsInput!): HardwareShippingSettingsUpdateSettingsPayload @beta
 }
 
 type HardwarePayload {
@@ -3215,7 +3393,21 @@ type HardwarePayload {
 
 type HardwareQueries {
   countHardwareByStatus: StatusCount @beta
+  estimateShippingCost(input: HardwareEstimateShippingCostInput!): ShippingCostPayload @beta
   hardware(input: HardwareSearchInput): HardwarePayload @beta
+  shippingSettings: HardwareShippingSettings @beta
+}
+
+type HardwareShippingSettings {
+  allowEditing: HardwareShippingEnablement!
+  incotermRestrictionIncludeSelf: Boolean!
+  parentRestrictedIncoterm: [Incoterms!]!
+  restrictedIncoterm: [Incoterms!]!
+  shippingCostVisibility: HardwareShippingEnablement!
+}
+
+type HardwareShippingSettingsUpdateSettingsPayload {
+  settings: HardwareShippingSettings!
 }
 
 type HardwareValidation {
@@ -3266,6 +3458,7 @@ type IlmmDetails {
   contacts: [IlmmContact!]
   ispDetails: IlmmIspDetails
   linkDetails: IlmmLinkDetails
+  linkDetailsList: [IlmmLinkDetails!]
 }
 
 type IlmmIspDetails {
@@ -3571,7 +3764,7 @@ type InternetFirewallPolicyMutations {
 type InternetFirewallPolicyQueries {
   policy(input: InternetFirewallPolicyInput): InternetFirewallPolicy! @beta
   policyList(input: InternetFirewallPolicyListInput! = {sort:{name:{direction:ASC,priority:1},policyLevel:{direction:ASC,priority:2}},paging:{limit:100,from:0}}): InternetFirewallPolicyListPayload! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type InternetFirewallPolicyRef implements ObjectRef & PolicyRef {
@@ -3623,6 +3816,7 @@ type InternetFirewallRuleException {
   source: InternetFirewallSource!
 }
 
+""" Internet firewall information returned when creating rules with the mutation API """
 type InternetFirewallRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -3679,6 +3873,7 @@ type InvalidGroupMemberTypeInScope {
   type: GroupMemberRefType!
 }
 
+""" Investigation status, managed service ticket, and latest comments for a story. """
 type InvestigationDetails {
   investigationStatus: String
   lastManagedComment: StoryComment
@@ -4199,6 +4394,16 @@ type Mitre {
   name: String
 }
 
+type MoveSocketResult {
+  error: String
+  moved: Boolean!
+  socketId: ID!
+}
+
+type MoveSocketsToAccountPayload {
+  items: [MoveSocketResult!]!
+}
+
 """ Cato Advanced Threat Prevention - Bandwidth service license details """
 type MspAtpBandwidthLicense implements License & QuantifiableLicense {
   description: String
@@ -4397,15 +4602,15 @@ type NetworkConfigDhcpDeleteRelayGroupPayload {
 
 """ DHCP write operations for the account. """
 type NetworkConfigDhcpMutations {
-  createOption(input: NetworkConfigDhcpCreateOptionInput!): NetworkConfigDhcpCreateOptionPayload @rollout @beta
-  createRelayGroup(input: NetworkConfigDhcpCreateRelayGroupInput!): NetworkConfigDhcpCreateRelayGroupPayload @rollout @beta
-  deleteOption(input: NetworkConfigDhcpDeleteOptionInput!): NetworkConfigDhcpDeleteOptionPayload @rollout @beta
-  deleteRelayGroup(input: NetworkConfigDhcpDeleteRelayGroupInput!): NetworkConfigDhcpDeleteRelayGroupPayload @rollout @beta
-  setOption(input: NetworkConfigDhcpSetOptionInput!): NetworkConfigDhcpSetOptionPayload @rollout @beta
-  setRelayGroup(input: NetworkConfigDhcpSetRelayGroupInput!): NetworkConfigDhcpSetRelayGroupPayload @rollout @beta
-  updateOption(input: NetworkConfigDhcpUpdateOptionInput!): NetworkConfigDhcpUpdateOptionPayload @rollout @beta
-  updateRelayGroup(input: NetworkConfigDhcpUpdateRelayGroupInput!): NetworkConfigDhcpUpdateRelayGroupPayload @rollout @beta
-  updateSettings(input: NetworkConfigDhcpUpdateSettingsInput!): NetworkConfigDhcpUpdateSettingsPayload @rollout @beta
+  createOption(input: NetworkConfigDhcpCreateOptionInput!): NetworkConfigDhcpCreateOptionPayload
+  createRelayGroup(input: NetworkConfigDhcpCreateRelayGroupInput!): NetworkConfigDhcpCreateRelayGroupPayload
+  deleteOption(input: NetworkConfigDhcpDeleteOptionInput!): NetworkConfigDhcpDeleteOptionPayload
+  deleteRelayGroup(input: NetworkConfigDhcpDeleteRelayGroupInput!): NetworkConfigDhcpDeleteRelayGroupPayload
+  setOption(input: NetworkConfigDhcpSetOptionInput!): NetworkConfigDhcpSetOptionPayload
+  setRelayGroup(input: NetworkConfigDhcpSetRelayGroupInput!): NetworkConfigDhcpSetRelayGroupPayload
+  updateOption(input: NetworkConfigDhcpUpdateOptionInput!): NetworkConfigDhcpUpdateOptionPayload
+  updateRelayGroup(input: NetworkConfigDhcpUpdateRelayGroupInput!): NetworkConfigDhcpUpdateRelayGroupPayload
+  updateSettings(input: NetworkConfigDhcpUpdateSettingsInput!): NetworkConfigDhcpUpdateSettingsPayload
 }
 
 """ A single DHCP option (a code/value pair advertised to DHCP clients). """
@@ -4431,11 +4636,11 @@ type NetworkConfigDhcpProfileRef implements ObjectRef {
 
 """ DHCP read operations for the account. """
 type NetworkConfigDhcpQueries {
-  option(input: NetworkConfigDhcpOptionRefInput!): NetworkConfigDhcpOption @rollout @beta
-  optionList(input: NetworkConfigDhcpOptionListInput! = {sort:{tag:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDhcpOptionListPayload @rollout @beta
-  relayGroup(input: NetworkConfigDhcpRelayGroupRefInput!): NetworkConfigDhcpRelayGroup @rollout @beta
-  relayGroupList(input: NetworkConfigDhcpRelayGroupListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDhcpRelayGroupListPayload @rollout @beta
-  settings: NetworkConfigDhcpSettings @rollout @beta
+  option(input: NetworkConfigDhcpOptionRefInput!): NetworkConfigDhcpOption
+  optionList(input: NetworkConfigDhcpOptionListInput! = {sort:{tag:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDhcpOptionListPayload
+  relayGroup(input: NetworkConfigDhcpRelayGroupRefInput!): NetworkConfigDhcpRelayGroup
+  relayGroupList(input: NetworkConfigDhcpRelayGroupListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDhcpRelayGroupListPayload
+  settings: NetworkConfigDhcpSettings
 }
 
 """ DHCP relay configuration for the account. """
@@ -4540,31 +4745,31 @@ type NetworkConfigDnsForwardingRuleListPayload {
 
 """ DNS write operations for the account. """
 type NetworkConfigDnsMutations {
-  createForwardingRule(input: NetworkConfigDnsCreateForwardingRuleInput!): NetworkConfigDnsCreateForwardingRulePayload @rollout @beta
+  createForwardingRule(input: NetworkConfigDnsCreateForwardingRuleInput!): NetworkConfigDnsCreateForwardingRulePayload
   createServerSet(input: NetworkConfigDnsCreateServerSetInput!): NetworkConfigDnsCreateServerSetPayload @rollout @beta
   createSuffixSet(input: NetworkConfigDnsCreateSuffixSetInput!): NetworkConfigDnsCreateSuffixSetPayload @rollout @beta
-  deleteForwardingRule(input: NetworkConfigDnsDeleteForwardingRuleInput!): NetworkConfigDnsDeleteForwardingRulePayload @rollout @beta
+  deleteForwardingRule(input: NetworkConfigDnsDeleteForwardingRuleInput!): NetworkConfigDnsDeleteForwardingRulePayload
   deleteServerSet(input: NetworkConfigDnsDeleteServerSetInput!): NetworkConfigDnsDeleteServerSetPayload @rollout @beta
   deleteSuffixSet(input: NetworkConfigDnsDeleteSuffixSetInput!): NetworkConfigDnsDeleteSuffixSetPayload @rollout @beta
-  removeSiteSettings(input: NetworkConfigDnsRemoveSiteSettingsInput!): NetworkConfigDnsRemoveSiteSettingsPayload @rollout @beta
-  setForwardingRule(input: NetworkConfigDnsSetForwardingRuleInput!): NetworkConfigDnsSetForwardingRulePayload @rollout @beta
+  removeSiteSettings(input: NetworkConfigDnsRemoveSiteSettingsInput!): NetworkConfigDnsRemoveSiteSettingsPayload
+  setForwardingRule(input: NetworkConfigDnsSetForwardingRuleInput!): NetworkConfigDnsSetForwardingRulePayload
   setServerSet(input: NetworkConfigDnsSetServerSetInput!): NetworkConfigDnsSetServerSetPayload @rollout @beta
   setSuffixSet(input: NetworkConfigDnsSetSuffixSetInput!): NetworkConfigDnsSetSuffixSetPayload @rollout @beta
-  updateForwardingRule(input: NetworkConfigDnsUpdateForwardingRuleInput!): NetworkConfigDnsUpdateForwardingRulePayload @rollout @beta
+  updateForwardingRule(input: NetworkConfigDnsUpdateForwardingRuleInput!): NetworkConfigDnsUpdateForwardingRulePayload
   updateServerSet(input: NetworkConfigDnsUpdateServerSetInput!): NetworkConfigDnsUpdateServerSetPayload @rollout @beta
-  updateSettings(input: NetworkConfigDnsUpdateSettingsInput!): NetworkConfigDnsUpdateSettingsPayload @rollout @beta
-  updateSiteSettings(input: NetworkConfigDnsUpdateSiteSettingsInput!): NetworkConfigDnsUpdateSiteSettingsPayload @rollout @beta
+  updateSettings(input: NetworkConfigDnsUpdateSettingsInput!): NetworkConfigDnsUpdateSettingsPayload
+  updateSiteSettings(input: NetworkConfigDnsUpdateSiteSettingsInput!): NetworkConfigDnsUpdateSiteSettingsPayload
   updateSuffixSet(input: NetworkConfigDnsUpdateSuffixSetInput!): NetworkConfigDnsUpdateSuffixSetPayload @rollout @beta
 }
 
 """ DNS read operations for the account. """
 type NetworkConfigDnsQueries {
-  forwardingRule(input: NetworkConfigDnsForwardingRuleRefInput!): NetworkConfigDnsForwardingRule @rollout @beta
-  forwardingRuleList(input: NetworkConfigDnsForwardingRuleListInput! = {sort:{domain:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDnsForwardingRuleListPayload @rollout @beta
+  forwardingRule(input: NetworkConfigDnsForwardingRuleRefInput!): NetworkConfigDnsForwardingRule
+  forwardingRuleList(input: NetworkConfigDnsForwardingRuleListInput! = {sort:{domain:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDnsForwardingRuleListPayload
   serverSet(input: NetworkConfigDnsServerSetRefInput!): NetworkConfigDnsServerSet @rollout @beta
   serverSetList(input: NetworkConfigDnsServerSetListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDnsServerSetListPayload @rollout @beta
-  settings: NetworkConfigDnsSettings @rollout @beta
-  siteSettings(site: SiteRefInput!): NetworkConfigDnsSiteSettings @rollout @beta
+  settings: NetworkConfigDnsSettings
+  siteSettings(site: SiteRefInput!): NetworkConfigDnsSiteSettings
   suffixSet(input: NetworkConfigDnsSuffixSetRefInput!): NetworkConfigDnsSuffixSet @rollout @beta
   suffixSetList(input: NetworkConfigDnsSuffixSetListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigDnsSuffixSetListPayload @rollout @beta
 }
@@ -4672,20 +4877,222 @@ type NetworkConfigDnsUpdateSuffixSetPayload {
 
 """ Network-configuration write operations. """
 type NetworkConfigMutations {
-  dhcp: NetworkConfigDhcpMutations!
-  dns: NetworkConfigDnsMutations!
+  dhcp: NetworkConfigDhcpMutations! @ga
+  dns: NetworkConfigDnsMutations! @ga
+  snmp: NetworkConfigSnmpMutations! @ga
+  socketWebUi: NetworkConfigSocketWebUiMutations!
 }
 
 """ Network-configuration read operations. """
 type NetworkConfigQueries {
-  dhcp: NetworkConfigDhcpQueries!
-  dns: NetworkConfigDnsQueries!
+  dhcp: NetworkConfigDhcpQueries! @ga
+  dns: NetworkConfigDnsQueries! @ga
+  snmp: NetworkConfigSnmpQueries! @ga
+  socketWebUi: NetworkConfigSocketWebUiQueries!
+}
+
+""" Result of creating several SNMP profiles. """
+type NetworkConfigSnmpCreateProfileListPayload {
+  snmpProfile: [NetworkConfigSnmpProfile!]!
+}
+
+""" Result of creating one SNMP profile. """
+type NetworkConfigSnmpCreateProfilePayload {
+  snmpProfile: NetworkConfigSnmpProfile!
+}
+
+""" Result of deleting several SNMP profiles. """
+type NetworkConfigSnmpDeleteProfileListPayload {
+  snmpProfile: [NetworkConfigSnmpProfile!]!
+}
+
+""" Result of deleting one SNMP profile. """
+type NetworkConfigSnmpDeleteProfilePayload {
+  snmpProfile: NetworkConfigSnmpProfile!
+}
+
+""" SNMP write operations for the account. """
+type NetworkConfigSnmpMutations {
+  createProfile(input: NetworkConfigSnmpCreateProfileInput!): NetworkConfigSnmpCreateProfilePayload @rollout @beta
+  createProfileList(input: NetworkConfigSnmpCreateProfileListInput!): NetworkConfigSnmpCreateProfileListPayload @rollout @beta
+  deleteProfile(input: NetworkConfigSnmpDeleteProfileInput!): NetworkConfigSnmpDeleteProfilePayload @rollout @beta
+  deleteProfileList(input: NetworkConfigSnmpDeleteProfileListInput!): NetworkConfigSnmpDeleteProfileListPayload @rollout @beta
+  removeSiteSettings(input: NetworkConfigSnmpRemoveSiteSettingsInput!): NetworkConfigSnmpRemoveSiteSettingsPayload @rollout @beta
+  removeSiteSettingsList(input: NetworkConfigSnmpRemoveSiteSettingsListInput!): NetworkConfigSnmpRemoveSiteSettingsListPayload @rollout @beta
+  setProfileList(input: NetworkConfigSnmpSetProfileListInput!): NetworkConfigSnmpSetProfileListPayload @rollout @beta
+  setSiteSettingsList(input: NetworkConfigSnmpSetSiteSettingsListInput!): NetworkConfigSnmpSetSiteSettingsListPayload @rollout @beta
+  updateProfile(input: NetworkConfigSnmpUpdateProfileInput!): NetworkConfigSnmpUpdateProfilePayload @rollout @beta
+  updateProfileList(input: NetworkConfigSnmpUpdateProfileListInput!): NetworkConfigSnmpUpdateProfileListPayload @rollout @beta
+  updateSiteSettings(input: NetworkConfigSnmpUpdateSiteSettingsInput!): NetworkConfigSnmpUpdateSiteSettingsPayload @rollout @beta
+  updateSiteSettingsList(input: NetworkConfigSnmpUpdateSiteSettingsListInput!): NetworkConfigSnmpUpdateSiteSettingsListPayload @rollout @beta
+}
+
+""" An account-level SNMPv3 identity the Socket agent serves. allows one per account. No passphrase field exists on this type. """
+type NetworkConfigSnmpProfile {
+  audit: AuditingMetadata
+  authProtocol: NetworkConfigSnmpAuthProtocol!
+  description: String
+  id: ID!
+  name: String!
+  privacyProtocol: NetworkConfigSnmpPrivacyProtocol!
+  securityLevel: NetworkConfigSnmpSecurityLevel!
+  username: String!
+}
+
+""" Response payload for the SNMP profiles list. """
+type NetworkConfigSnmpProfileListPayload {
+  items: [NetworkConfigSnmpProfile!]!
+  paging: PageInfo!
 }
 
 """ A reference to an existing SNMP profile. """
 type NetworkConfigSnmpProfileRef implements ObjectRef {
   id: ID!
   name: String!
+}
+
+""" SNMP read operations for the account. """
+type NetworkConfigSnmpQueries {
+  profile(input: NetworkConfigSnmpProfileRefInput!): NetworkConfigSnmpProfile @rollout @beta
+  profileList(input: NetworkConfigSnmpProfileListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigSnmpProfileListPayload @rollout @beta
+  siteSettings(input: SiteRefInput!): NetworkConfigSnmpSiteSettings @rollout @beta
+  siteSettingsList(input: NetworkConfigSnmpSiteSettingsListInput! = {sort:{site:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigSnmpSiteSettingsListPayload @rollout @beta
+}
+
+""" Result of removing the SNMP settings from several sites. """
+type NetworkConfigSnmpRemoveSiteSettingsListPayload {
+  siteSettings: [NetworkConfigSnmpSiteSettings!]!
+}
+
+""" Result of removing the SNMP settings from one site. """
+type NetworkConfigSnmpRemoveSiteSettingsPayload {
+  siteSettings: NetworkConfigSnmpSiteSettings!
+}
+
+""" Result of replacing the SNMP profile collection. """
+type NetworkConfigSnmpSetProfileListPayload {
+  snmpProfile: [NetworkConfigSnmpProfile!]!
+}
+
+""" Result of replacing the per-site SNMP settings collection. """
+type NetworkConfigSnmpSetSiteSettingsListPayload {
+  siteSettings: [NetworkConfigSnmpSiteSettings!]!
+}
+
+""" The SNMP settings of a single site: the one profile it applies, and whether the agent serves SNMP there. """
+type NetworkConfigSnmpSiteSettings {
+  audit: AuditingMetadata
+  enabled: Boolean!
+  profile: NetworkConfigSnmpProfileRef!
+  site: SiteRef!
+}
+
+""" Response payload for the per-site SNMP settings list. """
+type NetworkConfigSnmpSiteSettingsListPayload {
+  items: [NetworkConfigSnmpSiteSettings!]!
+  paging: PageInfo!
+}
+
+""" Result of updating several SNMP profiles. """
+type NetworkConfigSnmpUpdateProfileListPayload {
+  snmpProfile: [NetworkConfigSnmpProfile!]!
+}
+
+""" Result of updating one SNMP profile. """
+type NetworkConfigSnmpUpdateProfilePayload {
+  snmpProfile: NetworkConfigSnmpProfile!
+}
+
+""" Result of applying SNMP settings to several sites. """
+type NetworkConfigSnmpUpdateSiteSettingsListPayload {
+  siteSettings: [NetworkConfigSnmpSiteSettings!]!
+}
+
+""" Result of applying SNMP settings to one site. """
+type NetworkConfigSnmpUpdateSiteSettingsPayload {
+  siteSettings: NetworkConfigSnmpSiteSettings!
+}
+
+""" Account-level Socket WebUI LAN access settings. """
+type NetworkConfigSocketWebUiLanAccess {
+  blockAccess: Boolean!
+  siteOverrideList(input: NetworkConfigSocketWebUiLanAccessSiteOverrideListInput! = {sort:{siteName:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigSocketWebUiLanAccessSiteOverrideListPayload
+}
+
+""" CIDR range allowed to access the Socket WebUI. """
+type NetworkConfigSocketWebUiLanAccessAllowedSourceCidr {
+  description: String
+  value: NetworkSubnet!
+}
+
+""" Individual IP address allowed to access the Socket WebUI. """
+type NetworkConfigSocketWebUiLanAccessAllowedSourceIp {
+  description: String
+  value: IPAddress!
+}
+
+""" Inclusive IP range allowed to access the Socket WebUI. """
+type NetworkConfigSocketWebUiLanAccessAllowedSourceIpRange {
+  description: String
+  value: IpAddressRange!
+}
+
+""" LAN sources that are allowed to access the Socket WebUI. """
+type NetworkConfigSocketWebUiLanAccessAllowedSources {
+  cidr: [NetworkConfigSocketWebUiLanAccessAllowedSourceCidr!]!
+  ip: [NetworkConfigSocketWebUiLanAccessAllowedSourceIp!]!
+  ipRange: [NetworkConfigSocketWebUiLanAccessAllowedSourceIpRange!]!
+}
+
+""" Site-specific Socket WebUI LAN access override. """
+type NetworkConfigSocketWebUiLanAccessSiteOverride {
+  allowedSources: NetworkConfigSocketWebUiLanAccessAllowedSources!
+  blockAccess: Boolean!
+  site: SiteRef!
+}
+
+""" Payload returned when reading site-specific Socket WebUI LAN access overrides. """
+type NetworkConfigSocketWebUiLanAccessSiteOverrideListPayload {
+  items: [NetworkConfigSocketWebUiLanAccessSiteOverride!]!
+  paging: PageInfo!
+}
+
+""" Socket WebUI write operations for the account. """
+type NetworkConfigSocketWebUiMutations {
+  updateLanAccess(input: NetworkConfigSocketWebUiUpdateLanAccessInput!): NetworkConfigSocketWebUiUpdateLanAccessPayload @rollout @beta
+  updatePassword(input: NetworkConfigSocketWebUiUpdatePasswordInput!): NetworkConfigSocketWebUiUpdatePasswordPayload @rollout @beta
+}
+
+""" Password status for a Socket WebUI administrator password. """
+type NetworkConfigSocketWebUiPasswordStatus {
+  expiresAt: DateTime
+  lastUpdated: DateTime
+  passwordStatus: NetworkConfigSocketWebUiPasswordState!
+  socket: SocketRef!
+  socketConnectivityStatus: NetworkConfigSocketWebUiSocketConnectivityStatus
+}
+
+""" Paged Socket password-status results. """
+type NetworkConfigSocketWebUiPasswordStatusListPayload {
+  items: [NetworkConfigSocketWebUiPasswordStatus!]!
+  paging: PageInfo!
+}
+
+""" Socket WebUI read operations for the account. """
+type NetworkConfigSocketWebUiQueries {
+  lanAccess: NetworkConfigSocketWebUiLanAccess @rollout @beta
+  passwordStatus(input: NetworkConfigSocketWebUiPasswordStatusInput!): NetworkConfigSocketWebUiPasswordStatus @rollout @beta
+  passwordStatusList(input: NetworkConfigSocketWebUiPasswordStatusListInput! = {sort:{socketId:{direction:ASC,priority:1},socketName:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigSocketWebUiPasswordStatusListPayload @rollout @beta
+}
+
+""" Response payload for updating the account-level Socket WebUI LAN access settings. """
+type NetworkConfigSocketWebUiUpdateLanAccessPayload {
+  lanAccess: NetworkConfigSocketWebUiLanAccess!
+}
+
+""" Response payload for a successful Socket WebUI password update. """
+type NetworkConfigSocketWebUiUpdatePasswordPayload {
+  passwordStatus: NetworkConfigSocketWebUiPasswordStatus!
 }
 
 """ A reference identifying the NetworkInterface object. ID: Unique NetworkInterface Identifier, Name: The NetworkInterface Name """
@@ -4769,6 +5176,7 @@ type NetworkXDRIncident implements MergedIncident {
   hostIp: String
   id: ID!
   ilmmDetails: IlmmDetails
+  ilmmOnboardingStatus: IlmmOnboardingStatus
   indication: String!
   isp: String
   lastSignal: DateTime!
@@ -4838,6 +5246,17 @@ type NotificationSubscriptionQueries {
   subscriptionGroupList: SubscriptionGroupListPayload!
 }
 
+"""
+OAuth 2.0 client credentials authentication.
+The client secret is never returned.
+"""
+type OAuth2ClientCredentialsAuth implements AuthInterface {
+  authType: AuthType!
+  authUrl: Url!
+  clientId: String!
+  scope: String
+}
+
 type ObjectMutations {
   createGlobalIpRangeBulk(input: [CreateGlobalIpRangeInput!]!): CreateGlobalIpRangeBulkPayload @beta
   deleteGlobalIpRangeBulk(input: [GlobalIpRangeRefInput!]!): DeleteGlobalIpRangeBulkPayload @beta
@@ -4855,10 +5274,12 @@ type OsDetails {
   osVersion: String
 }
 
+""" Pagination information for a list of results. """
 type PageInfo {
   total: Int!
 }
 
+""" The requested page boundaries and the total number of matching stories. """
 type Paging {
   from: Int!
   limit: Int!
@@ -4899,6 +5320,7 @@ type PlatformVersions {
   versions: [String!]!
 }
 
+""" Publication details for a policy or policy revision. """
 type PolicyAudit {
   publishedBy: String!
   publishedTime: DateTime!
@@ -4917,6 +5339,7 @@ type PolicyCustomTimeframe {
   to: DateTime!
 }
 
+""" Creation and last-update audit metadata for a policy element. """
 type PolicyElementAudit {
   updatedBy: String!
   updatedTime: DateTime!
@@ -4935,84 +5358,28 @@ type PolicyElementMetadata {
 }
 
 """
-The `PolicyMutationError` enum defines various error messages related to policy publishing in the policy platform service.
-
-## Policy Errors
-
-### `ConcurrentPolicyPublish`
-- **Error Message:** "Another policy is currently publishing"
-
-### `PolicyRevisionMismatch`
-- **Error Message:** "Revision is not owned by the admin"
-
-### `PolicyRevisionNotFound`
-- **Error Message:** "Revision was not found"
-
-### `PolicyInvalidEntity`
-- **Error Message:** "Invalid entity"
-
-### `DuplicateRuleName`
-- **Error Message:** "Rule with the same name already exists"
-
-### `DuplicateSectionName`
-- **Error Message:** "Section with the same name already exists"
-
-### `PolicyFailure`
-- **Error Message:** "Can’t publish policy due to an internal error. Please try again in a few minutes"
-
-
-## Rule Errors
-
-### `ruleIsLocked`
-- **Error Message:** "Rule is locked by another revision"
-
-### `ruleWasRemoved`
-- **Error Message:** "Rule was already removed"
-
-### `ruleNotExist`
-- **Error Message:** "Rule does not exist"
-
-### `ruleSectionNotExist`
-- **Error Message:** "Section does not exist"
-
-### `ruleSectionIsLocked`
-- **Error Message:** "Section is locked by another revision"
-
-### `rulePositionInvalid`
-- **Error Message:** "Rule position is invalid"
-
-### `ruleNameIsEmpty`
-- **Error Message:** "Rule name can't be empty"
-
-### `ruleNameAlreadyExists`
-- **Error Message:** "Rule with the same name already exists"
-
-### `ruleSystemModification`
-- **Error Message:** "Can't modify a system rule"
-
-### `ruleSystemMove`
-- **Error Message:** "Can't add a rule above the system rules"
-
-### `ruleHasInvalidEntity`
-- **Error Message:** "Rule has an invalid entity"
-
-### `failedValidatingRule`
-- **Error Message:** "Something went wrong, couldn't validate rule"
-
-
-## Section Errors
-
-### `sectionIsLocked`
-- **Error Message:** "Section is locked by another revision"
-
-### `sectionSystemMove`
-- **Error Message:** "Section with system rules cannot be moved or removed"
-
-### `sectionNotExist`
-- **Error Message:** "Section does not exist"
-
-### `sectionPositionInvalid`
-- **Error Message:** "Section position is invalid"
+The `PolicyMutationError` enum defines various error messages related to policy publishing in the
+policy platform service. ## Policy Errors ### `ConcurrentPolicyPublish` - **Error Message:**
+"Another policy is currently publishing" ### `PolicyRevisionMismatch` - **Error Message:** "Revision
+is not owned by the admin" ### `PolicyRevisionNotFound` - **Error Message:** "Revision was not
+found" ### `PolicyInvalidEntity` - **Error Message:** "Invalid entity" ### `DuplicateRuleName` -
+**Error Message:** "Rule with the same name already exists" ### `DuplicateSectionName` - **Error
+Message:** "Section with the same name already exists" ### `PolicyFailure` - **Error Message:**
+"Can’t publish policy due to an internal error. Please try again in a few minutes" ## Rule Errors
+### `ruleIsLocked` - **Error Message:** "Rule is locked by another revision" ### `ruleWasRemoved` -
+**Error Message:** "Rule was already removed" ### `ruleNotExist` - **Error Message:** "Rule does not
+exist" ### `ruleSectionNotExist` - **Error Message:** "Section does not exist" ###
+`ruleSectionIsLocked` - **Error Message:** "Section is locked by another revision" ###
+`rulePositionInvalid` - **Error Message:** "Rule position is invalid" ### `ruleNameIsEmpty` -
+**Error Message:** "Rule name can't be empty" ### `ruleNameAlreadyExists` - **Error Message:** "Rule
+with the same name already exists" ### `ruleSystemModification` - **Error Message:** "Can't modify a
+system rule" ### `ruleSystemMove` - **Error Message:** "Can't add a rule above the system rules" ###
+`ruleHasInvalidEntity` - **Error Message:** "Rule has an invalid entity" ### `failedValidatingRule`
+- **Error Message:** "Something went wrong, couldn't validate rule" ## Section Errors ###
+`sectionIsLocked` - **Error Message:** "Section is locked by another revision" ###
+`sectionSystemMove` - **Error Message:** "Section with system rules cannot be moved or removed" ###
+`sectionNotExist` - **Error Message:** "Section does not exist" ### `sectionPositionInvalid` -
+**Error Message:** "Section position is invalid"
 """
 type PolicyMutationError {
   errorCode: String
@@ -5020,6 +5387,7 @@ type PolicyMutationError {
 }
 
 type PolicyMutations {
+  adaptiveThreatPrevention(input: AdaptiveThreatPreventionPolicyMutationInput): AdaptiveThreatPreventionPolicyMutations
   antiMalwareFileHash(input: AntiMalwareFileHashPolicyMutationInput): AntiMalwareFileHashPolicyMutations
   appTenantRestriction(input: AppTenantRestrictionPolicyMutationInput): AppTenantRestrictionPolicyMutations
   applicationControl(input: ApplicationControlPolicyMutationInput): ApplicationControlPolicyMutations
@@ -5040,8 +5408,9 @@ type PolicyMutations {
   ztnaAlwaysOn(input: ZtnaAlwaysOnPolicyMutationInput): ZtnaAlwaysOnPolicyMutations
 }
 
-""" policies which configuration can be read with query APIs. """
+""" Operations available for PolicyQueries. """
 type PolicyQueries {
+  adaptiveThreatPrevention: AdaptiveThreatPreventionPolicyQueries
   antiMalwareFileHash: AntiMalwareFileHashPolicyQueries
   appTenantRestriction: AppTenantRestrictionPolicyQueries
   applicationControl: ApplicationControlPolicyQueries
@@ -5062,18 +5431,24 @@ type PolicyQueries {
   ztnaAlwaysOn: ZtnaAlwaysOnPolicyQueries
 }
 
-""" Returns data about the policy revision, such as when the change was made, how many rules were changed, etc. """
+"""
+Returns data about the policy revision, such as when the change was made, how many rules were
+changed, etc.
+"""
 type PolicyRevision {
+  audit: PolicyAudit
   changes: Int!
   createdTime: DateTime!
   description: String!
   id: ID!
   name: String!
+  state: PolicyRevisionState!
   updatedTime: DateTime!
 }
 
-""" Returns data for publishing the policy """
+""" Returns a page of policy revisions. """
 type PolicyRevisionsPayload {
+  paging: PageInfo!
   revision: [PolicyRevision!]!
 }
 
@@ -5099,6 +5474,7 @@ type PolicyRuleTrackingEvent {
   enabled: Boolean!
 }
 
+""" Recurring or one-time schedule that controls when a policy rule is active. """
 type PolicySchedule {
   activeOn: PolicyActiveOnEnum!
   customRecurring: PolicyCustomRecurring
@@ -5112,6 +5488,7 @@ type PolicySectionInfo {
   subPolicyId: ID
 }
 
+""" Result of a policy section change. """
 type PolicySectionMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -5119,6 +5496,7 @@ type PolicySectionMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" A policy section with its audit information and change properties. """
 type PolicySectionPayload {
   access: EntityAccess
   audit: PolicyElementAudit!
@@ -5127,6 +5505,7 @@ type PolicySectionPayload {
   section: PolicySectionInfo!
 }
 
+""" Event-generation and alert settings for matches on a policy rule. """
 type PolicyTracking {
   alert: PolicyRuleTrackingAlert!
   event: PolicyRuleTrackingEvent!
@@ -5135,6 +5514,7 @@ type PolicyTracking {
 type PooledBandwidthLicense implements License & QuantifiableLicense {
   accounts: [PartnerPooledBandwidthLicenseAccount!]!
   allocatedBandwidth: Int!
+  appConnectors: [PooledBandwidthLicenseAppConnector!]!
   description: String
   expirationDate: DateTime!
   id: ID
@@ -5147,6 +5527,11 @@ type PooledBandwidthLicense implements License & QuantifiableLicense {
   startDate: DateTime
   status: LicenseStatus!
   total: Int!
+}
+
+type PooledBandwidthLicenseAppConnector {
+  allocatedBandwidth: Int!
+  appConnector: ZtnaAppConnectorRef!
 }
 
 type PooledBandwidthLicenseSite {
@@ -5278,6 +5663,12 @@ type PopLocationUpdateBgpProfilePayload {
 type PortRange {
   from: Port!
   to: Port!
+}
+
+""" A reference identifying the Browser Access (clientless) application object. ID: Unique application Identifier, Name: The application Name """
+type PortalApplicationRef implements ObjectRef {
+  id: ID!
+  name: String!
 }
 
 type PostalAddress {
@@ -5807,6 +6198,7 @@ type PostureUpdateCheckConfigurationPayload {
   items: [PostureCheckDefinition!]!
 }
 
+""" Private Access policy information for a specific revision """
 type PrivateAccessPolicy implements IPolicy {
   audit: PolicyAudit
   enabled: Boolean!
@@ -5815,20 +6207,24 @@ type PrivateAccessPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Action performed when traffic matches a Private Access rule. """
 type PrivateAccessPolicyAction {
   action: PrivateAccessPolicyActionEnum!
 }
 
+""" Private Applications matched by a Private Access rule. """
 type PrivateAccessPolicyApplication {
   application: [PrivateApplicationRef!]!
 }
 
+""" Private Access policy information provided in the API response """
 type PrivateAccessPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: PrivateAccessPolicy
   status: PolicyMutationStatus!
 }
 
+""" The Private Access Policy information returned to the caller in the API response. """
 type PrivateAccessPolicyMutations {
   addRule(input: PrivateAccessAddRuleInput!): PrivateAccessRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -5844,17 +6240,20 @@ type PrivateAccessPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Read Private Access policy configuration and revisions. """
 type PrivateAccessPolicyQueries {
   policy(input: PrivateAccessPolicyInput): PrivateAccessPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" Users, user groups, and system groups matched as sources by a Private Access rule. """
 type PrivateAccessPolicySource {
   systemGroup: [SystemGroupRef!]!
   user: [UserRef!]!
   usersGroup: [UsersGroupRef!]!
 }
 
+""" A rule in the Private Access policy. """
 type PrivateAccessRule implements IPolicyRule {
   action: PrivateAccessPolicyAction!
   activePeriod: PolicyRuleActivePeriod!
@@ -5876,6 +6275,7 @@ type PrivateAccessRule implements IPolicyRule {
   userAttributes: PrivateAccessUserAttributes!
 }
 
+""" Private Access information returned when creating rules with the mutation API """
 type PrivateAccessRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -5883,6 +6283,7 @@ type PrivateAccessRuleMutationPayload implements IPolicyRuleMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" Private Access policy information for a specific revision """
 type PrivateAccessRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -5890,6 +6291,7 @@ type PrivateAccessRulePayload implements IPolicyRulePayload {
   rule: PrivateAccessRule!
 }
 
+""" User risk-score criteria matched by a Private Access rule. """
 type PrivateAccessUserAttributes implements UserAttributes {
   riskScore: RiskScoreCondition!
 }
@@ -5899,12 +6301,14 @@ type PrivateAppProbing {
   faultThresholdDown: Int!
   id: ID!
   interval: Int!
+  port: Int @rollout
+  probingType: PrivateAppProbingType! @rollout
   type: String!
 }
 
 """
-Private Application represents an internal resource published via Cato Private Access.
-It defines the internal address, access settings, and optional publishing configuration.
+Private Application represents an internal resource published via Cato Private Access. It defines
+the internal address, access settings, and optional publishing configuration.
 """
 type PrivateApplication {
   allowIcmpProtocol: Boolean!
@@ -6076,7 +6480,7 @@ type RemotePortFwdPolicyMutations {
 
 type RemotePortFwdPolicyQueries {
   policy(input: RemotePortFwdPolicyInput): RemotePortFwdPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 """
@@ -6107,6 +6511,7 @@ type RemotePortFwdRule implements IPolicyRule {
   tracking: PolicyRuleTrackingAlert!
 }
 
+""" Remote port forwarding information returned when creating rules with the mutation API """
 type RemotePortFwdRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -6219,6 +6624,128 @@ type ReplaceSiteBwLicensePayload {
   license: License!
 }
 
+""" Response payload for the `createReportConfiguration` mutation. """
+type ReportingCreateReportConfigurationPayload {
+  configuration: ReportingReportConfiguration!
+}
+
+""" Response payload for the `deleteReportConfiguration` mutation. """
+type ReportingDeleteReportConfigurationPayload {
+  configuration: ReportingReportConfiguration!
+}
+
+""" Response payload for the `deleteReportRun` mutation. """
+type ReportingDeleteReportRunPayload {
+  run: ReportingReportRun!
+}
+
+""" Response payload for the `generateReport` mutation. """
+type ReportingGenerateReportPayload {
+  run: ReportingReportRun!
+}
+
+""" Available reporting mutation operations for an account. """
+type ReportingMutations {
+  createReportConfiguration(input: ReportingCreateReportConfigurationInput!): ReportingCreateReportConfigurationPayload @beta
+  deleteReportConfiguration(input: ReportingDeleteReportConfigurationInput!): ReportingDeleteReportConfigurationPayload @beta
+  deleteReportRun(input: ReportingDeleteReportRunInput!): ReportingDeleteReportRunPayload @beta
+  generateReport(input: ReportingGenerateReportInput!): ReportingGenerateReportPayload @beta
+  updateReportConfiguration(input: ReportingUpdateReportConfigurationInput!): ReportingUpdateReportConfigurationPayload @beta
+}
+
+""" Available reporting query operations for an account. """
+type ReportingQueries {
+  reportConfiguration(id: ID!): ReportingReportConfiguration @beta
+  reportConfigurationList(input: ReportingReportConfigurationListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): ReportingReportConfigurationListPayload @beta
+  reportRun(id: ID!): ReportingReportRun @beta
+  reportRunList(input: ReportingReportRunListInput! = {sort:{runAt:{direction:DESC,priority:1}},paging:{limit:100,from:0}}): ReportingReportRunListPayload @beta
+  reportTemplate(id: ID!): ReportingReportTemplate @beta
+  reportTemplateList(input: ReportingReportTemplateListInput! = {sort:{name:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): ReportingReportTemplateListPayload @beta
+}
+
+""" A saved report definition: the template, the data filters and reporting period, and an optional schedule. Reports are generated from it by the schedule or on demand with `generateReport`. """
+type ReportingReportConfiguration {
+  enabled: Boolean!
+  filter: [ReportingReportDataFilter!]!
+  id: ID!
+  lastModified: DateTime!
+  mailingList: SubscriptionMailingListRef
+  name: String!
+  renderingFormat: ReportingReportRenderingFormat!
+  schedule: ReportingReportSchedule
+  templateId: ID!
+  templateName: String!
+  timeFrame: TimeFrame
+  timeZone: TimeZone!
+}
+
+""" Response payload for the `reportConfigurationList` query. """
+type ReportingReportConfigurationListPayload {
+  items: [ReportingReportConfiguration!]!
+  paging: PageInfo!
+}
+
+""" A filter on the report data, applied to every widget of the report. """
+type ReportingReportDataFilter {
+  field: ReportingReportDataFilterField!
+  operator: FilterOperator!
+  value: [String!]!
+}
+
+""" One generation of a report from a report configuration, started by its schedule or on demand. Carries the outcome and, once succeeded, the link to the generated file. """
+type ReportingReportRun {
+  downloadLink: ReportingReportRunDownloadLink
+  failureReason: String
+  id: ID!
+  renderingFormat: ReportingReportRenderingFormat
+  reportConfigurationId: ID!
+  reportName: String!
+  runAt: DateTime!
+  status: ReportingReportRunStatus!
+  templateName: String!
+  trigger: ReportingReportRunTrigger!
+}
+
+""" A presigned link to the file generated by a report run. """
+type ReportingReportRunDownloadLink {
+  expiresAt: DateTime!
+  url: Url!
+}
+
+""" Response payload for the `reportRunList` query. """
+type ReportingReportRunListPayload {
+  items: [ReportingReportRun!]!
+  paging: PageInfo!
+}
+
+""" Schedule of a report configuration. """
+type ReportingReportSchedule {
+  dayOfMonth: ReportingReportMonthlyGenerationDay
+  dayOfWeek: DayOfWeek
+  frequency: ReportingReportScheduleFrequency!
+  nextRunAt: DateTime
+}
+
+""" A report template: one of the predefined Cato templates, or a custom template of the account. """
+type ReportingReportTemplate {
+  alias: String
+  id: ID!
+  lastModified: DateTime!
+  name: String!
+  predefined: Boolean!
+}
+
+""" Response payload for the `reportTemplateList` query. """
+type ReportingReportTemplateListPayload {
+  items: [ReportingReportTemplate!]!
+  paging: PageInfo!
+}
+
+""" Response payload for the `updateReportConfiguration` mutation. """
+type ReportingUpdateReportConfigurationPayload {
+  configuration: ReportingReportConfiguration!
+}
+
 type ReservedDot1QVlans {
   accountId: ID
   siteId: ID
@@ -6257,6 +6784,7 @@ type RevokeUserSessionPayload {
   status: RevokeUserSessionStatus!
 }
 
+""" Risk category threshold and comparison operator evaluated by a policy rule. """
 type RiskScoreCondition {
   category: RiskScoreCategory!
   operator: RiskScoreOperator!
@@ -6347,11 +6875,13 @@ type SanctionedAppsCategoryRef implements ObjectRef {
   name: String!
 }
 
+""" Operations for submitting files and deleting sandbox reports in an account. """
 type SandboxMutations {
   deleteReport(input: DeleteReportInput!): DeleteReportPayload! @beta
   uploadFile(input: UploadFileInput!): UploadFilePayload! @beta
 }
 
+""" Queries for sandbox analysis reports in an account. """
 type SandboxQueries {
   reports(input: SandboxReportsInput!): SandboxReportsPayload! @beta
 }
@@ -6405,7 +6935,7 @@ type SdpStaticIpAllocationPolicyMutations {
 
 type SdpStaticIpAllocationPolicyQueries {
   policy(input: SdpStaticIpAllocationPolicyInput): SdpStaticIpAllocationPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type SdpStaticIpAllocationRule implements IPolicyRule {
@@ -6433,7 +6963,7 @@ type SdpStaticIpAllocationRulePayload implements IPolicyRulePayload {
   rule: SdpStaticIpAllocationRule!
 }
 
-""" User that the static IP allocation rule will apply to """
+""" User that the static IP allocation rule will apply to. """
 type SdpStaticIpAllocationSource {
   user: UserRef
 }
@@ -6465,6 +6995,23 @@ type SecretHeaderEntry {
 type ServiceRef implements ObjectRef {
   id: ID!
   name: String!
+}
+
+""" The calculated cost for one shipment line. """
+type ShippingCostEntry {
+  country: String!
+  incoterm: String!
+  price: Float!
+  productName: String!
+  quantity: Int!
+}
+
+""" The total and line-by-line breakdown of a shipping cost calculation. """
+type ShippingCostPayload {
+  cost: Float
+  hasUncalculatedCosts: Boolean!
+  items: [ShippingCostEntry!]!
+  numberOfCountries: Int!
 }
 
 type ShippingDetails {
@@ -6991,6 +7538,7 @@ type SiteWebProxyTrafficRule implements IPolicyRule {
   name: String!
   section: PolicySectionInfo
   source: SiteWebProxySource!
+  tracking: PolicyTracking!
 }
 
 type SiteWebProxyTrafficRuleMutationPayload implements IPolicyRuleMutationPayload {
@@ -7501,7 +8049,7 @@ type SocketVersionInfo {
   version: String!
 }
 
-""" Destination match criteria set """
+""" Destination match criteria set. """
 type SplitTunnelDestination {
   application: [ApplicationRef!]!
   domain: [Domain!]!
@@ -7509,10 +8057,12 @@ type SplitTunnelDestination {
   globalIpRange: [GlobalIpRangeRef!]!
 }
 
+""" DNS suffix and connection mode excluded from the default Split Tunnel routing behavior. """
 type SplitTunnelDnsExclusion {
   domain: [Domain!]!
 }
 
+""" Split Tunnel policy information for a specific revision """
 type SplitTunnelPolicy implements IPolicy {
   audit: PolicyAudit
   enabled: Boolean!
@@ -7521,12 +8071,14 @@ type SplitTunnelPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Split Tunnel policy information provided in the API response """
 type SplitTunnelPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: SplitTunnelPolicy
   status: PolicyMutationStatus!
 }
 
+""" The Split Tunnel Policy information returned to the caller in the API response. """
 type SplitTunnelPolicyMutations {
   addRule(input: SplitTunnelAddRuleInput!): SplitTunnelRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -7542,11 +8094,30 @@ type SplitTunnelPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Read Split Tunnel policy configuration and revisions. """
 type SplitTunnelPolicyQueries {
   policy(input: SplitTunnelPolicyInput): SplitTunnelPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+type SplitTunnelPolicyRef implements ObjectRef & PolicyRef {
+  id: ID!
+  name: String!
+}
+
+""" An account-owned Split Tunnel profile selected by a policy rule. """
+type SplitTunnelProfileRef implements ObjectRef {
+  id: ID!
+  name: String!
+}
+
+""" Cato as the system actor that publishes ready-made templates. """
+type SplitTunnelProfileSystemActorRef implements ActorRef & ObjectRef {
+  id: ID!
+  name: String!
+}
+
+""" A rule in the Split Tunnel policy. """
 type SplitTunnelRule implements IPolicyRule {
   action: SplitTunnelActionEnum!
   country: [CountryRef!]!
@@ -7565,6 +8136,7 @@ type SplitTunnelRule implements IPolicyRule {
   sourceNetwork: SplitTunnelSourceNetwork!
 }
 
+""" Split Tunnel information returned when creating rules with the mutation API """
 type SplitTunnelRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -7572,6 +8144,7 @@ type SplitTunnelRuleMutationPayload implements IPolicyRuleMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" Split Tunnel policy information for a specific revision """
 type SplitTunnelRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -7579,12 +8152,13 @@ type SplitTunnelRulePayload implements IPolicyRulePayload {
   rule: SplitTunnelRule!
 }
 
-""" Returns the settings for Source of an Split Tunnel rule """
+""" Returns the source settings for a Split Tunnel rule. """
 type SplitTunnelSource {
   user: [UserRef!]!
   usersGroup: [UsersGroupRef!]!
 }
 
+""" Source-network type used as matching criteria by a Split Tunnel rule. """
 type SplitTunnelSourceNetwork {
   sourceNetworkType: SplitTunnelSourceNetworkTypeEnum!
 }
@@ -7609,11 +8183,13 @@ type StatusCount {
   PENDING_INFO: Int
 }
 
+""" A page of matching XDR stories and its paging information. """
 type StoriesData {
   items: [Story!]!
   paging: Paging!
 }
 
+""" An XDR story that groups related incidents and their investigation details. """
 type Story {
   accountId: Int!
   accountName: String
@@ -7629,6 +8205,7 @@ type Story {
   updatedAt: DateTime!
 }
 
+""" A comment that records information about a story investigation. """
 type StoryComment {
   actor: ActorRef!
   author: String
@@ -7644,6 +8221,7 @@ type StoryDrillDownFilter {
   values: [String!]!
 }
 
+""" String value details returned by the API. """
 type StringValue {
   string: String
 }
@@ -7692,10 +8270,12 @@ type SubscriptionWebhookRef implements ObjectRef {
   name: String!
 }
 
+""" FQDN container synchronized from a URL. """
 type SyncFqdnContainerFromUrlPayload {
   container: FqdnContainer!
 }
 
+""" IP address range container synchronized from a URL. """
 type SyncIpAddressRangeContainerFromUrlPayload {
   container: IpAddressRangeContainer!
 }
@@ -7715,12 +8295,14 @@ type TerminalServerPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Terminal Server policy information provided in the API response """
 type TerminalServerPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: TerminalServerPolicy
   status: PolicyMutationStatus!
 }
 
+""" The Terminal Server Policy information returned to the caller in the API response. """
 type TerminalServerPolicyMutations {
   addRule(input: TerminalServerAddRuleInput!): TerminalServerRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -7736,11 +8318,13 @@ type TerminalServerPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Read Terminal Server policy configuration and revisions. """
 type TerminalServerPolicyQueries {
   policy(input: TerminalServerPolicyInput): TerminalServerPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" A rule in the Terminal Server policy. """
 type TerminalServerRule implements IPolicyRule {
   allowedHostIP: GlobalIpRangeRef!
   description: String!
@@ -7752,6 +8336,7 @@ type TerminalServerRule implements IPolicyRule {
   section: PolicySectionInfo!
 }
 
+""" Terminal Server information returned when creating rules with the mutation API """
 type TerminalServerRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -7759,6 +8344,7 @@ type TerminalServerRuleMutationPayload implements IPolicyRuleMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" Terminal Server policy information for a specific revision """
 type TerminalServerRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -7766,6 +8352,7 @@ type TerminalServerRulePayload implements IPolicyRulePayload {
   rule: TerminalServerRule!
 }
 
+""" Counts and samples of valid and invalid values in the file at the specified URL. """
 type TestContainerFromUrlPayload {
   sizeInvalid: Int!
   sizeValid: Int!
@@ -8031,7 +8618,7 @@ type TlsInspectPolicyMutations {
 
 type TlsInspectPolicyQueries {
   policy(input: TlsInspectPolicyInput): TlsInspectPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type TlsInspectPolicyRef implements ObjectRef & PolicyRef {
@@ -8132,6 +8719,7 @@ type UpdateCommercialLicensePayload {
   license: License!
 }
 
+""" Result of updating a custom application. """
 type UpdateCustomApplicationPayload {
   customApplication: CustomApplication!
 }
@@ -8151,6 +8739,7 @@ type UpdateFqdnContainerFromListPayload {
   container: FqdnContainer!
 }
 
+""" FQDN container updated from a URL. """
 type UpdateFqdnContainerFromUrlPayload {
   container: FqdnContainer!
 }
@@ -8168,6 +8757,7 @@ type UpdateHaPayload {
   siteId: ID!
 }
 
+""" The investigation details after the update. """
 type UpdateInvestigationDetailsPayload {
   investigationDetails: InvestigationDetails
 }
@@ -8182,6 +8772,7 @@ type UpdateIpAddressRangeContainerFromListPayload {
   container: IpAddressRangeContainer!
 }
 
+""" IP address range container updated from a URL. """
 type UpdateIpAddressRangeContainerFromUrlPayload {
   container: IpAddressRangeContainer!
 }
@@ -8592,7 +9183,7 @@ type WanFirewallPolicyMutations {
 type WanFirewallPolicyQueries {
   policy(input: WanFirewallPolicyInput): WanFirewallPolicy! @beta
   policyList(input: WanFirewallPolicyListInput! = {sort:{name:{direction:ASC,priority:1},policyLevel:{direction:ASC,priority:2}},paging:{limit:100,from:0}}): WanFirewallPolicyListPayload! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type WanFirewallPolicyRef implements ObjectRef & PolicyRef {
@@ -8648,6 +9239,7 @@ type WanFirewallRuleException {
   source: WanFirewallSource!
 }
 
+""" Wan firewall information returned when creating rules with the mutation API """
 type WanFirewallRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -8965,6 +9557,7 @@ type WifiSsidRef implements ObjectRef {
   name: String!
 }
 
+""" Queries for XDR stories in the selected account. """
 type XDR {
   stories(input: StoryInput!): StoriesData @beta
   story(storyId: ID, producer: StoryProducerEnum, incidentId: ID): Story @beta
@@ -9002,6 +9595,7 @@ type XdrProLicense implements License & QuantifiableLicense {
   total: Int!
 }
 
+""" Always On policy information for a specific revision """
 type ZtnaAlwaysOnPolicy implements IPolicy {
   audit: PolicyAudit
   enabled: Boolean!
@@ -9010,12 +9604,14 @@ type ZtnaAlwaysOnPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Always On policy information provided in the API response """
 type ZtnaAlwaysOnPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: ZtnaAlwaysOnPolicy
   status: PolicyMutationStatus!
 }
 
+""" The Always On Policy information returned to the caller in the API response. """
 type ZtnaAlwaysOnPolicyMutations {
   addRule(input: ZtnaAlwaysOnAddRuleInput!): ZtnaAlwaysOnRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -9031,11 +9627,13 @@ type ZtnaAlwaysOnPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Read Always On policy configuration and revisions. """
 type ZtnaAlwaysOnPolicyQueries {
   policy(input: ZtnaAlwaysOnPolicyInput): ZtnaAlwaysOnPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" A rule in the Always On policy. """
 type ZtnaAlwaysOnRule implements IPolicyRule {
   action: ZtnaAlwaysOnRuleActionEnum!
   allowFailOpen: Boolean!
@@ -9053,6 +9651,7 @@ type ZtnaAlwaysOnRule implements IPolicyRule {
   source: ZtnaAlwaysOnSource!
 }
 
+""" Always On information returned when creating rules with the mutation API """
 type ZtnaAlwaysOnRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -9060,6 +9659,7 @@ type ZtnaAlwaysOnRuleMutationPayload implements IPolicyRuleMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" Always On policy information for a specific revision """
 type ZtnaAlwaysOnRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -9067,13 +9667,13 @@ type ZtnaAlwaysOnRulePayload implements IPolicyRulePayload {
   rule: ZtnaAlwaysOnRule!
 }
 
-""" Returns the settings for Source of an Always On rule """
+""" Returns the source settings for an Always On rule. """
 type ZtnaAlwaysOnSource {
   user: [UserRef!]!
   usersGroup: [UsersGroupRef!]!
 }
 
-""" Return the disconnection duration time """
+""" The disconnection duration. """
 type ZtnaAlwaysOnTime {
   time: Int!
   unit: ZtnaAlwaysOnTimeUnit!
@@ -9085,6 +9685,7 @@ type ZtnaAppConnector {
   groupName: String!
   id: ID!
   isRegistered: Boolean!
+  lanInterface: ZtnaAppConnectorLanInterface! @rollout
   location: ZtnaAppConnectorLocation!
   name: String!
   pooledBandwidthAllocation: [ZtnaAppConnectorPooledBandwidthAllocation!]!
@@ -9162,6 +9763,21 @@ type ZtnaAppConnectorInterfaceSnapshot {
   connectivity: ZtnaAppConnectorInterfaceConnectivityInfo
   id: ID!
   interfaceType: ZtnaAppConnectorInterfaceType!
+}
+
+""" LAN interface addressing of a ZTNA App Connector """
+type ZtnaAppConnectorLanInterface {
+  ipAssignment: ZtnaAppConnectorIpAssignmentMode!
+  staticAddress: ZtnaAppConnectorLanStaticAddress
+}
+
+""" Static LAN interface addressing of a ZTNA App Connector """
+type ZtnaAppConnectorLanStaticAddress {
+  gateway: IPAddress!
+  localIp: IPAddress!
+  primaryDnsServer: IPAddress!
+  secondaryDnsServer: IPAddress
+  subnet: NetworkSubnet!
 }
 
 type ZtnaAppConnectorListPayload {
@@ -9387,6 +10003,7 @@ input AccountIdPredicate {
   not_in: [ID!]
 }
 
+""" Identifies an account by ID or name. """
 input AccountRefInput {
   by: ObjectRefBy! = ID
   input: String!
@@ -9395,6 +10012,31 @@ input AccountRefInput {
 input ActorRefInput {
   by: ObjectRefBy! = ID
   input: String!
+}
+
+input AdaptiveThreatPreventionPolicyInput {
+  revision: PolicyRevisionInput
+}
+
+input AdaptiveThreatPreventionPolicyMutationInput {
+  revision: PolicyMutationRevisionInput
+}
+
+input AdaptiveThreatPreventionPolicyUpdateInput {
+  state: PolicyToggleState
+}
+
+input AdaptiveThreatPreventionUpdateRuleDataInput {
+  description: String
+  enabled: Boolean
+  name: String
+  tracking: PolicyTrackingUpdateInput
+  type: AdaptiveThreatPreventionRuleType
+}
+
+input AdaptiveThreatPreventionUpdateRuleInput {
+  id: ID!
+  rule: AdaptiveThreatPreventionUpdateRuleDataInput!
 }
 
 input AddAccountInput {
@@ -9470,6 +10112,7 @@ input AddCloudInterconnectSiteInput {
   siteType: SiteType! = BRANCH
 }
 
+""" Input for adding a custom application. """
 input AddCustomApplicationInput {
   category: [ApplicationCategoryRefInput!]
   criteria: [CustomApplicationCriteriaInput!]!
@@ -9604,6 +10247,7 @@ input AddStaticHostInput {
   name: String!
 }
 
+""" The story and text for a new investigation comment. """
 input AddStoryCommentInput {
   author: String
   storyId: ID!
@@ -9621,6 +10265,7 @@ input AddZtnaAppConnectorBwLicenseInput {
 input AddZtnaAppConnectorInput {
   description: String
   groupName: String!
+  lanInterface: ZtnaAppConnectorLanInterfaceInput @rollout
   location: ZtnaAppConnectorLocationInput!
   name: String!
   pooledBandwidthAllocation: [ZtnaAppConnectorPooledBandwidthAllocationInput!]
@@ -9679,6 +10324,11 @@ input AllocatedIpRefInput {
   input: String!
 }
 
+"""
+Feedback to save on the story. Send all feedback values to retain: omitted severity, threat
+type, classification, and additional information are cleared. If status is omitted, the service
+derives it from the verdict.
+"""
 input AnalystFeedbackInput {
   additionalInfo: String
   severity: SeverityEnum
@@ -9849,6 +10499,10 @@ input ApplicationCategoryRefInput {
   input: String!
 }
 
+"""
+Sort options for application categories. An application with more than one category is sorted by
+its first category; applications without a category come last.
+"""
 input ApplicationCategorySortInput {
   name: SortOrderInput
 }
@@ -9921,7 +10575,8 @@ input ApplicationControlApplicationInput {
   application: ApplicationRefInput
   applicationType: [ApplicationType!]! = []
   customApp: CustomApplicationRefInput
-  customCategory: CustomCategoryRefInput
+  customCategory: CustomCategoryRefInput @deprecated(reason: "Use an advanced group instead.")
+  group: GroupRefInput
   sanctionedAppsCategory: SanctionedAppsCategoryRefInput
 }
 
@@ -9967,7 +10622,8 @@ input ApplicationControlApplicationUpdateInput {
   application: ApplicationRefInput
   applicationType: [ApplicationType!]
   customApp: CustomApplicationRefInput
-  customCategory: CustomCategoryRefInput
+  customCategory: CustomCategoryRefInput @deprecated(reason: "Use an advanced group instead.")
+  group: GroupRefInput
   sanctionedAppsCategory: SanctionedAppsCategoryRefInput
 }
 
@@ -10283,6 +10939,7 @@ input AuditingMetadataFilterInput {
   updatedTime: DateTimeFilterInput
 }
 
+""" Options for sorting objects by who last updated them or when they were last updated. """
 input AuditingMetadataSortInput {
   updatedBy: SortOrderInput
   updatedTime: SortOrderInput
@@ -10481,15 +11138,25 @@ input CancelPartnerAccessInput {
   reason: String
 }
 
+"""
+Filters applications by their activities. The entries of the list are ORed, and an entry without
+criteria matches nothing.
+"""
 input CatalogApplicationActivityFilterInput {
+  contains: String
   hasAny: [CatalogApplicationActivityRefInput!]
 }
 
+""" A reference to an application activity, by ID or by name. """
 input CatalogApplicationActivityRefInput {
   by: ObjectRefBy! = ID
   input: String!
 }
 
+"""
+Filter by the AI security risk of the application (`CatalogApplication.aiSecurity.risk`).
+Applications without an AI security risk do not match.
+"""
 input CatalogApplicationAiRiskFilterInput {
   eq: AiSecurityRisk
   in: [AiSecurityRisk!]
@@ -10497,39 +11164,59 @@ input CatalogApplicationAiRiskFilterInput {
   nin: [AiSecurityRisk!]
 }
 
+""" Filter by application capability. """
 input CatalogApplicationCapabilityFilterInput {
   hasAny: [CatalogApplicationCapability!]
 }
 
+""" Filter by application category. """
 input CatalogApplicationCategoryFilterInput {
   hasAny: [ApplicationCategoryRefInput!]
 }
 
+"""
+Sort options for the categories of catalog applications. An application with more than one
+category is sorted by its first category.
+"""
 input CatalogApplicationCategorySortInput {
   name: SortOrderInput
 }
 
+"""
+A filter for content types. A content type matches the filter only if it matches all the fields
+that are set.
+"""
 input CatalogApplicationContentTypeFilterInput {
   id: [IdFilterInput!]
   name: [StringFilterInput!]
 }
 
+"""
+A filter for content type groups. A group matches the filter only if it matches all the fields
+that are set.
+"""
 input CatalogApplicationContentTypeGroupFilterInput {
   contentType: [CatalogApplicationContentTypeFilterInput!]
   id: [IdFilterInput!]
   name: [StringFilterInput!]
 }
 
+""" Filter, sort, and paging options for listing content type groups. """
 input CatalogApplicationContentTypeGroupListInput {
   filter: [CatalogApplicationContentTypeGroupFilterInput!]
   paging: PagingInput = {limit:100,from:0}
   sort: CatalogApplicationContentTypeGroupSortInput
 }
 
+""" Sort options for content type groups. """
 input CatalogApplicationContentTypeGroupSortInput {
   name: SortOrderInput
 }
 
+"""
+A filter for catalog applications. An application matches the filter only if it matches all the
+fields that are set. In each list field, the application matches if it matches any of the entries.
+"""
 input CatalogApplicationFilterInput {
   activity: [CatalogApplicationActivityFilterInput!]
   aiRisk: [CatalogApplicationAiRiskFilterInput!]
@@ -10552,6 +11239,7 @@ input CatalogApplicationFqdnOrIpFilterInput {
   eq: IPAddressOrFqdn
 }
 
+""" Filter, sort, and paging options for listing catalog applications. """
 input CatalogApplicationListInput {
   filter: [CatalogApplicationFilterInput!]
   paging: PagingInput = {limit:100,from:0}
@@ -10564,6 +11252,10 @@ input CatalogApplicationOverriddenFilterInput {
   risk: BooleanFilterInput
 }
 
+"""
+Sort options for catalog applications. If more than one field is set, use the `priority` of each
+field to set the sort order.
+"""
 input CatalogApplicationSortInput {
   category: CatalogApplicationCategorySortInput
   description: SortOrderInput
@@ -10572,6 +11264,7 @@ input CatalogApplicationSortInput {
   type: SortOrderInput
 }
 
+""" Filter by application type. """
 input CatalogApplicationTypeFilterInput {
   eq: CatalogApplicationType
   in: [CatalogApplicationType!]
@@ -10579,6 +11272,7 @@ input CatalogApplicationTypeFilterInput {
   nin: [CatalogApplicationType!]
 }
 
+""" Settings for a new Client Connectivity rule. """
 input ClientConnectivityAddRuleDataInput {
   action: ClientConnectivityActionEnum! = ALLOW
   confidenceLevel: ClientConnectivityConfidenceLevelEnum! = HIGH
@@ -10593,6 +11287,7 @@ input ClientConnectivityAddRuleDataInput {
   sourceRange: [ClientConnectivitySourceRangeInput!]! = []
 }
 
+""" Rule parameters and relevant position """
 input ClientConnectivityAddRuleInput {
   at: PolicyRulePositionInput
   rule: ClientConnectivityAddRuleDataInput!
@@ -10602,35 +11297,39 @@ input ClientConnectivityPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the revision to modify. """
 input ClientConnectivityPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Updates the state of the Client Connectivity policy. """
 input ClientConnectivityPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Client Connectivity policy """
 input ClientConnectivityRemoveRuleInput {
   id: ID!
 }
 
-""" Users or user groups that the policy will apply on """
+""" Input of the settings for Source of an Client Connectivity rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input ClientConnectivitySourceInput {
   user: [UserRefInput!]! = []
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
-""" Public ISP IP Range for source matching """
+""" Public ISP IP Range for source matching. """
 input ClientConnectivitySourceRangeInput {
   globalIpRange: GlobalIpRangeRefInput!
 }
 
-""" Users or user groups that the policy will apply on """
+""" Input of the settings for Source of an Client Connectivity rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input ClientConnectivitySourceUpdateInput {
   user: [UserRefInput!]
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Updated settings for a Client Connectivity rule. """
 input ClientConnectivityUpdateRuleDataInput {
   action: ClientConnectivityActionEnum
   confidenceLevel: ClientConnectivityConfidenceLevelEnum
@@ -10645,6 +11344,7 @@ input ClientConnectivityUpdateRuleDataInput {
   sourceRange: [ClientConnectivitySourceRangeInput!]
 }
 
+""" Identifies a Client Connectivity rule and its updated settings. """
 input ClientConnectivityUpdateRuleInput {
   id: ID!
   rule: ClientConnectivityUpdateRuleDataInput!
@@ -10684,6 +11384,16 @@ input ContainerSearchInput {
   types: [ContainerType!]! = []
 }
 
+""" The AI setting to apply. """
+input CopilotUpdateAccountAgentScopeInput {
+  enabled: Boolean!
+}
+
+""" The AI setting to apply. """
+input CopilotUpdateAiAgentModeInput {
+  enabled: Boolean!
+}
+
 input CountryRefFilterInput {
   eq: CountryRefInput
   in: [CountryRefInput!]
@@ -10718,6 +11428,7 @@ input CreateContainerSyncDataInput {
   url: Url!
 }
 
+""" Notification destinations for synchronization failures of a new container. """
 input CreateContainerSyncDataNotificationInput {
   mailingList: [SubscriptionMailingListRefInput!]! = []
   subscriptionGroup: [SubscriptionGroupRefInput!]! = []
@@ -10737,12 +11448,14 @@ input CreateFqdnContainerFromFileInput {
   uploadFile: Upload
 }
 
+""" Name, description and FQDN values for a new container. """
 input CreateFqdnContainerFromListInput {
   description: String!
   name: String!
   values: [Fqdn!]! = []
 }
 
+""" Settings for creating an FQDN container from a URL with synchronization. """
 input CreateFqdnContainerFromUrlInput {
   description: String! = ""
   fileType: ContainerFileType! = CSV
@@ -10771,12 +11484,14 @@ input CreateIpAddressRangeContainerFromFileInput {
   uploadFile: Upload
 }
 
+""" Name, description and IP address range values for a new container. """
 input CreateIpAddressRangeContainerFromListInput {
   description: String!
   name: String!
   values: [IpAddressRangeInput!]! = []
 }
 
+""" Settings for creating an IP address range container from a URL with synchronization. """
 input CreateIpAddressRangeContainerFromUrlInput {
   description: String! = ""
   fileType: ContainerFileType! = CSV
@@ -10819,6 +11534,21 @@ input CreateNetworkRangeInput {
   vlan: Int
 }
 
+"""
+OAuth 2.0 client credentials authentication.
+An access token is fetched from the auth URL and sent as a Bearer token.
+"""
+input CreateOAuth2ClientCredentialsAuthInput {
+  authUrl: Url!
+  clientId: String!
+  clientSecret: Secret!
+  scope: String
+}
+
+"""
+Configuration used to create a Private Application, including its internal address, publication
+settings, allowed services, and health probing.
+"""
 input CreatePrivateApplicationInput {
   allowIcmpProtocol: Boolean! = true
   description: String
@@ -10862,6 +11592,7 @@ input CreateWebhookAuthInput {
   basic: CreateBasicAuthInput
   bearer: CreateBearerTokenAuthInput
   custom: CreateCustomHeaderAuthInput
+  oauth: CreateOAuth2ClientCredentialsAuthInput
 }
 
 """ Defines parameters for a new webhook integration. """
@@ -10902,10 +11633,16 @@ input CreateWifiSsidInput {
   vlanId: Int @deprecated(reason: "No longer supported")
 }
 
+""" A filter for custom applications by application category. """
 input CustomApplicationCategoryFilterInput {
   hasAny: [ApplicationCategoryRefInput!]
 }
 
+"""
+A traffic criterion of a custom application. Traffic matches the criterion only if it matches all
+the fields that are set. Set at least one field: a protocol other than `ANY`, a port, a port
+range, or a destination.
+"""
 input CustomApplicationCriteriaInput {
   destination: CustomApplicationDestinationInput
   port: [Port!]!
@@ -10913,12 +11650,21 @@ input CustomApplicationCriteriaInput {
   protocol: IpProtocol! = ANY
 }
 
+"""
+The destinations of a custom application criterion. Traffic must match any specified domain or
+FQDN and must also match any specified destination IP address, subnet, or IP range. An omitted
+or empty hostname or IP group does not restrict matching.
+"""
 input CustomApplicationDestinationInput {
   destinationIp: CustomApplicationIpInput
   domain: [CustomDomain!]
   fqdn: [Fqdn!]
 }
 
+"""
+A filter for custom applications. An application matches the filter only if it matches all the
+fields that are set.
+"""
 input CustomApplicationFilterInput {
   category: [CustomApplicationCategoryFilterInput!]
   freeText: FreeTextFilterInput
@@ -10926,12 +11672,14 @@ input CustomApplicationFilterInput {
   name: [StringFilterInput!]
 }
 
+""" The destination IP addresses of a custom application criterion. """
 input CustomApplicationIpInput {
   ip: [IPAddress!]
   ipRange: [IpAddressRangeInput!]
   subnet: [NetworkSubnet!]
 }
 
+""" Filter, sort, and paging options for listing custom applications. """
 input CustomApplicationListInput {
   filter: [CustomApplicationFilterInput!]
   paging: PagingInput
@@ -10943,6 +11691,10 @@ input CustomApplicationRefInput {
   input: String!
 }
 
+"""
+Sort options for custom applications. If more than one field is set, use the `priority` of each
+field to set the sort order.
+"""
 input CustomApplicationSortInput {
   category: ApplicationCategorySortInput
   description: SortOrderInput
@@ -10979,6 +11731,7 @@ input DateFilterInput {
   nin: [Date!]
 }
 
+""" Filter conditions for date and time values. """
 input DateTimeFilterInput {
   between: [DateTime!]
   eq: DateTime
@@ -11001,6 +11754,7 @@ input DeleteContainerInput {
   ref: ContainerRefInput!
 }
 
+""" Input for deleting a custom application. """
 input DeleteCustomApplicationInput {
   customApplication: CustomApplicationRefInput!
 }
@@ -11011,6 +11765,7 @@ input DeleteNetworkRangeBulkInput {
   site: SiteRefInput!
 }
 
+""" Identifies the Private Application to delete by its numeric object ID. """
 input DeletePrivateApplicationInput {
   privateApplication: PrivateApplicationRefInput!
 }
@@ -11026,6 +11781,7 @@ input DeleteStaticHostBulkInput {
   site: SiteRefInput!
 }
 
+""" Identifies the story and the comment to delete. """
 input DeleteStoryCommentInput {
   commentId: ID!
   storyId: ID!
@@ -11042,6 +11798,7 @@ input DeviceAttributeCatalogInput {
   sort: SortOrderInput
 }
 
+""" Configuration supplied when working with device attributes. """
 input DeviceAttributesInput {
   category: [String!]! = []
   manufacturer: [String!]! = []
@@ -11051,6 +11808,7 @@ input DeviceAttributesInput {
   type: [String!]! = []
 }
 
+""" Configuration supplied when working with device attributes update. """
 input DeviceAttributesUpdateInput {
   category: [String!]
   manufacturer: [String!]
@@ -11258,6 +12016,7 @@ input DownloadIpAddressRangeContainerFileInput {
   input: String!
 }
 
+""" Settings for a new Dynamic IP Allocation rule. """
 input DynamicIpAllocationAddRuleDataInput {
   country: [CountryRefInput!]! = []
   description: String! = ""
@@ -11269,6 +12028,7 @@ input DynamicIpAllocationAddRuleDataInput {
   source: DynamicIpAllocationSourceInput! = {user:[],usersGroup:[]}
 }
 
+""" Rule parameters and relevant position """
 input DynamicIpAllocationAddRuleInput {
   at: PolicyRulePositionInput
   rule: DynamicIpAllocationAddRuleDataInput!
@@ -11278,36 +12038,44 @@ input DynamicIpAllocationPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the revision to modify. """
 input DynamicIpAllocationPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Updates the state of the Dynamic IP Allocation policy. """
 input DynamicIpAllocationPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" A global IP range from which an address can be allocated dynamically. """
 input DynamicIpAllocationRangeInput {
   globalIpRange: GlobalIpRangeRefInput!
 }
 
+""" A global IP range from which an address can be allocated dynamically. """
 input DynamicIpAllocationRangeUpdateInput {
   globalIpRange: GlobalIpRangeRefInput
 }
 
+""" Identify the rule to remove from an Dynamic IP Allocation policy """
 input DynamicIpAllocationRemoveRuleInput {
   id: ID!
 }
 
+""" Input of the settings for Source of an Dynamic IP Allocation rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input DynamicIpAllocationSourceInput {
   user: [UserRefInput!]! = []
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
+""" Input of the settings for Source of an Dynamic IP Allocation rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input DynamicIpAllocationSourceUpdateInput {
   user: [UserRefInput!]
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Updated settings for a Dynamic IP Allocation rule. """
 input DynamicIpAllocationUpdateRuleDataInput {
   country: [CountryRefInput!]
   description: String
@@ -11319,6 +12087,7 @@ input DynamicIpAllocationUpdateRuleDataInput {
   source: DynamicIpAllocationSourceUpdateInput
 }
 
+""" Identifies a Dynamic IP Allocation rule and its updated settings. """
 input DynamicIpAllocationUpdateRuleInput {
   id: ID!
   rule: DynamicIpAllocationUpdateRuleDataInput!
@@ -11424,6 +12193,20 @@ input ExchangeSocketPortsInput {
   firstInterface: SocketInterfaceRefInput!
   secondInterface: SocketInterfaceRefInput!
   site: SiteRefInput!
+}
+
+"""
+Replacements for an existing access request. Omitted and explicit-null fields are unchanged.
+At least one non-null replacement is required. Beneficiary lists follow the existing validation,
+including the system-account exception. Role and expiration changes require an eligible STANDARD
+request, and a supplied roles list cannot be empty.
+"""
+input ExternalAccessUpdatePartnerAccessRequestInput {
+  admins: [AdminRefInput!]
+  expirationDate: DateTime
+  groups: [UsersGroupRefInput!]
+  invitationId: ID!
+  roles: [RBACRoleRefInput!]
 }
 
 """
@@ -11559,9 +12342,15 @@ input GroupMembersListSortInput {
   type: SortOrderInput
 }
 
+""" Identifies a group by ID or name. """
 input GroupRefInput {
   by: ObjectRefBy! = ID
   input: String!
+}
+
+""" The shipments to include in a shipping cost estimate. """
+input HardwareEstimateShippingCostInput {
+  shipments: [HardwareShipmentInput!]!
 }
 
 input HardwareFilterInput {
@@ -11582,6 +12371,21 @@ input HardwareSearchInput {
   filter: HardwareFilterInput
   paging: PagingInput = {limit:100,from:0}
   sort: HardwareSortInput
+}
+
+""" One shipment of a single hardware model to a destination country. """
+input HardwareShipmentInput {
+  country: String!
+  incoterm: Incoterms!
+  productName: String!
+  quantity: Int!
+}
+
+input HardwareShippingSettingsUpdateSettingsInput {
+  allowEditing: HardwareShippingEnablement! = INHERIT
+  incotermRestrictionIncludeSelf: Boolean!
+  restrictedIncoterm: [Incoterms!]!
+  shippingCostVisibility: HardwareShippingEnablement! = INHERIT
 }
 
 input HardwareSortInput {
@@ -11805,6 +12609,7 @@ input InternetFirewallPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Internet Firewall policy """
 input InternetFirewallRemoveRuleInput {
   id: ID!
 }
@@ -12033,7 +12838,7 @@ input LastMileBwInput {
 
 """ Input for starting a self-service trial on the account. """
 input LicensingStartServiceTrialInput {
-  durationDays: Int!
+  durationDays: Int
   service: LicenseSku!
 }
 
@@ -12083,6 +12888,11 @@ input Measure {
   alias: String
   fieldName: AppStatsFieldName!
   trend: Boolean
+}
+
+input MoveSocketsToAccountInput {
+  socketIds: [ID!]!
+  targetAccountId: ID!
 }
 
 """ Input for creating DHCP options. """
@@ -12455,6 +13265,260 @@ input NetworkConfigDnsUpdateSuffixSetInput {
   dnsSuffixSet: [NetworkConfigDnsSuffixSetUpdateInput!]!
 }
 
+""" Input for creating one SNMP profile. """
+input NetworkConfigSnmpCreateProfileInput {
+  snmpProfile: NetworkConfigSnmpProfileCreateInput!
+}
+
+""" Input for creating several SNMP profiles. """
+input NetworkConfigSnmpCreateProfileListInput {
+  snmpProfile: [NetworkConfigSnmpProfileCreateInput!]!
+}
+
+""" Input for deleting one SNMP profile. """
+input NetworkConfigSnmpDeleteProfileInput {
+  id: ID!
+}
+
+""" Input for deleting several SNMP profiles. """
+input NetworkConfigSnmpDeleteProfileListInput {
+  id: [ID!]!
+}
+
+""" Fields for creating an SNMP profile. """
+input NetworkConfigSnmpProfileCreateInput {
+  authPassphrase: Secret!
+  authProtocol: NetworkConfigSnmpAuthProtocol! = SHA_256
+  description: String
+  name: String!
+  privacyPassphrase: Secret!
+  privacyProtocol: NetworkConfigSnmpPrivacyProtocol! = AES_128
+  securityLevel: NetworkConfigSnmpSecurityLevel! = AUTH_PRIV
+  username: String!
+}
+
+""" Conditions a profile must match to appear in the result. """
+input NetworkConfigSnmpProfileFilterInput {
+  profile: NetworkConfigSnmpProfileRefFilterInput
+  username: AdvancedStringFilterInput
+}
+
+""" Input for listing SNMP profiles. """
+input NetworkConfigSnmpProfileListInput {
+  filter: NetworkConfigSnmpProfileFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: NetworkConfigSnmpProfileSortInput! = {name:{direction:ASC,priority:1}}
+}
+
+""" Matches profiles against a reference, by id or name. """
+input NetworkConfigSnmpProfileRefFilterInput {
+  eq: NetworkConfigSnmpProfileRefInput
+  in: [NetworkConfigSnmpProfileRefInput!]
+  neq: NetworkConfigSnmpProfileRefInput
+  nin: [NetworkConfigSnmpProfileRefInput!]
+}
+
+""" A reference to an existing SNMP profile, by id or name. """
+input NetworkConfigSnmpProfileRefInput {
+  by: ObjectRefBy! = ID
+  input: String!
+}
+
+""" The order SNMP profiles are returned in. """
+input NetworkConfigSnmpProfileSortInput {
+  name: SortOrderInput
+}
+
+""" Changes to an existing SNMP profile, addressed by id. An omitted field is left unchanged. """
+input NetworkConfigSnmpProfileUpdateInput {
+  authPassphrase: Secret
+  authProtocol: NetworkConfigSnmpAuthProtocol
+  description: String
+  id: ID!
+  name: String
+  privacyPassphrase: Secret
+  privacyProtocol: NetworkConfigSnmpPrivacyProtocol
+  securityLevel: NetworkConfigSnmpSecurityLevel
+  username: String
+}
+
+""" Input for removing the SNMP settings from one site. """
+input NetworkConfigSnmpRemoveSiteSettingsInput {
+  site: SiteRefInput!
+}
+
+""" Input for removing the SNMP settings from several sites. """
+input NetworkConfigSnmpRemoveSiteSettingsListInput {
+  site: [SiteRefInput!]!
+}
+
+""" Input for replacing the whole SNMP profile collection. """
+input NetworkConfigSnmpSetProfileListInput {
+  snmpProfile: [NetworkConfigSnmpProfileCreateInput!]!
+}
+
+""" Input for replacing the whole set of per-site SNMP settings. """
+input NetworkConfigSnmpSetSiteSettingsListInput {
+  siteSettings: [NetworkConfigSnmpSiteSettingsInput!]!
+}
+
+""" Conditions a site's settings must match to appear in the result. """
+input NetworkConfigSnmpSiteSettingsFilterInput {
+  enabled: BooleanFilterInput
+  site: SiteRefFilterInput
+}
+
+""" The SNMP settings of a single site. A whole-row value: the site is the key, and both value fields are required. """
+input NetworkConfigSnmpSiteSettingsInput {
+  enabled: Boolean!
+  profile: NetworkConfigSnmpProfileRefInput!
+  site: SiteRefInput!
+}
+
+""" Input for listing per-site SNMP settings. """
+input NetworkConfigSnmpSiteSettingsListInput {
+  filter: NetworkConfigSnmpSiteSettingsFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: NetworkConfigSnmpSiteSettingsSortInput! = {site:{direction:ASC,priority:1}}
+}
+
+""" The order per-site SNMP settings are returned in. """
+input NetworkConfigSnmpSiteSettingsSortInput {
+  site: SortOrderInput
+}
+
+""" Input for updating one existing SNMP profile, addressed by id. """
+input NetworkConfigSnmpUpdateProfileInput {
+  snmpProfile: NetworkConfigSnmpProfileUpdateInput!
+}
+
+""" Input for updating several existing SNMP profiles, each addressed by id. """
+input NetworkConfigSnmpUpdateProfileListInput {
+  snmpProfile: [NetworkConfigSnmpProfileUpdateInput!]!
+}
+
+""" Input for applying an SNMP profile to one site. """
+input NetworkConfigSnmpUpdateSiteSettingsInput {
+  siteSettings: NetworkConfigSnmpSiteSettingsInput!
+}
+
+""" Input for applying SNMP profiles to several sites. """
+input NetworkConfigSnmpUpdateSiteSettingsListInput {
+  siteSettings: [NetworkConfigSnmpSiteSettingsInput!]!
+}
+
+""" Input for a CIDR range allowed to access the Socket WebUI. """
+input NetworkConfigSocketWebUiLanAccessAllowedSourceCidrInput {
+  description: String
+  value: NetworkSubnet!
+}
+
+""" Input for an individual IP address allowed to access the Socket WebUI. """
+input NetworkConfigSocketWebUiLanAccessAllowedSourceIpInput {
+  description: String
+  value: IPAddress!
+}
+
+""" Input for an inclusive IP range allowed to access the Socket WebUI. """
+input NetworkConfigSocketWebUiLanAccessAllowedSourceIpRangeInput {
+  description: String
+  value: IpAddressRangeInput!
+}
+
+""" Allowed sources replacement input for Socket WebUI LAN access settings. """
+input NetworkConfigSocketWebUiLanAccessAllowedSourcesInput {
+  cidr: [NetworkConfigSocketWebUiLanAccessAllowedSourceCidrInput!]
+  ip: [NetworkConfigSocketWebUiLanAccessAllowedSourceIpInput!]
+  ipRange: [NetworkConfigSocketWebUiLanAccessAllowedSourceIpRangeInput!]
+}
+
+""" Filter for reading site-specific Socket WebUI LAN access overrides. """
+input NetworkConfigSocketWebUiLanAccessSiteOverrideFilterInput {
+  blockAccess: BooleanFilterInput
+  site: [SiteRefInput!]
+}
+
+""" Site-specific Socket WebUI LAN access override input. """
+input NetworkConfigSocketWebUiLanAccessSiteOverrideInput {
+  allowedSources: NetworkConfigSocketWebUiLanAccessAllowedSourcesInput!
+  blockAccess: Boolean!
+  site: SiteRefInput!
+}
+
+""" Input for reading site-specific Socket WebUI LAN access overrides. """
+input NetworkConfigSocketWebUiLanAccessSiteOverrideListInput {
+  filter: NetworkConfigSocketWebUiLanAccessSiteOverrideFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: NetworkConfigSocketWebUiLanAccessSiteOverrideSortInput! = {siteName:{direction:ASC,priority:1}}
+}
+
+""" Sort options for reading site-specific Socket WebUI LAN access overrides. """
+input NetworkConfigSocketWebUiLanAccessSiteOverrideSortInput {
+  siteName: SortOrderInput
+}
+
+"""
+Site-specific Socket WebUI LAN access override mutations.
+Exactly one mutation mode should be used: either `set`, or one or more of `add`, `update`, and `remove`.
+`set` is mutually exclusive with `add`, `update`, and `remove`.
+Use `add`, `update`, and `remove` for partial changes.
+Use `set` to replace the entire site override list.
+"""
+input NetworkConfigSocketWebUiLanAccessSiteOverridesMutationsInput {
+  add: [NetworkConfigSocketWebUiLanAccessSiteOverrideInput!]
+  remove: [SiteRefInput!]
+  set: [NetworkConfigSocketWebUiLanAccessSiteOverrideInput!]
+  update: [NetworkConfigSocketWebUiLanAccessSiteOverrideInput!]
+}
+
+""" Filter values for Socket password states. """
+input NetworkConfigSocketWebUiPasswordStateFilterInput {
+  eq: NetworkConfigSocketWebUiPasswordState
+  in: [NetworkConfigSocketWebUiPasswordState!]
+  neq: NetworkConfigSocketWebUiPasswordState
+  nin: [NetworkConfigSocketWebUiPasswordState!]
+}
+
+""" Filter conditions for Socket password statuses. """
+input NetworkConfigSocketWebUiPasswordStatusFilterInput {
+  passwordStatus: NetworkConfigSocketWebUiPasswordStateFilterInput
+  socket: SocketRefFilterInput
+}
+
+""" Input for reading the password status of one Socket. """
+input NetworkConfigSocketWebUiPasswordStatusInput {
+  socket: SocketRefInput!
+}
+
+""" Input for reading Socket password statuses in an account. """
+input NetworkConfigSocketWebUiPasswordStatusListInput {
+  filter: NetworkConfigSocketWebUiPasswordStatusFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: NetworkConfigSocketWebUiPasswordStatusSortInput! = {socketId:{direction:ASC,priority:1},socketName:{direction:ASC,priority:1}}
+}
+
+""" Sort options for Socket password statuses. """
+input NetworkConfigSocketWebUiPasswordStatusSortInput {
+  expiresAt: SortOrderInput
+  lastUpdated: SortOrderInput
+  passwordStatus: SortOrderInput
+  socketId: SortOrderInput
+  socketName: SortOrderInput
+}
+
+""" Input for updating the account-level Socket WebUI LAN access settings. """
+input NetworkConfigSocketWebUiUpdateLanAccessInput {
+  blockAccess: Boolean
+  siteOverrides: NetworkConfigSocketWebUiLanAccessSiteOverridesMutationsInput
+}
+
+""" Input for updating one Socket WebUI administrator password. """
+input NetworkConfigSocketWebUiUpdatePasswordInput {
+  currentPassword: Secret!
+  newPassword: Secret!
+  socket: SocketRefInput!
+}
+
 input NetworkDhcpSettingsInput {
   dhcpMicrosegmentation: Boolean
   dhcpType: DhcpType!
@@ -12487,6 +13551,7 @@ input OriginTypeFilterInput {
   nin: [OriginType!]
 }
 
+""" Pagination settings for a list query. """
 input PagingInput {
   from: Int! = 0
   limit: Int! = 100
@@ -12530,6 +13595,7 @@ input PolicyAddSectionInput {
   section: PolicyAddSectionInfoInput!
 }
 
+""" Name and description for a new private policy revision. """
 input PolicyCreateRevisionInput {
   description: String! = ""
   name: String!
@@ -12609,6 +13675,7 @@ input PolicyReorderSubRuleInput {
   ref: PolicyElementRefInput!
 }
 
+""" Configuration supplied when working with policy level enum filter. """
 input PolicyLevelEnumFilterInput {
   eq: PolicyLevelEnum
   in: [PolicyLevelEnum!]
@@ -12634,15 +13701,15 @@ input PolicyMoveSubRuleInput {
   to: PolicySubRulePositionInput!
 }
 
+""" Identifies the working policy revision targeted by a mutation. """
 input PolicyMutationRevisionInput {
   id: ID
 }
 
 """
-Published revision is the active policy
-applied on the traffic.
-In addition, when a policy is published, revision changes become visible
-to other admins, and rules locked by the revision become unlocked
+Published revision is the active policy applied on the traffic. In addition, when a policy is
+published, revision changes become visible to other admins, and rules locked by the revision become
+unlocked
 """
 input PolicyPublishRevisionInput {
   description: String
@@ -12654,12 +13721,45 @@ input PolicyRemoveSectionInput {
   id: ID!
 }
 
+""" Filter conditions for listing policy revisions. """
+input PolicyRevisionFilterInput {
+  id: IdFilterInput
+  publishedBy: StringFilterInput
+  publishedTime: DateTimeFilterInput
+  search: FreeTextFilterInput
+  state: PolicyRevisionStateFilterInput! = {in:[UNPUBLISHED]}
+}
+
 """ Input for specifying a policy revision """
 input PolicyRevisionInput {
   id: ID
   type: PolicyRevisionType = PRIVATE
 }
 
+""" Sort options for listing policy revisions. """
+input PolicyRevisionSortInput {
+  name: SortOrderInput
+  publishedTime: SortOrderInput
+  state: SortOrderInput
+  updatedTime: SortOrderInput
+}
+
+""" Filter conditions on a policy revision lifecycle state. """
+input PolicyRevisionStateFilterInput {
+  eq: PolicyRevisionState
+  in: [PolicyRevisionState!]
+  neq: PolicyRevisionState
+  nin: [PolicyRevisionState!]
+}
+
+""" Input for listing policy revisions. """
+input PolicyRevisionsInput {
+  filter: PolicyRevisionFilterInput! = {state:{in:[UNPUBLISHED]}}
+  paging: PagingInput! = {limit:100,from:0}
+  sort: PolicyRevisionSortInput! = {state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}}
+}
+
+""" Optional start and expiration boundaries that control when a new policy rule is active. """
 input PolicyRuleActivePeriodInput {
   effectiveFrom: DateTime
   expiresAt: DateTime
@@ -12667,6 +13767,7 @@ input PolicyRuleActivePeriodInput {
   useExpiresAt: Boolean! = false
 }
 
+""" Start and expiration boundaries that replace an existing policy rule's active period. """
 input PolicyRuleActivePeriodUpdateInput {
   effectiveFrom: DateTime
   expiresAt: DateTime
@@ -12708,18 +13809,21 @@ input PolicyRuleTrackingEventUpdateInput {
   enabled: Boolean
 }
 
+""" Recurring or one-time activation schedule for a new policy rule. """
 input PolicyScheduleInput {
   activeOn: PolicyActiveOnEnum! = ALWAYS
   customRecurring: PolicyCustomRecurringInput
   customTimeframe: PolicyCustomTimeframeInput
 }
 
+""" Recurring or one-time activation schedule that replaces an existing rule schedule. """
 input PolicyScheduleUpdateInput {
   activeOn: PolicyActiveOnEnum
   customRecurring: PolicyCustomRecurringUpdateInput
   customTimeframe: PolicyCustomTimeframeUpdateInput
 }
 
+""" Position for a section within a policy. """
 input PolicySectionPositionInput {
   position: PolicySectionPositionEnum!
   ref: ID
@@ -12731,20 +13835,24 @@ input PolicySubRulePositionInput {
   ref: ID!
 }
 
+""" Event-generation and alert settings for a new policy rule. """
 input PolicyTrackingInput {
   alert: PolicyRuleTrackingAlertInput! = {enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}
   event: PolicyRuleTrackingEventInput! = {enabled:false}
 }
 
+""" Event-generation and alert settings that replace tracking on an existing policy rule. """
 input PolicyTrackingUpdateInput {
   alert: PolicyRuleTrackingAlertUpdateInput
   event: PolicyRuleTrackingEventUpdateInput
 }
 
+""" Section settings to update. """
 input PolicyUpdateSectionInfoInput {
   name: String
 }
 
+""" Identifier and settings of the section to update. """
 input PolicyUpdateSectionInput {
   id: ID!
   section: PolicyUpdateSectionInfoInput!
@@ -12858,6 +13966,7 @@ input PortRangeInput {
   to: Port!
 }
 
+""" Configuration supplied when working with port range update. """
 input PortRangeUpdateInput {
   from: Port
   to: Port
@@ -13109,6 +14218,7 @@ input PostureUpdateCheckConfigurationInput {
   suppressedCheckStatus: [PostureSuppressedStatusInput!]!
 }
 
+""" Settings for a new Private Access rule. """
 input PrivateAccessAddRuleDataInput {
   action: PrivateAccessPolicyActionInput! = {action:ALLOW}
   activePeriod: PolicyRuleActivePeriodInput! = {useEffectiveFrom:false,useExpiresAt:false}
@@ -13127,23 +14237,28 @@ input PrivateAccessAddRuleDataInput {
   userAttributes: PrivateAccessUserAttributesInput! = {riskScore:{category:ANY,operator:GTE}}
 }
 
+""" Rule parameters and relevant position """
 input PrivateAccessAddRuleInput {
   at: PolicyRulePositionInput
   rule: PrivateAccessAddRuleDataInput!
 }
 
+""" Action performed when traffic matches a Private Access rule. """
 input PrivateAccessPolicyActionInput {
   action: PrivateAccessPolicyActionEnum! = ALLOW
 }
 
+""" Action performed when traffic matches a Private Access rule. """
 input PrivateAccessPolicyActionUpdateInput {
   action: PrivateAccessPolicyActionEnum
 }
 
+""" Private Applications matched by a Private Access rule. """
 input PrivateAccessPolicyApplicationInput {
   application: [PrivateApplicationRefInput!]! = []
 }
 
+""" Private Applications matched by a Private Access rule. """
 input PrivateAccessPolicyApplicationUpdateInput {
   application: [PrivateApplicationRefInput!]
 }
@@ -13152,30 +14267,36 @@ input PrivateAccessPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the revision to modify. """
 input PrivateAccessPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Users, user groups, and system groups matched as sources by a Private Access rule. """
 input PrivateAccessPolicySourceInput {
   systemGroup: [SystemGroupRefInput!]! = []
   user: [UserRefInput!]! = []
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
+""" Users, user groups, and system groups matched as sources by a Private Access rule. """
 input PrivateAccessPolicySourceUpdateInput {
   systemGroup: [SystemGroupRefInput!]
   user: [UserRefInput!]
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Updates the state of the Private Access policy. """
 input PrivateAccessPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Private Access policy """
 input PrivateAccessRemoveRuleInput {
   id: ID!
 }
 
+""" Updated settings for a Private Access rule. """
 input PrivateAccessUpdateRuleDataInput {
   action: PrivateAccessPolicyActionUpdateInput
   activePeriod: PolicyRuleActivePeriodUpdateInput
@@ -13194,26 +14315,33 @@ input PrivateAccessUpdateRuleDataInput {
   userAttributes: PrivateAccessUserAttributesUpdateInput
 }
 
+""" Identifies a Private Access rule and its updated settings. """
 input PrivateAccessUpdateRuleInput {
   id: ID!
   rule: PrivateAccessUpdateRuleDataInput!
 }
 
+""" User risk-score criteria matched by a Private Access rule. """
 input PrivateAccessUserAttributesInput {
   riskScore: RiskScoreConditionInput! = {category:ANY,operator:GTE}
 }
 
+""" User risk-score criteria matched by a Private Access rule. """
 input PrivateAccessUserAttributesUpdateInput {
   riskScore: RiskScoreConditionUpdateInput
 }
 
+""" Protocol, port, and interval used to health-check a Private Application. """
 input PrivateAppProbingInput {
   faultThresholdDown: Int
   id: ID
   interval: Int
+  port: Int @rollout
+  probingType: PrivateAppProbingType @rollout
   type: String
 }
 
+""" Search criteria used to filter the Private Applications returned by a list query. """
 input PrivateApplicationListFilterInput {
   connectivityStatus: [StringFilterInput!]
   freeText: [FreeTextFilterInput!]
@@ -13224,6 +14352,7 @@ input PrivateApplicationListFilterInput {
   searchName: FreeTextFilterInput
 }
 
+""" Filter, paging, and sort options for listing Private Applications. """
 input PrivateApplicationListInput {
   filter: PrivateApplicationListFilterInput
   paging: PagingInput = {limit:100,from:0}
@@ -13235,6 +14364,7 @@ input PrivateApplicationRefInput {
   input: String!
 }
 
+""" Field and direction used to order a Private Application list. """
 input PrivateApplicationSortInput {
   connectivityStatus: SortOrderInput
   creationTime: SortOrderInput
@@ -13247,6 +14377,7 @@ input PskSecurityInput {
   passkey: Secret!
 }
 
+""" Published domain and connector-group configuration used to expose a Private Application. """
 input PublishedAppDomainInput {
   catoIp: IPAddress
   connectorGroupName: String
@@ -13325,6 +14456,7 @@ input RemotePortFwdRemoteIpsUpdateInput {
   subnet: [NetworkSubnet!]
 }
 
+""" Identify the rule to remove from a Remote Port Forwarding policy """
 input RemotePortFwdRemoveRuleInput {
   id: ID!
 }
@@ -13403,6 +14535,140 @@ input ReplaceSiteBwLicenseInput {
   site: SiteRefInput!
 }
 
+""" Input for the `createReportConfiguration` mutation. """
+input ReportingCreateReportConfigurationInput {
+  enabled: Boolean! = true
+  filter: [ReportingReportDataFilterInput!]! = []
+  mailingList: SubscriptionMailingListRefInput
+  name: String!
+  renderingFormat: ReportingReportRenderingFormat! = PDF
+  schedule: ReportingReportScheduleInput
+  templateId: ID!
+  timeFrame: TimeFrame
+  timeZone: TimeZone
+}
+
+""" Input for the `deleteReportConfiguration` mutation. """
+input ReportingDeleteReportConfigurationInput {
+  id: ID!
+}
+
+""" Input for the `deleteReportRun` mutation. """
+input ReportingDeleteReportRunInput {
+  id: ID!
+}
+
+""" Input for the `generateReport` mutation. """
+input ReportingGenerateReportInput {
+  reportConfigurationId: ID!
+}
+
+""" Filter criteria for the report configuration list query. """
+input ReportingReportConfigurationFilterInput {
+  enabled: BooleanFilterInput
+  frequency: ReportingReportScheduleFrequencyFilterInput
+  name: StringFilterInput
+  templateId: IdFilterInput
+}
+
+""" Input for the `reportConfigurationList` query. """
+input ReportingReportConfigurationListInput {
+  filter: ReportingReportConfigurationFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: ReportingReportConfigurationSortInput! = {name:{direction:ASC,priority:1}}
+}
+
+""" Sort options for the report configuration list. """
+input ReportingReportConfigurationSortInput {
+  lastModified: SortOrderInput
+  name: SortOrderInput
+}
+
+""" A filter on the report data, applied to every widget of the report. """
+input ReportingReportDataFilterInput {
+  field: ReportingReportDataFilterField!
+  operator: FilterOperator!
+  value: [String!]! = []
+}
+
+""" Filter criteria for the report run list query. """
+input ReportingReportRunFilterInput {
+  reportConfigurationId: IdFilterInput
+  runAt: DateTimeFilterInput
+  status: ReportingReportRunStatusFilterInput
+}
+
+""" Input for the `reportRunList` query. """
+input ReportingReportRunListInput {
+  filter: ReportingReportRunFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: ReportingReportRunSortInput! = {runAt:{direction:DESC,priority:1}}
+}
+
+""" Sort options for the report run list. """
+input ReportingReportRunSortInput {
+  reportName: SortOrderInput
+  runAt: SortOrderInput
+  status: SortOrderInput
+}
+
+""" Comparison operators for filtering report runs by status. """
+input ReportingReportRunStatusFilterInput {
+  eq: ReportingReportRunStatus
+  in: [ReportingReportRunStatus!]
+  neq: ReportingReportRunStatus
+  nin: [ReportingReportRunStatus!]
+}
+
+""" Comparison operators for filtering report configurations by schedule frequency. """
+input ReportingReportScheduleFrequencyFilterInput {
+  eq: ReportingReportScheduleFrequency
+  in: [ReportingReportScheduleFrequency!]
+  neq: ReportingReportScheduleFrequency
+  nin: [ReportingReportScheduleFrequency!]
+}
+
+""" Schedule of a report configuration. Set the day field that matches the frequency; `DAILY` takes none. """
+input ReportingReportScheduleInput {
+  dayOfMonth: ReportingReportMonthlyGenerationDay
+  dayOfWeek: DayOfWeek
+  frequency: ReportingReportScheduleFrequency!
+}
+
+""" Filter criteria for the report template list query. """
+input ReportingReportTemplateFilterInput {
+  alias: StringFilterInput
+  name: StringFilterInput
+  predefined: BooleanFilterInput
+}
+
+""" Input for the `reportTemplateList` query. """
+input ReportingReportTemplateListInput {
+  filter: ReportingReportTemplateFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: ReportingReportTemplateSortInput! = {name:{direction:ASC,priority:1}}
+}
+
+""" Sort options for the report template list. """
+input ReportingReportTemplateSortInput {
+  lastModified: SortOrderInput
+  name: SortOrderInput
+}
+
+""" Input for the `updateReportConfiguration` mutation. """
+input ReportingUpdateReportConfigurationInput {
+  enabled: Boolean! = true
+  filter: [ReportingReportDataFilterInput!]! = []
+  id: ID!
+  mailingList: SubscriptionMailingListRefInput
+  name: String!
+  renderingFormat: ReportingReportRenderingFormat! = PDF
+  schedule: ReportingReportScheduleInput
+  templateId: ID!
+  timeFrame: TimeFrame
+  timeZone: TimeZone
+}
+
 """ Input for approving or rejecting a managed account access request. """
 input ResolveIncomingAccessRequestInput {
   approval: PartnerAccessApprovalResponse!
@@ -13427,11 +14693,13 @@ input RevokeUserSessionInput {
   userId: [Long!]!
 }
 
+""" Risk category threshold and comparison operator for a new policy rule. """
 input RiskScoreConditionInput {
   category: RiskScoreCategory! = ANY
   operator: RiskScoreOperator! = GTE
 }
 
+""" Risk category threshold and comparison operator that replace an existing condition. """
 input RiskScoreConditionUpdateInput {
   category: RiskScoreCategory
   operator: RiskScoreOperator
@@ -13544,12 +14812,12 @@ input SdpStaticIpAllocationRemoveRuleInput {
   id: ID!
 }
 
-""" User that the static IP allocation rule will apply to """
+""" User that the static IP allocation rule will apply to. """
 input SdpStaticIpAllocationSourceInput {
   user: UserRefInput
 }
 
-""" User that the static IP allocation rule will apply to """
+""" User that the static IP allocation rule will apply to. """
 input SdpStaticIpAllocationSourceUpdateInput {
   user: UserRefInput
 }
@@ -13821,6 +15089,7 @@ input SiteWebProxyTrafficAddRuleDataInput {
   enabled: Boolean!
   name: String!
   source: SiteWebProxySourceInput! = {ip:[],site:[],subnet:[],ipRange:[],networkInterface:[],siteNetworkSubnet:[],globalIpRange:[],group:[]}
+  tracking: PolicyTrackingInput! = {event:{enabled:false},alert:{enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}}
 }
 
 input SiteWebProxyTrafficAddRuleInput {
@@ -13839,6 +15108,7 @@ input SiteWebProxyTrafficUpdateRuleDataInput {
   enabled: Boolean
   name: String
   source: SiteWebProxySourceUpdateInput
+  tracking: PolicyTrackingUpdateInput
 }
 
 input SiteWebProxyTrafficUpdateRuleInput {
@@ -14487,16 +15757,32 @@ input SocketPortMetricsSort {
   order: DirectionEnum!
 }
 
+""" Filter conditions for Socket references. """
+input SocketRefFilterInput {
+  eq: SocketRefInput
+  in: [SocketRefInput!]
+  neq: SocketRefInput
+  nin: [SocketRefInput!]
+}
+
+""" Input reference identifying a Socket by ID or name. """
+input SocketRefInput {
+  by: ObjectRefBy! = ID
+  input: String!
+}
+
 input SortInput {
   field: String
   order: DirectionInput
 }
 
+""" Sort direction for a field and its priority when sorting by multiple fields. """
 input SortOrderInput {
   direction: SortOrder! = ASC
   priority: Int! = 1
 }
 
+""" Settings for a new Split Tunnel rule. """
 input SplitTunnelAddRuleDataInput {
   action: SplitTunnelActionEnum! = EXCLUDE
   country: [CountryRefInput!]! = []
@@ -14512,12 +15798,13 @@ input SplitTunnelAddRuleDataInput {
   sourceNetwork: SplitTunnelSourceNetworkInput! = {sourceNetworkType:ANY}
 }
 
+""" Rule parameters and relevant position """
 input SplitTunnelAddRuleInput {
   at: PolicyRulePositionInput
   rule: SplitTunnelAddRuleDataInput!
 }
 
-""" Destination match criteria set """
+""" Input of the settings for Destination of an Split Tunnel rule. To specify 'ANY' destination, an empty list must be provided for each match criteria field (e.g. application: [], country: [], etc...) """
 input SplitTunnelDestinationInput {
   application: [ApplicationRefInput!]! = []
   domain: [Domain!]! = []
@@ -14525,7 +15812,7 @@ input SplitTunnelDestinationInput {
   globalIpRange: [GlobalIpRangeRefInput!]! = []
 }
 
-""" Destination match criteria set """
+""" Input of the settings for Destination of an Split Tunnel rule. To specify 'ANY' destination, an empty list must be provided for each match criteria field (e.g. application: [], country: [], etc...) """
 input SplitTunnelDestinationUpdateInput {
   application: [ApplicationRefInput!]
   domain: [Domain!]
@@ -14533,10 +15820,12 @@ input SplitTunnelDestinationUpdateInput {
   globalIpRange: [GlobalIpRangeRefInput!]
 }
 
+""" DNS suffix and connection mode excluded from the default Split Tunnel routing behavior. """
 input SplitTunnelDnsExclusionInput {
   domain: [Domain!]! = []
 }
 
+""" DNS suffix and connection mode excluded from the default Split Tunnel routing behavior. """
 input SplitTunnelDnsExclusionUpdateInput {
   domain: [Domain!]
 }
@@ -14545,38 +15834,44 @@ input SplitTunnelPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the revision to modify. """
 input SplitTunnelPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Updates the state of the Split Tunnel policy. """
 input SplitTunnelPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Split Tunnel policy """
 input SplitTunnelRemoveRuleInput {
   id: ID!
 }
 
-""" Input of the settings for Source of an Split Tunnel rule """
+""" Input of the settings for Source of an Split Tunnel rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input SplitTunnelSourceInput {
   user: [UserRefInput!]! = []
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
+""" Source-network type used as matching criteria by a Split Tunnel rule. """
 input SplitTunnelSourceNetworkInput {
   sourceNetworkType: SplitTunnelSourceNetworkTypeEnum! = ANY
 }
 
+""" Source-network type used as matching criteria by a Split Tunnel rule. """
 input SplitTunnelSourceNetworkUpdateInput {
   sourceNetworkType: SplitTunnelSourceNetworkTypeEnum
 }
 
-""" Input of the settings for Source of an Split Tunnel rule """
+""" Input of the settings for Source of an Split Tunnel rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input SplitTunnelSourceUpdateInput {
   user: [UserRefInput!]
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Updated settings for a Split Tunnel rule. """
 input SplitTunnelUpdateRuleDataInput {
   action: SplitTunnelActionEnum
   country: [CountryRefInput!]
@@ -14592,6 +15887,7 @@ input SplitTunnelUpdateRuleDataInput {
   sourceNetwork: SplitTunnelSourceNetworkUpdateInput
 }
 
+""" Identifies a Split Tunnel rule and its updated settings. """
 input SplitTunnelUpdateRuleInput {
   id: ID!
   rule: SplitTunnelUpdateRuleDataInput!
@@ -14655,6 +15951,7 @@ input StoryStatusPredicate {
   not_in: [StoryStatusEnum!]
 }
 
+""" The threat type and response guidance to record on a story. """
 input StoryThreatType {
   details: String
   name: String!
@@ -14666,6 +15963,7 @@ input StoryVerdictPredicate {
   not_in: [StoryVerdictEnum!]
 }
 
+""" Filter conditions for string values. """
 input StringFilterInput {
   eq: String
   in: [String!]
@@ -14699,10 +15997,12 @@ input SubscriptionWebhookRefInput {
   input: String!
 }
 
+""" Identifies an FQDN container to synchronize from its configured URL. """
 input SyncFqdnContainerFromUrlInput {
   ref: ContainerRefInput!
 }
 
+""" Identifies an IP address range container to synchronize from its configured URL. """
 input SyncIpAddressRangeContainerFromUrlInput {
   ref: ContainerRefInput!
 }
@@ -14719,6 +16019,7 @@ input TaggingMethodFilterInput {
   nin: [TaggingMethod!]
 }
 
+""" Settings for a new Terminal Server rule. """
 input TerminalServerAddRuleDataInput {
   allowedHostIP: GlobalIpRangeRefInput!
   description: String! = ""
@@ -14727,6 +16028,7 @@ input TerminalServerAddRuleDataInput {
   name: String!
 }
 
+""" Rule parameters and relevant position """
 input TerminalServerAddRuleInput {
   at: PolicyRulePositionInput
   rule: TerminalServerAddRuleDataInput!
@@ -14736,18 +16038,22 @@ input TerminalServerPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the revision to modify. """
 input TerminalServerPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Updates the state of the Terminal Server policy. """
 input TerminalServerPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Terminal Server policy """
 input TerminalServerRemoveRuleInput {
   id: ID!
 }
 
+""" Updated settings for a Terminal Server rule. """
 input TerminalServerUpdateRuleDataInput {
   allowedHostIP: GlobalIpRangeRefInput
   description: String
@@ -14756,11 +16062,13 @@ input TerminalServerUpdateRuleDataInput {
   name: String
 }
 
+""" Identifies a Terminal Server rule and its updated settings. """
 input TerminalServerUpdateRuleInput {
   id: ID!
   rule: TerminalServerUpdateRuleDataInput!
 }
 
+""" URL and file format to validate before importing container values. """
 input TestContainerFromUrlInput {
   fileType: ContainerFileType! = CSV
   url: Url!
@@ -15011,12 +16319,14 @@ input UpdateContainerSyncDataInput {
   url: Url
 }
 
+""" Notification destinations for synchronization failures of an existing container. """
 input UpdateContainerSyncDataNotificationInput {
   mailingList: [SubscriptionMailingListRefInput!]! = []
   subscriptionGroup: [SubscriptionGroupRefInput!]! = []
   webhook: [SubscriptionWebhookRefInput!]! = []
 }
 
+""" Input for updating a custom application. Fields that are not set keep their current value. """
 input UpdateCustomApplicationInput {
   category: [ApplicationCategoryRefInput!]
   criteria: [CustomApplicationCriteriaInput!]
@@ -15043,12 +16353,14 @@ input UpdateFqdnContainerFromFileInput {
   uploadFile: Upload
 }
 
+""" Identifies a container and the FQDN values and description to update. """
 input UpdateFqdnContainerFromListInput {
   description: String!
   ref: ContainerRefInput!
   values: [Fqdn!]
 }
 
+""" Settings for updating an FQDN container and its URL synchronization. """
 input UpdateFqdnContainerFromUrlInput {
   description: String
   fileType: ContainerFileType = CSV
@@ -15089,6 +16401,7 @@ input UpdateHwShippingInput {
   ids: [ID!]!
 }
 
+""" Investigation details to update. Omitted or null values preserve the stored values. """
 input UpdateInvestigationDetailsInput {
   investigationStatus: String
   managedServiceTicketLink: String
@@ -15103,12 +16416,14 @@ input UpdateIpAddressRangeContainerFromFileInput {
   uploadFile: Upload
 }
 
+""" Identifies a container and the IP address range values and description to update. """
 input UpdateIpAddressRangeContainerFromListInput {
   description: String!
   ref: ContainerRefInput!
   values: [IpAddressRangeInput!]
 }
 
+""" Settings for updating an IP address range container and its URL synchronization. """
 input UpdateIpAddressRangeContainerFromUrlInput {
   description: String
   fileType: ContainerFileType = CSV
@@ -15199,6 +16514,18 @@ input UpdateNetworkRangeInput {
   vlan: Int
 }
 
+"""
+OAuth 2.0 client credentials authentication update.
+Omitted fields keep their current values.
+"""
+input UpdateOAuth2ClientCredentialsAuthInput {
+  authUrl: Url
+  clientId: String
+  clientSecret: Secret
+  scope: String
+}
+
+""" Identifies a Private Application and supplies the configuration fields to change. """
 input UpdatePrivateApplicationInput {
   allowIcmpProtocol: Boolean
   description: String
@@ -15399,6 +16726,7 @@ input UpdateWebhookAuthInput {
   basic: UpdateBasicAuthInput
   bearer: UpdateBearerTokenAuthInput
   custom: UpdateCustomHeaderAuthInput
+  oauth: UpdateOAuth2ClientCredentialsAuthInput
 }
 
 """
@@ -15456,6 +16784,7 @@ input UpdateZtnaAppConnectorInput {
   description: String
   groupName: String
   id: ID!
+  lanInterface: ZtnaAppConnectorLanInterfaceInput @rollout
   location: ZtnaAppConnectorLocationInput
   name: String
   preferredPopLocation: ZtnaAppConnectorPreferredPopLocationInput
@@ -15785,6 +17114,7 @@ input WanFirewallPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Internet Firewall policy """
 input WanFirewallRemoveRuleInput {
   id: ID!
 }
@@ -16126,6 +17456,7 @@ input WifiSsidRefInput {
   input: String!
 }
 
+""" Settings for a new Always On rule. """
 input ZtnaAlwaysOnAddRuleDataInput {
   action: ZtnaAlwaysOnRuleActionEnum! = ENFORCE
   allowFailOpen: Boolean! = false
@@ -16140,6 +17471,7 @@ input ZtnaAlwaysOnAddRuleDataInput {
   source: ZtnaAlwaysOnSourceInput! = {user:[],usersGroup:[]}
 }
 
+""" Rule parameters and relevant position """
 input ZtnaAlwaysOnAddRuleInput {
   at: PolicyRulePositionInput
   rule: ZtnaAlwaysOnAddRuleDataInput!
@@ -16149,42 +17481,46 @@ input ZtnaAlwaysOnPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the revision to modify. """
 input ZtnaAlwaysOnPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Updates the state of the Always On policy. """
 input ZtnaAlwaysOnPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Identify the rule to remove from an Always On policy """
 input ZtnaAlwaysOnRemoveRuleInput {
   id: ID!
 }
 
-""" Input of the settings for Source of an Always On rule """
+""" Input of the settings for Source of an Always On rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input ZtnaAlwaysOnSourceInput {
   user: [UserRefInput!]! = []
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
-""" Input of the settings for Source of an Always On rule """
+""" Input of the settings for Source of an Always On rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...) """
 input ZtnaAlwaysOnSourceUpdateInput {
   user: [UserRefInput!]
   usersGroup: [UsersGroupRefInput!]
 }
 
-""" Return the disconnection duration time """
+""" The disconnection duration. """
 input ZtnaAlwaysOnTimeInput {
   time: Int!
   unit: ZtnaAlwaysOnTimeUnit! = MINUTES
 }
 
-""" Return the disconnection duration time """
+""" The disconnection duration. """
 input ZtnaAlwaysOnTimeUpdateInput {
   time: Int
   unit: ZtnaAlwaysOnTimeUnit
 }
 
+""" Updated settings for a Always On rule. """
 input ZtnaAlwaysOnUpdateRuleDataInput {
   action: ZtnaAlwaysOnRuleActionEnum
   allowFailOpen: Boolean
@@ -16199,6 +17535,7 @@ input ZtnaAlwaysOnUpdateRuleDataInput {
   source: ZtnaAlwaysOnSourceUpdateInput
 }
 
+""" Identifies a Always On rule and its updated settings. """
 input ZtnaAlwaysOnUpdateRuleInput {
   id: ID!
   rule: ZtnaAlwaysOnUpdateRuleDataInput!
@@ -16241,6 +17578,21 @@ input ZtnaAppConnectorGroupSnapshotFilterInput {
 input ZtnaAppConnectorGroupSnapshotInput {
   filter: ZtnaAppConnectorGroupSnapshotFilterInput
   paging: PagingInput = {limit:100,from:0}
+}
+
+""" LAN interface addressing of a ZTNA App Connector """
+input ZtnaAppConnectorLanInterfaceInput {
+  ipAssignment: ZtnaAppConnectorIpAssignmentMode!
+  staticAddress: ZtnaAppConnectorLanStaticAddressInput
+}
+
+""" Static LAN interface addressing of a ZTNA App Connector """
+input ZtnaAppConnectorLanStaticAddressInput {
+  gateway: IPAddress!
+  localIp: IPAddress!
+  primaryDnsServer: IPAddress!
+  secondaryDnsServer: IPAddress
+  subnet: NetworkSubnet!
 }
 
 input ZtnaAppConnectorListFilterInput {
@@ -16499,6 +17851,7 @@ enum AccessRemoteAccessEntityType {
   USER_GROUP
 }
 
+""" Status of an external access request. """
 enum AccessRequestStatus {
   ACTIVE
   EXPIRED
@@ -16553,6 +17906,14 @@ enum AccountType {
   SYSTEM
 }
 
+enum AdaptiveThreatPreventionRuleType {
+  COMMAND_AND_CONTROL
+  DATA_EXFILTRATION
+  DISCOVERY
+  IMPACT
+  LATERAL_MOVEMENT
+}
+
 enum AddressValidationStatus {
   INVALID
   NA
@@ -16593,6 +17954,7 @@ enum AiSecurityAppsInvocationAction {
   NONE
 }
 
+""" How the application vendor uses customer data, according to the vendor's data usage policy. """
 enum AiSecurityDataUsagePolicyType {
   GENERAL_DATA_USAGE
   NOT_MENTIONED
@@ -16600,6 +17962,7 @@ enum AiSecurityDataUsagePolicyType {
   TRAINS_ON_DATA
 }
 
+""" The AI security risk level of an application, from LOW to CRITICAL. """
 enum AiSecurityRisk {
   CRITICAL
   HIGH
@@ -16607,6 +17970,10 @@ enum AiSecurityRisk {
   MEDIUM
 }
 
+"""
+How AI is part of the application: NATIVE for an AI application, EMBEDDED for an application
+that includes AI features.
+"""
 enum AiSecurityScope {
   EMBEDDED
   NATIVE
@@ -16646,6 +18013,7 @@ enum AnnotationType {
   roleChange
 }
 
+""" Action to apply when the file hash matches a rule. """
 enum AntiMalwareFileHashAction {
   """ Block file download by filehash action """
   BLOCK
@@ -16653,13 +18021,13 @@ enum AntiMalwareFileHashAction {
   BYPASS
 }
 
-""" Specifies the level of protection against tampering """
+""" Specifies the level of protection against tampering. """
 enum AntiTamperModeEnum {
-  """ Tampering attempts are logged, but changes are permitted """
+  """ Tampering attempts are logged, but changes are permitted. """
   MONITOR
-  """ No protection. Users are allowed to make changes """
+  """ No protection. Users are allowed to make changes. """
   OFF
-  """ Changes are blocked. Users are not allowed to make modifications """
+  """ Changes are blocked. Users are not allowed to make modifications. """
   PROTECT
 }
 
@@ -17094,6 +18462,7 @@ enum AuthType {
   CUSTOM_HEADER
   CUSTOM_HEADERS
   NO_AUTH
+  OAUTH2_CLIENT_CREDENTIALS
 }
 
 enum BackhaulingDestination {
@@ -17161,6 +18530,7 @@ enum BypassSocketPortType {
   WAN4
 }
 
+""" An operator that a condition on an application activity field can use. """
 enum CatalogApplicationActivityFieldOperator {
   CONTAINS
   GREATER_THAN
@@ -17169,26 +18539,42 @@ enum CatalogApplicationActivityFieldOperator {
   LESS_EQUALS
 }
 
+""" Whether an application supports a compliance standard or a security feature. """
 enum CatalogApplicationAttribute {
   SUPPORTED
   UNKNOWN
   UNSUPPORTED
 }
 
+"""
+A Cato security capability that is available for the application, for example inline application
+control, data protection, or AI security.
+"""
 enum CatalogApplicationCapability {
+  """ AI security through an API integration. """
   AI_SECURITY_API_INTEGRATION
+  """ AI security through a browser extension. """
   AI_SECURITY_BROWSER_PLUGIN
+  """ AI security through a network proxy. """
   AI_SECURITY_NETWORK_PROXY
+  """ Inline malware protection for transferred files. """
   ANTI_MALWARE_INLINE
+  """ Application control through an out-of-band API integration. """
   APP_CONTROL_API
+  """ Inline application control (CASB). """
   APP_CONTROL_INLINE
+  """ Data protection through an out-of-band API integration. """
   DATA_PROTECTION_API
+  """ Inline data protection (DLP). """
   DATA_PROTECTION_INLINE
+  """ Inline file control. """
   FILE_CONTROL_INLINE
   FIREWALL_INTLINE
+  """ Application-based traffic control through the Socket LAN Firewall. """
   LAN_FIREWALL
 }
 
+""" How soon the application vendor deletes customer data after a deletion request. """
 enum CatalogApplicationDataDeletionPolicy {
   AFTER_ACCOUNT_DELETION
   IMMEDIATE_ON_REQUEST
@@ -17199,6 +18585,7 @@ enum CatalogApplicationDataDeletionPolicy {
   WITHIN_90_DAYS
 }
 
+""" Who owns the data that customers store in the application. """
 enum CatalogApplicationDataOwnership {
   CUSTOMER_OWNS_DATA
   SHARED_OWNERSHIP
@@ -17206,6 +18593,7 @@ enum CatalogApplicationDataOwnership {
   VENDOR_OWNS_DATA
 }
 
+""" How long the application vendor keeps customer data. """
 enum CatalogApplicationDataRetentionPolicy {
   CONFIGURABLE_BY_USER
   DAYS_1_30
@@ -17216,6 +18604,7 @@ enum CatalogApplicationDataRetentionPolicy {
   WHILE_ACCOUNT_IS_ACTIVE
 }
 
+""" The key length of the encryption that the application uses for stored data. """
 enum CatalogApplicationEncryptionStrengthAtRest {
   ENCRYPTION_128_BIT
   ENCRYPTION_192_BIT
@@ -17225,6 +18614,7 @@ enum CatalogApplicationEncryptionStrengthAtRest {
   ENCRYPTION_UNKNOWN
 }
 
+""" The TLS versions that the application supports. """
 enum CatalogApplicationTlsVersionSupport {
   TLS_1_1_OR_OLDER
   TLS_1_2
@@ -17233,12 +18623,14 @@ enum CatalogApplicationTlsVersionSupport {
   UNKNOWN
 }
 
+""" The type of a catalog application. """
 enum CatalogApplicationType {
   APPLICATION
   CLOUD_APPLICATION
   SERVICE
 }
 
+""" The weak ciphers or protocols that the application still accepts. """
 enum CatalogApplicationWeakCipherSupport {
   DES_3
   MULTIPLE_WEAK_CIPHERS
@@ -17273,36 +18665,37 @@ enum CellularNetworkType {
   TYPE_UNKNOWN
 }
 
-""" The action applied by the client connectivity if the rule is matched """
+""" The action applied by the Client Connectivity policy when the rule matches. """
 enum ClientConnectivityActionEnum {
-  """ Allow WAN and Internet """
+  """ Allow WAN and Internet. """
   ALLOW
-  """ Allow Internet """
+  """ Allow Internet. """
   ALLOW_INTERNET
-  """ Block """
+  """ Block WAN and Internet traffic. """
   BLOCK
 }
 
-""" Describe how reliable the user's authentication is """
+""" Describes how reliable the user's authentication is. """
 enum ClientConnectivityConfidenceLevelEnum {
-  """ The user has authenticated the Client and the Cato token is either valid or expired """
+  """ The user has authenticated the Client and the Cato token is either valid or expired. """
   ANY
-  """ High Confidence - User authenticated and the token is valid """
+  """ High Confidence - User authenticated and the token is valid. """
   HIGH
-  """ Low Confidence - User authenticated, but the token has expired """
+  """ Low Confidence - User authenticated, but the token has expired. """
   LOW
 }
 
-""" Defines Origin of the connection """
+""" Defines the origin of the connection. """
 enum ClientConnectivityOriginEnum {
-  """ Any connection origin """
+  """ Any connection origin. """
   ANY
-  """ User is connecting from the client """
+  """ User is connecting from the client. """
   REMOTE
-  """ User is connecting from the browser extension """
+  """ User is connecting from the browser extension. """
   REMOTE_EXTENSION
 }
 
+""" Identifies a user comment or a managed service comment. """
 enum CommentType {
   MANAGED_SERVICE
   USER
@@ -17313,9 +18706,13 @@ enum ConnectionMode {
   RESPONDER_ONLY
 }
 
+""" Supported selections for Connection Origin Enum. """
 enum ConnectionOriginEnum {
+  """ Selects the ANY option for Connection Origin Enum. """
   ANY
+  """ Selects the REMOTE option for Connection Origin Enum. """
   REMOTE
+  """ Selects the SITE option for Connection Origin Enum. """
   SITE
 }
 
@@ -17331,6 +18728,7 @@ enum ConnectionOriginsEnum {
   SITE
 }
 
+""" The type of connection associated with the incident. """
 enum ConnectionTypeEnum {
   Host
   Site
@@ -17344,13 +18742,19 @@ enum ConnectivityStatus {
   disconnected
 }
 
+""" Format used to import container values. """
 enum ContainerFileType {
+  """ Import values from a comma-separated values (CSV) file. """
   CSV
+  """ Import values from a Structured Threat Information Expression (STIX) file. """
   STIX
 }
 
+""" Unit used for the interval between container synchronizations. """
 enum ContainerSyncDataTimeUnit {
+  """ Express the synchronization interval in days. """
   DAY
+  """ Express the synchronization interval in hours. """
   HOUR
 }
 
@@ -17370,6 +18774,7 @@ enum DataSourceEnum {
   EventsTimeSeries
   HardwareMetricsTimeSeries
   LmmTimeSeries
+  MeasuresTimeSeries
 }
 
 enum DayOfWeek {
@@ -17526,6 +18931,7 @@ enum ElasticOperator {
   not_in
 }
 
+""" The number of employees of the application vendor. """
 enum EmployeeRange {
   """ 1-10 employees """
   BETWEEN_00001_00010
@@ -17547,6 +18953,7 @@ enum EmployeeRange {
   BETWEEN_10001_MAX
 }
 
+""" Supported values for entity type. """
 enum EntityType {
   """ A reference to a configured Account under reseller """
   account
@@ -17568,6 +18975,7 @@ enum EntityType {
   countryState
   """ A reference to DHCP Relay Group within account """
   dhcpRelayGroup
+  """ Selects the group subscription value for entity type. """
   groupSubscription
   """ A reference to the configured Host within Site """
   host
@@ -17575,7 +18983,9 @@ enum EntityType {
   lanFirewall
   """ A reference to Local Routing Rule within Site """
   localRouting
+  """ Selects the location value for entity type. """
   location
+  """ Selects the mailing list subscription value for entity type. """
   mailingListSubscription
   """ A reference to the configured Network Interface within Site """
   networkInterface
@@ -17591,6 +19001,7 @@ enum EntityType {
   timezone
   """ A reference to the configured VPN User within Account """
   vpnUser
+  """ Selects the webhook subscription value for entity type. """
   webhookSubscription
 }
 
@@ -17636,6 +19047,8 @@ enum EventFieldName {
   actor_type
   """ Active Directory name. CMA Name: Active Directory Name """
   ad_name
+  """ ID of the Cato Management Application admin that performed the action. CMA Name: Admin ID """
+  admin_id
   """ Entities the analyst investigation found to be affected, one JSON object per entity. Only available for native data integration created in the CMA and eventsFeed API. Not available in the events or eventsTimeSeries API. """
   affected_entities
   """ The estimated risk level of the AI threat. CMA Name: Ai App Risk Level """
@@ -17660,6 +19073,8 @@ enum EventFieldName {
   anti_tamper_bypass_method
   """ Anti Tamper Bypass Result. CMA Name: Anti Tamper Bypass Result """
   anti_tamper_bypass_result
+  """ ID of the public API Key in the Cato Management Application. CMA Name: API Key ID """
+  api_key_id
   """ The name of the API, e.g. eventsFeed. CMA Name: Api Name """
   api_name
   """ Specifies whether the API is a query (read) or a mutation (create/update/delete). CMA Name: Api Type """
@@ -17686,7 +19101,7 @@ enum EventFieldName {
   audit_id
   """ Reason the interactive client authentication browser used a fallback engine. CMA Name: Auth Browser Fallback Reason """
   auth_browser_fallback_reason
-  """ Connectivity authentication method: unauthenticated, OATH2, LDAP or VPN. CMA Name: Authentication Method """
+  """ Authentication method. For connectivity events: unauthenticated, OATH2, LDAP or VPN. For Cato MCP server access: API Key or OAuth. CMA Name: Authentication Method """
   auth_method
   """ Examples: MFA or password. CMA Name: Authentication Type """
   authentication_type
@@ -17845,8 +19260,8 @@ enum EventFieldName {
   device_certificate
   """ The device compliance state at the time of the event, as reported by Intune. CMA Name: Device Compliance State """
   device_compliance_state
-  """ Risk score of device from CrowdStrike. CMA Name: Device Crowdstrike Risk Score """
-  device_crowdstrike_risk_score
+  """ CrowdStrike device risk score range and level; absent when no range applies. CMA Name: Device CrowdStrike Risk Score """
+  device_crowdstrike_risk_score_label
   """ Unique Cato ID for devices. CMA Name: Device ID """
   device_id
   """ Device Manufacturer. CMA Name: Device Manufacturer """
@@ -17909,7 +19324,7 @@ enum EventFieldName {
   email_subject
   """ The ID for the endpoint. CMA Name: Endpoint ID """
   endpoint_id
-  """ Outcome of the user's response to an Access Policy engagement prompt (Continue, Redirect, Block). CMA Name: Engagement Outcome Action """
+  """ Outcome of the user's response to an engagement prompt. CMA Name: Engagement Outcome Action """
   engagement_outcome_action
   """ The engine type associated with the event. CMA Name: Engine Type """
   engine_type
@@ -18055,6 +19470,8 @@ enum EventFieldName {
   logged_in_user
   """ Login action, values are: User portal (myvpn.catonetworks.com) or VPN client (Client or site traffic). CMA Name: Login Type """
   login_type
+  """ Machine-readable posture block context. CMA Name: Machine Readable Posture """
+  machine_readable_posture
   """ Matched count for each DLP data types found to the event. CMA Name: Matched Count """
   matched_count
   """ Matched counts for each DLP data types found to the event. CMA Name: Matched Counts """
@@ -18123,8 +19540,12 @@ enum EventFieldName {
   projects
   """ Prompt Page Selected Action. CMA Name: Prompt Action """
   prompt_action
+  """ Version of the protocol used. CMA Name: Protocol Version """
+  protocol_version
   """ The name of the provider, for example cloud provider - AWS. CMA Name: Provider Name """
   provider_name
+  """ Reason why the site web proxy ended the request. CMA Name: Proxy Error Code """
+  proxy_error_code
   """ Public source IP. CMA Name: Public Source IP """
   public_ip
   """ QoS Priority value. CMA Name: QoS Priority """
@@ -18355,7 +19776,7 @@ enum EventFieldName {
   user_awareness_method
   """ User ID. CMA Name: User ID """
   user_id
-  """ Freeform justification text entered by the user in response to an Access Policy engagement prompt. CMA Name: User Justification """
+  """ The option the user chose, or the text they entered, in response to an engagement prompt. CMA Name: User Justification """
   user_justification
   """ User that generated the event. CMA Name: User Name """
   user_name
@@ -18369,6 +19790,12 @@ enum EventFieldName {
   user_status
   """ The vendor that identified the incident, such as Cato or Microsoft. CMA Name: Vendor """
   vendor
+  """ ID of the application that performed the activity, as reported by the vendor. CMA Name: Vendor Actor App ID """
+  vendor_actor_app_id
+  """ Name of the application that performed the activity, as reported by the vendor. CMA Name: Vendor Actor App Name """
+  vendor_actor_app_name
+  """ Type of the actor as reported by the application. CMA Name: Vendor Actor Type """
+  vendor_actor_type
   """ Shows the id of the target user involved in an activity. CMA Name: Vendor Collaborator ID """
   vendor_collaborator_id
   """ Vendor Device Id. CMA Name: Vendor Device ID """
@@ -18537,6 +19964,16 @@ enum HaSubStatus {
   ok
 }
 
+""" Whether this account overrides an inherited shipping setting. """
+enum HardwareShippingEnablement {
+  """ Disable this setting for this account unless a child overrides it. """
+  DISABLED
+  """ Enable this setting for this account, overriding any ancestor setting. """
+  ENABLED
+  """ Use the nearest ancestor's override, or enable the setting when none is configured. """
+  INHERIT
+}
+
 enum IPSecV2InterfaceId {
   PRIMARY1
   PRIMARY2
@@ -18570,6 +20007,19 @@ enum IncidentCategory {
   OPERATIONAL
   OTHER
   SECURITY
+}
+
+enum Incoterms {
+  """ Economy shipping with duties and taxes paid. """
+  DDP_ECONOMY
+  """ Express shipping with duties and taxes paid. """
+  DDP_EXPRESS
+  """ Economy shipping; the customer pays import duties and taxes. """
+  DDU_ECONOMY
+  """ Express shipping; the customer pays import duties and taxes. """
+  DDU_EXPRESS
+  """ Self pickup (Ex Works). """
+  EXW
 }
 
 """ The action applied by the Internet Firewall if the rule is matched """
@@ -18980,6 +20430,46 @@ enum NetworkConfigDhcpOptionType {
   IP
 }
 
+""" The SNMPv3 USM authentication protocol. """
+enum NetworkConfigSnmpAuthProtocol {
+  """ HMAC-SHA-256 (RFC 7860). """
+  SHA_256
+}
+
+""" The SNMPv3 USM privacy (encryption) protocol. """
+enum NetworkConfigSnmpPrivacyProtocol {
+  """ AES-128 in CFB mode (RFC 3826). """
+  AES_128
+}
+
+""" The SNMPv3 security level the Socket agent serves. """
+enum NetworkConfigSnmpSecurityLevel {
+  """ Authentication and privacy (encryption) both required. """
+  AUTH_PRIV
+}
+
+""" WebUI administrator password state for a Socket. """
+enum NetworkConfigSocketWebUiPasswordState {
+  """ The Socket has an unexpired administrator password configured locally or centrally. """
+  CONFIGURED
+  """ The Socket uses its default administrator password. """
+  DEFAULT
+  """ The administrator password configured locally or centrally has expired. """
+  EXPIRED
+  """ The current password status cannot be determined. """
+  UNKNOWN
+  """ Centralized password management is not supported by this Socket. """
+  UNSUPPORTED
+}
+
+""" Observed Socket connectivity across all WAN interfaces. """
+enum NetworkConfigSocketWebUiSocketConnectivityStatus {
+  """ At least one WAN interface is connected. """
+  CONNECTED
+  """ All WAN interfaces are disconnected. """
+  DISCONNECTED
+}
+
 enum NetworkEventSourceEnum {
   BGP_SESSION
   DEVICE
@@ -18996,6 +20486,7 @@ enum NetworkXDREventTypeEnum {
   RESOLVED
 }
 
+""" Specifies whether an object is identified by its ID or name. """
 enum ObjectRefBy {
   ID
   NAME
@@ -19068,6 +20559,7 @@ enum OriginType {
   Zoom
 }
 
+""" Decision to approve or reject a partner access request. """
 enum PartnerAccessApprovalResponse {
   APPROVE
   REJECT
@@ -19098,9 +20590,13 @@ enum PeriodType {
 
 """ Enum for the type of time range a rule is active """
 enum PolicyActiveOnEnum {
+  """ Selects the ALWAYS option for Policy Active On Enum. """
   ALWAYS
+  """ Selects the CUSTOM RECURRING option for Policy Active On Enum. """
   CUSTOM_RECURRING
+  """ Selects the CUSTOM TIMEFRAME option for Policy Active On Enum. """
   CUSTOM_TIMEFRAME
+  """ Selects the WORKING HOURS option for Policy Active On Enum. """
   WORKING_HOURS
 }
 
@@ -19125,20 +20621,37 @@ enum PolicyElementPropertiesEnum {
   UPDATED
 }
 
+""" Allowed values that control policy level enum. """
 enum PolicyLevelEnum {
+  """ Selects the MAIN option for Policy Level Enum. """
   MAIN
+  """ Selects the SUB POLICY option for Policy Level Enum. """
   SUB_POLICY
 }
 
 """ Enum for the status of a policy mutation """
 enum PolicyMutationStatus {
+  """ Indicates that the operation did not complete successfully. """
   FAILURE
+  """ Indicates that the operation completed successfully. """
   SUCCESS
+}
+
+""" Lifecycle state of a policy revision. """
+enum PolicyRevisionState {
+  """ The last published revision: the policy currently applied to the account's traffic. """
+  ACTIVE
+  """ A revision that was published and later superseded by a newer published revision. Read-only. """
+  HISTORICAL
+  """ A working copy that has not been published yet. Visible only to the admin who owns it. """
+  UNPUBLISHED
 }
 
 """ Enum for the type of a policy revision """
 enum PolicyRevisionType {
+  """ Selects an unpublished working revision. """
   PRIVATE
+  """ Selects a published policy revision. """
   PUBLIC
 }
 
@@ -19160,12 +20673,17 @@ enum PolicyRulePositionEnum {
 
 """ Enum for the frequency of an alert event for a rule """
 enum PolicyRuleTrackingFrequencyEnum {
+  """ Selects the DAILY option for Policy Rule Tracking Frequency Enum. """
   DAILY
+  """ Selects the HOURLY option for Policy Rule Tracking Frequency Enum. """
   HOURLY
+  """ Selects the IMMEDIATE option for Policy Rule Tracking Frequency Enum. """
   IMMEDIATE
+  """ Selects the WEEKLY option for Policy Rule Tracking Frequency Enum. """
   WEEKLY
 }
 
+""" Identifies a regular policy rule, a sub-policy scoping rule, or a nested sub-rule. """
 enum PolicyRuleTypeEnum {
   """ Indicate rule is a regular policy rule """
   POLICY_RULE
@@ -19175,9 +20693,13 @@ enum PolicyRuleTypeEnum {
   SUB_RULE
 }
 
+""" Position of a section within a policy. """
 enum PolicySectionPositionEnum {
+  """ After the referenced section. """
   AFTER_SECTION
+  """ Before the referenced section. """
   BEFORE_SECTION
+  """ At the end of the policy. """
   LAST_IN_POLICY
 }
 
@@ -19195,7 +20717,9 @@ enum PolicySubRulePositionEnum {
 
 """ Enum for the state of a policy """
 enum PolicyToggleState {
+  """ Selects the DISABLED option for Policy Toggle State. """
   DISABLED
+  """ Selects the ENABLED option for Policy Toggle State. """
   ENABLED
 }
 
@@ -19359,25 +20883,29 @@ enum PostureSuppressedStatus {
   ENABLED
 }
 
+""" Actions available when traffic matches a Private Access rule. """
 enum PrivateAccessPolicyActionEnum {
+  """ Allow access to the matched private applications. """
   ALLOW
+  """ Block access to the matched private applications. """
   BLOCK
 }
 
-""" Defines Origin of the connection """
+""" Defines the origin of the connection. """
 enum PrivateAccessPolicyOriginEnum {
+  """ Any connection origin. """
   ANY
-  """ Any Remote option """
+  """ Any remote connection origin. """
   REMOTE
-  """ User is connecting from the Enterprise Browser """
+  """ User is connecting from the Enterprise Browser. """
   REMOTE_BROWSER
-  """ User is connecting from the SDP client """
+  """ User is connecting from the SDP client. """
   REMOTE_CLIENT
-  """ User is connecting from the Browser Extension """
+  """ User is connecting from the Browser Extension. """
   REMOTE_EXTENSION
-  """ User is connecting from the Application Portal """
+  """ User is connecting from the Application Portal. """
   REMOTE_PORTAL
-  """ User is connecting from Site """
+  """ User is connecting from Site. """
   SITE
 }
 
@@ -19389,6 +20917,14 @@ enum PrivateAppConnectivityStatus {
   DISCONNECTED
   """ No connectivity data available (probing disabled or no updates received) """
   NOT_REPORTING
+}
+
+""" How the health probe checks that a private application is reachable """
+enum PrivateAppProbingType {
+  """ Sends ICMP echo requests (ping) to the application """
+  ICMP_PING
+  """ Opens a TCP connection to the application on the probing port """
+  TCP_CONNECT
 }
 
 enum ProtoType {
@@ -19455,6 +20991,78 @@ enum RemotePortFwdRestrictionType {
   BLOCK_LIST
 }
 
+""" Field of the report data that a filter can apply to. """
+enum ReportingReportDataFilterField {
+  """ Best-practice area. """
+  AREA
+  """ Status of a best-practice check. """
+  CHECK_STATUS
+  """ Label attached to the best-practice check. """
+  LABEL
+  """ Severity of the best-practice check. """
+  SEVERITY
+  """ Name of the site. """
+  SITE_NAME
+  """ Name of the source site. """
+  SRC_SITE_NAME
+  """ Name of the subnet. """
+  SUBNET_NAME
+  """ Name of the user. """
+  USER_NAME
+}
+
+""" Day of the month on which a monthly report is generated. """
+enum ReportingReportMonthlyGenerationDay {
+  """ The first day of the month. """
+  FIRST_DAY
+  """ The first Monday of the month. """
+  FIRST_MONDAY
+}
+
+""" File format of a generated report. """
+enum ReportingReportRenderingFormat {
+  """ A ZIP archive containing a CSV file for each data widget and report metadata. """
+  CSV
+  """ A PDF document with the report pages laid out as in the template. """
+  PDF
+}
+
+""" Lifecycle status of a report run. """
+enum ReportingReportRunStatus {
+  """ The run was cancelled while pending and no file was generated. """
+  CANCELLED
+  """ Generation failed. The reason is in `failureReason`. """
+  FAILED
+  """ The run is queued and generation has not started. """
+  PENDING
+  """ Generation is in progress. """
+  RUNNING
+  """ Generation finished and the file is available through `downloadLink`. """
+  SUCCEEDED
+}
+
+""" How a report run was started. """
+enum ReportingReportRunTrigger {
+  """ On demand, from the user interface or the `generateReport` mutation. """
+  ON_DEMAND
+  """ By the daily schedule of the report configuration. """
+  SCHEDULED_DAILY
+  """ By the monthly schedule of the report configuration. """
+  SCHEDULED_MONTHLY
+  """ By the weekly schedule of the report configuration. """
+  SCHEDULED_WEEKLY
+}
+
+""" How often a scheduled report is generated. """
+enum ReportingReportScheduleFrequency {
+  """ Every day. """
+  DAILY
+  """ Every month, on the day given by `dayOfMonth`. """
+  MONTHLY
+  """ Every week, on the day given by `dayOfWeek`. """
+  WEEKLY
+}
+
 enum ResourceRoleEnum {
   ADDED
   ATTACKED
@@ -19505,6 +21113,7 @@ enum RiskScore {
   MEDIUM
 }
 
+""" Risk severity categories available for user risk-score conditions. """
 enum RiskScoreCategory {
   ANY
   CRITICAL
@@ -19513,6 +21122,7 @@ enum RiskScoreCategory {
   MEDIUM
 }
 
+""" Comparison operators for evaluating a risk score against a category threshold. """
 enum RiskScoreOperator {
   GTE
   LTE
@@ -19586,6 +21196,7 @@ enum ScanResult {
   VIRUS_FOUND
 }
 
+""" The severity assigned to a story in the analyst feedback. """
 enum SeverityEnum {
   High
   Low
@@ -19966,47 +21577,55 @@ enum SortDirectionEnum {
   desc
 }
 
+""" Direction in which to sort results. """
 enum SortOrder {
   ASC
   DESC
 }
 
-""" The action applied by the split tunnel if the rule is matched """
+""" The action applied by the Split Tunnel policy when the rule matches. """
 enum SplitTunnelActionEnum {
-  """ Route all traffic to Cato - Will be Deprecated by ROUTE_ALL_TO_CATO_EXCEPT """
+  """ Route all traffic to Cato - Will be Deprecated by ROUTE_ALL_TO_CATO_EXCEPT. """
   EXCLUDE
-  """ Route all traffic Out-of-Tunnel - Will be Deprecated by ROUTE_ONLY_SELECTED """
+  """ Route all traffic Out-of-Tunnel - Will be Deprecated by ROUTE_ONLY_SELECTED. """
   INCLUDE
+  """ Disable split tunneling for matching users. """
   OFF
-  """ Route all traffic to Cato """
+  """ Route all traffic to Cato. """
   ROUTE_ALL_TO_CATO_EXCEPT
-  """ Route all traffic Out-of-Tunnel """
+  """ Route all traffic Out-of-Tunnel. """
   ROUTE_ONLY_SELECTED
-  """ User choose routing preference """
+  """ The user chooses the routing preference. """
   USER_DEFINED
 }
 
+""" Coverage choices that determine which traffic a Split Tunnel rule affects. """
 enum SplitTunnelCoverageEnum {
-  """ All Ports and Protocols """
+  """ All Ports and Protocols. """
   ALL
-  """ Web-only (PAC based) """
+  """ Web-only (PAC based). """
   WEB_ONLY
 }
 
-""" The action applied by the split tunnel if the rule is matched """
+""" Local-network (LAN) access behavior for split tunnel routing settings. """
 enum SplitTunnelRoutingPriorityEnum {
+  """ Allow direct local-network access by giving LAN routes priority over the Cato tunnel. """
   LAN
+  """ Block direct LAN access, except for explicit destination exclusions. Requires all ports and protocols with route-all-to-Cato or split-tunnel-disabled routing. """
   TUNNEL
 }
 
+""" Source-network categories available as Split Tunnel rule criteria. """
 enum SplitTunnelSourceNetworkTypeEnum {
+  """ Any source network. """
   ANY
-  """ Any Managed Network """
+  """ Any Managed Network. """
   ANY_MANAGED_NETWORK
-  """ Any Unmanaged Network """
+  """ Any Unmanaged Network. """
   ANY_UNMANAGED_NETWORK
 }
 
+""" The family of detection engine that produced the incident. """
 enum StoryEngineTypeEnum {
   ANOMALY
   ENDPOINT
@@ -20015,6 +21634,7 @@ enum StoryEngineTypeEnum {
   THREAT
 }
 
+""" The detection producer associated with the incident. """
 enum StoryProducerEnum {
   AnomalyEvents
   AnomalyExperience
@@ -20047,6 +21667,7 @@ enum StorySortFieldName {
   updatedAt
 }
 
+""" The lifecycle status of an XDR story. """
 enum StoryStatusEnum {
   Closed
   Monitoring
@@ -20056,6 +21677,7 @@ enum StoryStatusEnum {
   Reopened
 }
 
+""" The investigation conclusion recorded for a story. """
 enum StoryVerdictEnum {
   Benign
   ConfigurationIssue
@@ -20071,7 +21693,9 @@ enum StoryVerdictEnum {
   UnderlayIssue
 }
 
+""" Allowed values that control sub policy property. """
 enum SubPolicyProperty {
+  """ Selects the READ ONLY option for Sub Policy Property. """
   READ_ONLY
 }
 
@@ -20284,6 +21908,7 @@ enum UsersGroupImportType {
   SCIM
 }
 
+""" The vendor associated with the incident. """
 enum VendorEnum {
   CATO
   MICROSOFT
@@ -20421,19 +22046,19 @@ enum WifiSsidCategory {
   GUEST
 }
 
-""" The action applied by the Always on policy if the rule is matched """
+""" The action applied by the Always On policy when the rule matches. """
 enum ZtnaAlwaysOnRuleActionEnum {
-  """ Enforce always on policy. """
+  """ Enforce the Always On policy. """
   ENFORCE
-  """ On demand always on policy. """
+  """ Always On is applied on demand. """
   IGNORE
 }
 
-""" Return the time unit of the duration time """
+""" The time unit of the disconnection duration. """
 enum ZtnaAlwaysOnTimeUnit {
-  """ Time in hours """
+  """ Time in hours. """
   HOURS
-  """ Time in minutes """
+  """ Time in minutes. """
   MINUTES
 }
 
@@ -20445,6 +22070,14 @@ enum ZtnaAppConnectorConnectivityStatus {
 enum ZtnaAppConnectorInterfaceType {
   CATO
   LAN
+}
+
+""" IP assignment mode of a ZTNA App Connector's LAN interface """
+enum ZtnaAppConnectorIpAssignmentMode {
+  """ Address, gateway and DNS servers are leased from a DHCP server """
+  DHCP
+  """ Address, gateway and DNS servers are configured statically """
+  STATIC
 }
 
 enum ZtnaAppConnectorSnapshotProbingStatus {
@@ -20495,6 +22128,7 @@ interface Activity {
   resourceId: ID!
 }
 
+""" Identifies the administrator or API key that performed an action. """
 interface ActorRef implements ObjectRef {
   id: ID!
   name: String!
@@ -20647,6 +22281,7 @@ interface IPolicyMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" Common fields implemented by IPolicy Rule values. """
 interface IPolicyRule {
   description: String
   enabled: Boolean!
@@ -20682,6 +22317,10 @@ interface License {
   status: LicenseStatus!
 }
 
+"""
+Common incident information aggregated into a story. Use the concrete incident type for
+producer-specific fields.
+"""
 interface MergedIncident {
   analystFeedback: AnalystFeedback
   categories: [IncidentCategory!]!
@@ -20798,6 +22437,7 @@ interface SubPolicyPayload {
   properties: [SubPolicyProperty!]!
 }
 
+""" Common fields implemented by User Attributes values. """
 interface UserAttributes {
   riskScore: RiskScoreCondition!
 }
@@ -20807,6 +22447,7 @@ union DegradedStatusArgs = DegradedStatusBasicDataArgs | DegradedStatusLastConne
 
 union DeviceNetworkRef = FloatingSubnetRef | GlobalIpRangeRef | GlobalRangeRef | SiteNetworkSubnetRef
 
+""" Possible result types for value. """
 union Value = DateValue | Entity | StringValue
 
 

@@ -32,6 +32,11 @@ mutation policySocketBypassRemoveSection ($accountId: ID!, $socketBypassPolicyMu
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

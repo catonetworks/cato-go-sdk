@@ -77,6 +77,11 @@ mutation policyRemotePortFwdAddRule ($remotePortFwdAddRuleInput: RemotePortFwdAd
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

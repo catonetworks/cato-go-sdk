@@ -93,6 +93,11 @@ query policySplitTunnelPolicy ($accountId: ID!, $splitTunnelPolicyInput: SplitTu
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

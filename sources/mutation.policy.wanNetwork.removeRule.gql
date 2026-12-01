@@ -358,6 +358,11 @@ mutation policyWanNetworkRemoveRule ($wanNetworkRemoveRuleInput: WanNetworkRemov
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

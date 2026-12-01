@@ -43,6 +43,10 @@ mutation policyApplicationControlAddRule ($applicationControlAddRuleInput: Appli
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 								sanctionedAppsCategory {
 									id
 									name
@@ -233,6 +237,10 @@ mutation policyApplicationControlAddRule ($applicationControlAddRuleInput: Appli
 									name
 								}
 								customCategory {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -453,6 +461,10 @@ mutation policyApplicationControlAddRule ($applicationControlAddRuleInput: Appli
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 								sanctionedAppsCategory {
 									id
 									name
@@ -652,6 +664,11 @@ mutation policyApplicationControlAddRule ($applicationControlAddRuleInput: Appli
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

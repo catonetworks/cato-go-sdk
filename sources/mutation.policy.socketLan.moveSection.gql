@@ -32,6 +32,11 @@ mutation policySocketLanMoveSection ($policyMoveSectionInput: PolicyMoveSectionI
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

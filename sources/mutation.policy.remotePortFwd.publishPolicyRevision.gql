@@ -101,6 +101,11 @@ mutation policyRemotePortFwdPublishPolicyRevision ($accountId: ID!, $policyPubli
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

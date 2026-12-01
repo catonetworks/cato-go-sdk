@@ -32,6 +32,11 @@ mutation policyZtnaAlwaysOnMoveSection ($accountId: ID!, $ztnaAlwaysOnPolicyMuta
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

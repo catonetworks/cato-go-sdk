@@ -32,6 +32,11 @@ mutation policyTerminalServerUpdateSection ($accountId: ID!, $terminalServerPoli
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

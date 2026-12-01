@@ -32,6 +32,11 @@ mutation policyAppTenantRestrictionMoveSection ($policyMoveSectionInput: PolicyM
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

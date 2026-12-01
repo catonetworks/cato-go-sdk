@@ -222,6 +222,11 @@ query policySocketBypassPolicy ($accountId: ID!, $socketBypassPolicyInput: Socke
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

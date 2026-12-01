@@ -822,6 +822,9 @@ mutation xdrAnalystFeedback ($accountId: ID!, $analystFeedbackInput: AnalystFeed
 									description
 									type
 									eventIds
+									eventsData {
+										__typename
+									}
 									muted
 								}
 							}

@@ -40,6 +40,13 @@ mutation replaceSiteBwLicense ($accountId: ID!, $input: ReplaceSiteBwLicenseInpu
 						}
 						allocatedBandwidth
 					}
+					appConnectors {
+						appConnectorPooledBandwidthLicenseAppConnector: appConnector {
+							id
+							name
+						}
+						allocatedBandwidth
+					}
 					accounts {
 						accountPartnerPooledBandwidthLicenseAccount: account {
 							id

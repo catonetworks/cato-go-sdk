@@ -177,6 +177,9 @@ mutation policySocketLanFirewallMoveRule ($accountId: ID!, $socketLanPolicyMutat
 							id
 							name
 						}
+						access {
+							action
+						}
 					}
 					revision {
 						id
@@ -185,6 +188,11 @@ mutation policySocketLanFirewallMoveRule ($accountId: ID!, $socketLanPolicyMutat
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					status
 					errors {

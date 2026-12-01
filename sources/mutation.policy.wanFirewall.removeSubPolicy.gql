@@ -446,6 +446,11 @@ mutation policyWanFirewallRemoveSubPolicy ($wanFirewallRemoveSubPolicyInput: Wan
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					subPolicies {
 						policy {

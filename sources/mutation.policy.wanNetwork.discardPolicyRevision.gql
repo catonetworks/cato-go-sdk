@@ -382,6 +382,11 @@ mutation policyWanNetworkDiscardPolicyRevision ($accountId: ID!, $policyDiscardR
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

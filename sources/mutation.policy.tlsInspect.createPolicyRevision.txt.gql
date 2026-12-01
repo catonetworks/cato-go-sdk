@@ -175,6 +175,11 @@ mutation policyTlsInspectCreatePolicyRevision ($policyCreateRevisionInput: Polic
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 					additionalAttributesTlsInspectPolicy: additionalAttributes {
 						defaultRuleAction

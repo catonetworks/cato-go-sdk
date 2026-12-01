@@ -381,6 +381,11 @@ query wanNetworkPolicy ($accountId: ID!, $wanNetworkPolicyInput: WanNetworkPolic
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

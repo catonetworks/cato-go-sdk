@@ -81,6 +81,11 @@ mutation policyZtnaAlwaysOnDiscardPolicyRevision ($accountId: ID!, $ztnaAlwaysOn
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

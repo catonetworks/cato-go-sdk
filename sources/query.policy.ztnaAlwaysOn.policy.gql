@@ -80,6 +80,11 @@ query policyZtnaAlwaysOnPolicy ($accountId: ID!, $ztnaAlwaysOnPolicyInput: ZtnaA
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

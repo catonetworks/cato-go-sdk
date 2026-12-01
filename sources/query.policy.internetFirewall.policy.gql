@@ -389,6 +389,11 @@ query internetFirewallPolicy ($accountId: ID!, $internetFirewallPolicyInput: Int
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				subPolicies {
 					policy {

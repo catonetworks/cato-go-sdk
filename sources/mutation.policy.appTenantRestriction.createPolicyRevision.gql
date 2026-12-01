@@ -132,6 +132,11 @@ mutation policyAppTenantRestrictionCreatePolicyRevision ($policyCreateRevisionIn
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

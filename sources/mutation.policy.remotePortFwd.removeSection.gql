@@ -32,6 +32,11 @@ mutation policyRemotePortFwdRemoveSection ($policyRemoveSectionInput: PolicyRemo
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

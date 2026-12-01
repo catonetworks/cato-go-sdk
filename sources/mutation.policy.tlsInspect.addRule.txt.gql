@@ -151,6 +151,11 @@ mutation policyTlsInspectAddRule ($tlsInspectAddRuleInput: TlsInspectAddRuleInpu
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

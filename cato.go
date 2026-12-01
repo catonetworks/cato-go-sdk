@@ -41,6 +41,16 @@ type Errors struct {
 
 // New function as wrapper to client
 func New(url string, token string, accountId string, httpClient *http.Client, headers map[string]string) (*Client, error) {
+	passwordClient := http.Client{Timeout: 60 * time.Second}
+	if httpClient != nil {
+		passwordClient = *httpClient
+		if passwordClient.Timeout == 0 {
+			passwordClient.Timeout = 60 * time.Second
+		}
+	}
+	passwordClient.CheckRedirect = func(_ *http.Request, _ []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
 
 	// if an HTTP client is not provided, leverage the retry-enabled HTTP client
 	// which allows for built-in support for rate limit and exponential backoff/retryconfiguration profile
@@ -70,6 +80,9 @@ func New(url string, token string, accountId string, httpClient *http.Client, he
 			return next(ctx, req, gqlInfo, res)
 		})
 	gqlClient.CustomDo = func(ctx context.Context, req *http.Request, gqlInfo *clientv2.GQLRequestInfo, res any) error {
+		if gqlInfo.Request.OperationName == "SocketWebUiUpdatePassword" {
+			return executeSocketPasswordUpdate(&passwordClient, req, res)
+		}
 		return executeGQLWithTrace(ctx, gqlClient, req, gqlInfo, res)
 	}
 

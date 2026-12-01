@@ -132,6 +132,11 @@ mutation policyAppTenantRestrictionPublishPolicyRevision ($accountId: ID!, $appT
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

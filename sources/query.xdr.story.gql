@@ -819,6 +819,12 @@ query xdrStoryQuery ($accountID: ID!, $storyId: ID, $producer: StoryProducerEnum
 							type
 							... on AccountOperationsTimelineEvent {
 								eventIds
+								eventsData {
+									eventId
+									createdDate
+									title
+									description
+								}
 								muted
 							}
 						}

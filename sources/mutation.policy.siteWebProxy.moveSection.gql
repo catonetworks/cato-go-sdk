@@ -32,6 +32,11 @@ mutation policySiteWebProxyMoveSection ($accountId: ID!, $siteWebProxyPolicyMuta
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

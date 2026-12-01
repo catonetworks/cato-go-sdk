@@ -64,6 +64,11 @@ query policySdpStaticIpAllocationPolicy ($accountId: ID!, $sdpStaticIpAllocation
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

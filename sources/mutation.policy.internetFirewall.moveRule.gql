@@ -363,6 +363,11 @@ mutation policyInternetFirewallMoveRule ($internetFirewallPolicyMutationInput: I
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

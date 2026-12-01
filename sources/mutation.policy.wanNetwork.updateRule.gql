@@ -358,6 +358,11 @@ mutation policyWanNetworkUpdateRule ($wanNetworkUpdateRuleInput: WanNetworkUpdat
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

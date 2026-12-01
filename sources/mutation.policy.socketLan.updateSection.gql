@@ -32,6 +32,11 @@ mutation policySocketLanUpdateSection ($socketLanPolicyMutationInput: SocketLanP
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

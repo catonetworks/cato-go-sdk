@@ -10,6 +10,26 @@ query notificationIntegrationWebhookList ($accountId: ID!) {
 					requestMethod
 					auth {
 						authType
+						... on BasicAuth {
+							username
+						}
+						... on CustomHeaderAuth {
+							name
+						}
+						... on CustomHeadersAuth {
+							plainHeaders {
+								name
+								value
+							}
+							secretHeaders {
+								name
+							}
+						}
+						... on OAuth2ClientCredentialsAuth {
+							clientId
+							authUrl
+							scope
+						}
 					}
 					header {
 						name

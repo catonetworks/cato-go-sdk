@@ -66,6 +66,11 @@ mutation policyTerminalServerPublishPolicyRevision ($accountId: ID!, $terminalSe
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

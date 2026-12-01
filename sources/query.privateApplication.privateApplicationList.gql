@@ -20,6 +20,8 @@ query privateApplicationPrivateApplicationList ($accountId: ID!, $privateApplica
 				privateAppProbing {
 					id
 					type
+					probingType
+					port
 					interval
 					faultThresholdDown
 				}

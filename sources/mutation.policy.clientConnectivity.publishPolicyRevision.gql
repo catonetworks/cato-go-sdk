@@ -86,6 +86,11 @@ mutation policyClientConnectivityPublishPolicyRevision ($accountId: ID!, $client
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

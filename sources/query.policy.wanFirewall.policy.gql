@@ -445,6 +445,11 @@ query wanFirewallPolicy ($accountId: ID!, $wanFirewallPolicyInput: WanFirewallPo
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				subPolicies {
 					policy {

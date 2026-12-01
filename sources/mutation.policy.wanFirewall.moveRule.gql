@@ -419,6 +419,11 @@ mutation policyWanFirewallMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, 
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

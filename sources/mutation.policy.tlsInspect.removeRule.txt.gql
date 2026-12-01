@@ -151,6 +151,11 @@ mutation policyTlsInspectRemoveRule ($tlsInspectRemoveRuleInput: TlsInspectRemov
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {

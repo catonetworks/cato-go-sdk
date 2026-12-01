@@ -32,6 +32,11 @@ mutation policyTlsInspectRemoveSection ($policyRemoveSectionInput: PolicyRemoveS
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 			}
 		}

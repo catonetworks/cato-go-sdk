@@ -827,6 +827,9 @@ query xdr ($storyInput: StoryInput!, $accountID: ID!) {
 									description
 									type
 									eventIds
+									eventsData {
+										__typename
+									}
 									muted
 								}
 							}

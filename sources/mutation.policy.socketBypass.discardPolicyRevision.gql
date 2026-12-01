@@ -223,6 +223,11 @@ mutation policySocketBypassDiscardPolicyRevision ($accountId: ID!, $socketBypass
 						changes
 						createdTime
 						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
 					}
 				}
 				status

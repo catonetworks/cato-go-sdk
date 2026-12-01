@@ -113,6 +113,11 @@ mutation policyPrivateAccessMoveRule ($accountID: ID!, $input: PolicyMoveRuleInp
 					changes
 					createdTime
 					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {
