@@ -39,18 +39,10 @@ type Errors struct {
 	Path    []string `json:"path"`
 }
 
-// New function as wrapper to client
+// New wraps the configured HTTP client. Socket password rotation uses a direct
+// HTTP transport, including when httpClient wraps it with go-retryablehttp.
 func New(url string, token string, accountId string, httpClient *http.Client, headers map[string]string) (*Client, error) {
-	passwordClient := http.Client{Timeout: 60 * time.Second}
-	if httpClient != nil {
-		passwordClient = *httpClient
-		if passwordClient.Timeout == 0 {
-			passwordClient.Timeout = 60 * time.Second
-		}
-	}
-	passwordClient.CheckRedirect = func(_ *http.Request, _ []*http.Request) error {
-		return http.ErrUseLastResponse
-	}
+	rotationHTTPClient := httpClient
 
 	// if an HTTP client is not provided, leverage the retry-enabled HTTP client
 	// which allows for built-in support for rate limit and exponential backoff/retryconfiguration profile
@@ -81,7 +73,7 @@ func New(url string, token string, accountId string, httpClient *http.Client, he
 		})
 	gqlClient.CustomDo = func(ctx context.Context, req *http.Request, gqlInfo *clientv2.GQLRequestInfo, res any) error {
 		if gqlInfo.Request.OperationName == "SocketWebUiUpdatePassword" {
-			return executeSocketPasswordUpdate(&passwordClient, req, res)
+			return executeSocketPasswordUpdate(rotationHTTPClient, req, res)
 		}
 		return executeGQLWithTrace(ctx, gqlClient, req, gqlInfo, res)
 	}
