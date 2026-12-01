@@ -16,7 +16,7 @@
  }
  
 @@ -20386,3 +20390,159 @@
- 
+ """ Possible result types for value. """
  union Value = DateValue | Entity | StringValue
  
 +
