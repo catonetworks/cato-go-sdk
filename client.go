@@ -106,6 +106,7 @@ type CatoClient interface {
 	NetworkConfigSnmpUpdateProfileList(ctx context.Context, accountID string, networkConfigSnmpUpdateProfileListInput cato_models.NetworkConfigSnmpUpdateProfileListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpUpdateProfileList, error)
 	NetworkConfigSnmpUpdateSiteSettings(ctx context.Context, accountID string, networkConfigSnmpUpdateSiteSettingsInput cato_models.NetworkConfigSnmpUpdateSiteSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpUpdateSiteSettings, error)
 	NetworkConfigSnmpUpdateSiteSettingsList(ctx context.Context, accountID string, networkConfigSnmpUpdateSiteSettingsListInput cato_models.NetworkConfigSnmpUpdateSiteSettingsListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpUpdateSiteSettingsList, error)
+	SocketWebUIUpdatePassword(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIUpdatePasswordInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIUpdatePassword, error)
 	NotificationCreateMailingList(ctx context.Context, accountID string, createMailingListInput cato_models.CreateMailingListInput, interceptors ...clientv2.RequestInterceptor) (*NotificationCreateMailingList, error)
 	NotificationCreateSubscriptionGroup(ctx context.Context, accountID string, createSubscriptionGroupInput cato_models.CreateSubscriptionGroupInput, interceptors ...clientv2.RequestInterceptor) (*NotificationCreateSubscriptionGroup, error)
 	NotificationDeleteMailingList(ctx context.Context, accountID string, mailingListRefInput cato_models.MailingListRefInput, interceptors ...clientv2.RequestInterceptor) (*NotificationDeleteMailingList, error)
@@ -627,6 +628,8 @@ type CatoClient interface {
 	NetworkConfigSnmpProfileList(ctx context.Context, accountID string, networkConfigSnmpProfileListInput cato_models.NetworkConfigSnmpProfileListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpProfileList, error)
 	NetworkConfigSnmpSiteSettings(ctx context.Context, accountID string, siteRefInput cato_models.SiteRefInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpSiteSettings, error)
 	NetworkConfigSnmpSiteSettingsList(ctx context.Context, accountID string, networkConfigSnmpSiteSettingsListInput cato_models.NetworkConfigSnmpSiteSettingsListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpSiteSettingsList, error)
+	SocketWebUIPasswordStatus(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIPasswordStatusInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIPasswordStatus, error)
+	SocketWebUIPasswordStatusList(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIPasswordStatusListInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIPasswordStatusList, error)
 	Notification(ctx context.Context, accountID string, mailingListRefInput cato_models.MailingListRefInput, webhookIntegrationRefInput cato_models.WebhookIntegrationRefInput, webhookTemplateRefInput cato_models.WebhookTemplateRefInput, subscriptionGroupRefInput cato_models.SubscriptionGroupRefInput, interceptors ...clientv2.RequestInterceptor) (*Notification, error)
 	NotificationIntegrationReferenceBodyTemplate(ctx context.Context, accountID string, webhookTemplateRefInput cato_models.WebhookTemplateRefInput, interceptors ...clientv2.RequestInterceptor) (*NotificationIntegrationReferenceBodyTemplate, error)
 	NotificationIntegrationReferenceBodyTemplateList(ctx context.Context, accountID string, interceptors ...clientv2.RequestInterceptor) (*NotificationIntegrationReferenceBodyTemplateList, error)
@@ -16890,6 +16893,96 @@ func (t *NetworkConfigSnmpUpdateSiteSettingsList_NetworkConfig) GetSnmp() *Netwo
 		t = &NetworkConfigSnmpUpdateSiteSettingsList_NetworkConfig{}
 	}
 	return &t.Snmp
+}
+
+type SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket) GetID() string {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket{}
+	}
+	return t.ID
+}
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket) GetName() string {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket{}
+	}
+	return t.Name
+}
+
+type SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus struct {
+	ExpiresAt                *string                                                                                  "json:\"expiresAt,omitempty\" graphql:\"expiresAt\""
+	LastUpdated              *string                                                                                  "json:\"lastUpdated,omitempty\" graphql:\"lastUpdated\""
+	PasswordStatus           cato_models.NetworkConfigSocketWebUIPasswordState                                        "json:\"passwordStatus\" graphql:\"passwordStatus\""
+	Socket                   SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket "json:\"socket\" graphql:\"socket\""
+	SocketConnectivityStatus *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus                            "json:\"socketConnectivityStatus,omitempty\" graphql:\"socketConnectivityStatus\""
+}
+
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus) GetExpiresAt() *string {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus{}
+	}
+	return t.ExpiresAt
+}
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus) GetLastUpdated() *string {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus{}
+	}
+	return t.LastUpdated
+}
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus) GetPasswordStatus() *cato_models.NetworkConfigSocketWebUIPasswordState {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus{}
+	}
+	return &t.PasswordStatus
+}
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus) GetSocket() *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus{}
+	}
+	return &t.Socket
+}
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus) GetSocketConnectivityStatus() *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus{}
+	}
+	return t.SocketConnectivityStatus
+}
+
+type SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword struct {
+	PasswordStatus SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus "json:\"passwordStatus\" graphql:\"passwordStatus\""
+}
+
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword) GetPasswordStatus() *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword{}
+	}
+	return &t.PasswordStatus
+}
+
+type SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI struct {
+	UpdatePassword *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword "json:\"updatePassword,omitempty\" graphql:\"updatePassword\""
+}
+
+func (t *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI) GetUpdatePassword() *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI{}
+	}
+	return t.UpdatePassword
+}
+
+type SocketWebUiUpdatePassword_NetworkConfig struct {
+	SocketWebUI SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI "json:\"socketWebUi\" graphql:\"socketWebUi\""
+}
+
+func (t *SocketWebUiUpdatePassword_NetworkConfig) GetSocketWebUI() *SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI {
+	if t == nil {
+		t = &SocketWebUiUpdatePassword_NetworkConfig{}
+	}
+	return &t.SocketWebUI
 }
 
 type NotificationCreateMailingList_Notification_CreateMailingList_MailingList_Admin struct {
@@ -319883,6 +319976,193 @@ func (t *NetworkConfigSnmpSiteSettingsList_NetworkConfig) GetSnmp() *NetworkConf
 	return &t.Snmp
 }
 
+type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket) GetID() string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket{}
+	}
+	return t.ID
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket) GetName() string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket{}
+	}
+	return t.Name
+}
+
+type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus struct {
+	ExpiresAt                *string                                                                   "json:\"expiresAt,omitempty\" graphql:\"expiresAt\""
+	LastUpdated              *string                                                                   "json:\"lastUpdated,omitempty\" graphql:\"lastUpdated\""
+	PasswordStatus           cato_models.NetworkConfigSocketWebUIPasswordState                         "json:\"passwordStatus\" graphql:\"passwordStatus\""
+	Socket                   SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket "json:\"socket\" graphql:\"socket\""
+	SocketConnectivityStatus *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus             "json:\"socketConnectivityStatus,omitempty\" graphql:\"socketConnectivityStatus\""
+}
+
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetExpiresAt() *string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return t.ExpiresAt
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetLastUpdated() *string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return t.LastUpdated
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetPasswordStatus() *cato_models.NetworkConfigSocketWebUIPasswordState {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return &t.PasswordStatus
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetSocket() *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return &t.Socket
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetSocketConnectivityStatus() *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return t.SocketConnectivityStatus
+}
+
+type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI struct {
+	PasswordStatus *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus "json:\"passwordStatus,omitempty\" graphql:\"passwordStatus\""
+}
+
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI) GetPasswordStatus() *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI{}
+	}
+	return t.PasswordStatus
+}
+
+type SocketWebUiPasswordStatus_NetworkConfig struct {
+	SocketWebUI SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI "json:\"socketWebUi\" graphql:\"socketWebUi\""
+}
+
+func (t *SocketWebUiPasswordStatus_NetworkConfig) GetSocketWebUI() *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig{}
+	}
+	return &t.SocketWebUI
+}
+
+type SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket) GetID() string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket{}
+	}
+	return t.ID
+}
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket) GetName() string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket{}
+	}
+	return t.Name
+}
+
+type SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items struct {
+	ExpiresAt                *string                                                                                 "json:\"expiresAt,omitempty\" graphql:\"expiresAt\""
+	LastUpdated              *string                                                                                 "json:\"lastUpdated,omitempty\" graphql:\"lastUpdated\""
+	PasswordStatus           cato_models.NetworkConfigSocketWebUIPasswordState                                       "json:\"passwordStatus\" graphql:\"passwordStatus\""
+	Socket                   SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket "json:\"socket\" graphql:\"socket\""
+	SocketConnectivityStatus *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus                           "json:\"socketConnectivityStatus,omitempty\" graphql:\"socketConnectivityStatus\""
+}
+
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items) GetExpiresAt() *string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items{}
+	}
+	return t.ExpiresAt
+}
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items) GetLastUpdated() *string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items{}
+	}
+	return t.LastUpdated
+}
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items) GetPasswordStatus() *cato_models.NetworkConfigSocketWebUIPasswordState {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items{}
+	}
+	return &t.PasswordStatus
+}
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items) GetSocket() *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items_Socket {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items{}
+	}
+	return &t.Socket
+}
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items) GetSocketConnectivityStatus() *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items{}
+	}
+	return t.SocketConnectivityStatus
+}
+
+type SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Paging{}
+	}
+	return t.Total
+}
+
+type SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList struct {
+	Items  []*SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items "json:\"items\" graphql:\"items\""
+	Paging SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Paging   "json:\"paging\" graphql:\"paging\""
+}
+
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList) GetItems() []*SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Items {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList{}
+	}
+	return t.Items
+}
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList) GetPaging() *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList_Paging {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList{}
+	}
+	return &t.Paging
+}
+
+type SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI struct {
+	PasswordStatusList *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList "json:\"passwordStatusList,omitempty\" graphql:\"passwordStatusList\""
+}
+
+func (t *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI) GetPasswordStatusList() *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI_PasswordStatusList {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI{}
+	}
+	return t.PasswordStatusList
+}
+
+type SocketWebUiPasswordStatusList_NetworkConfig struct {
+	SocketWebUI SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI "json:\"socketWebUi\" graphql:\"socketWebUi\""
+}
+
+func (t *SocketWebUiPasswordStatusList_NetworkConfig) GetSocketWebUI() *SocketWebUiPasswordStatusList_NetworkConfig_SocketWebUI {
+	if t == nil {
+		t = &SocketWebUiPasswordStatusList_NetworkConfig{}
+	}
+	return &t.SocketWebUI
+}
+
 type Notification_Notification_MailingListList_Items_Admin struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -386489,6 +386769,17 @@ func (t *NetworkConfigSnmpUpdateSiteSettingsList) GetNetworkConfig() *NetworkCon
 	return t.NetworkConfig
 }
 
+type SocketWebUIUpdatePassword struct {
+	NetworkConfig *SocketWebUiUpdatePassword_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *SocketWebUIUpdatePassword) GetNetworkConfig() *SocketWebUiUpdatePassword_NetworkConfig {
+	if t == nil {
+		t = &SocketWebUIUpdatePassword{}
+	}
+	return t.NetworkConfig
+}
+
 type NotificationCreateMailingList struct {
 	Notification *NotificationCreateMailingList_Notification "json:\"notification,omitempty\" graphql:\"notification\""
 }
@@ -392216,6 +392507,28 @@ type NetworkConfigSnmpSiteSettingsList struct {
 func (t *NetworkConfigSnmpSiteSettingsList) GetNetworkConfig() *NetworkConfigSnmpSiteSettingsList_NetworkConfig {
 	if t == nil {
 		t = &NetworkConfigSnmpSiteSettingsList{}
+	}
+	return t.NetworkConfig
+}
+
+type SocketWebUIPasswordStatus struct {
+	NetworkConfig *SocketWebUiPasswordStatus_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *SocketWebUIPasswordStatus) GetNetworkConfig() *SocketWebUiPasswordStatus_NetworkConfig {
+	if t == nil {
+		t = &SocketWebUIPasswordStatus{}
+	}
+	return t.NetworkConfig
+}
+
+type SocketWebUIPasswordStatusList struct {
+	NetworkConfig *SocketWebUiPasswordStatusList_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *SocketWebUIPasswordStatusList) GetNetworkConfig() *SocketWebUiPasswordStatusList_NetworkConfig {
+	if t == nil {
+		t = &SocketWebUIPasswordStatusList{}
 	}
 	return t.NetworkConfig
 }
@@ -398362,6 +398675,44 @@ func (c *Client) NetworkConfigSnmpUpdateSiteSettingsList(ctx context.Context, ac
 
 	var res NetworkConfigSnmpUpdateSiteSettingsList
 	if err := c.Client.Post(ctx, "networkConfigSnmpUpdateSiteSettingsList", NetworkConfigSnmpUpdateSiteSettingsListDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const SocketWebUIUpdatePasswordDocument = `mutation SocketWebUiUpdatePassword ($accountId: ID!, $input: NetworkConfigSocketWebUiUpdatePasswordInput!) {
+	networkConfig(accountId: $accountId) {
+		socketWebUi {
+			updatePassword(input: $input) {
+				passwordStatus {
+					socket {
+						id
+						name
+					}
+					passwordStatus
+					socketConnectivityStatus
+					lastUpdated
+					expiresAt
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) SocketWebUIUpdatePassword(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIUpdatePasswordInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIUpdatePassword, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"input":     input,
+	}
+
+	var res SocketWebUIUpdatePassword
+	if err := c.Client.Post(ctx, "SocketWebUiUpdatePassword", SocketWebUIUpdatePasswordDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -459055,6 +459406,83 @@ func (c *Client) NetworkConfigSnmpSiteSettingsList(ctx context.Context, accountI
 	return &res, nil
 }
 
+const SocketWebUIPasswordStatusDocument = `query SocketWebUiPasswordStatus ($accountId: ID!, $input: NetworkConfigSocketWebUiPasswordStatusInput!) {
+	networkConfig(accountId: $accountId) {
+		socketWebUi {
+			passwordStatus(input: $input) {
+				socket {
+					id
+					name
+				}
+				passwordStatus
+				socketConnectivityStatus
+				lastUpdated
+				expiresAt
+			}
+		}
+	}
+}
+`
+
+func (c *Client) SocketWebUIPasswordStatus(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIPasswordStatusInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIPasswordStatus, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"input":     input,
+	}
+
+	var res SocketWebUIPasswordStatus
+	if err := c.Client.Post(ctx, "SocketWebUiPasswordStatus", SocketWebUIPasswordStatusDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const SocketWebUIPasswordStatusListDocument = `query SocketWebUiPasswordStatusList ($accountId: ID!, $input: NetworkConfigSocketWebUiPasswordStatusListInput!) {
+	networkConfig(accountId: $accountId) {
+		socketWebUi {
+			passwordStatusList(input: $input) {
+				items {
+					socket {
+						id
+						name
+					}
+					passwordStatus
+					socketConnectivityStatus
+					lastUpdated
+					expiresAt
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) SocketWebUIPasswordStatusList(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIPasswordStatusListInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIPasswordStatusList, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"input":     input,
+	}
+
+	var res SocketWebUIPasswordStatusList
+	if err := c.Client.Post(ctx, "SocketWebUiPasswordStatusList", SocketWebUIPasswordStatusListDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const NotificationDocument = `query notification ($accountId: ID!, $mailingListRefInput: MailingListRefInput!, $webhookIntegrationRefInput: WebhookIntegrationRefInput!, $webhookTemplateRefInput: WebhookTemplateRefInput!, $subscriptionGroupRefInput: SubscriptionGroupRefInput!) {
 	notification(accountId: $accountId) {
 		mailingListList {
@@ -472374,6 +472802,7 @@ var DocumentOperationNames = map[string]string{
 	NetworkConfigSnmpUpdateProfileListDocument:                   "networkConfigSnmpUpdateProfileList",
 	NetworkConfigSnmpUpdateSiteSettingsDocument:                  "networkConfigSnmpUpdateSiteSettings",
 	NetworkConfigSnmpUpdateSiteSettingsListDocument:              "networkConfigSnmpUpdateSiteSettingsList",
+	SocketWebUIUpdatePasswordDocument:                            "SocketWebUiUpdatePassword",
 	NotificationCreateMailingListDocument:                        "notificationCreateMailingList",
 	NotificationCreateSubscriptionGroupDocument:                  "notificationCreateSubscriptionGroup",
 	NotificationDeleteMailingListDocument:                        "notificationDeleteMailingList",
@@ -472895,6 +473324,8 @@ var DocumentOperationNames = map[string]string{
 	NetworkConfigSnmpProfileListDocument:                         "networkConfigSnmpProfileList",
 	NetworkConfigSnmpSiteSettingsDocument:                        "networkConfigSnmpSiteSettings",
 	NetworkConfigSnmpSiteSettingsListDocument:                    "networkConfigSnmpSiteSettingsList",
+	SocketWebUIPasswordStatusDocument:                            "SocketWebUiPasswordStatus",
+	SocketWebUIPasswordStatusListDocument:                        "SocketWebUiPasswordStatusList",
 	NotificationDocument:                                         "notification",
 	NotificationIntegrationReferenceBodyTemplateDocument:         "notificationIntegrationReferenceBodyTemplate",
 	NotificationIntegrationReferenceBodyTemplateListDocument:     "notificationIntegrationReferenceBodyTemplateList",

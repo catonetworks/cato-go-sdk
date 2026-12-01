@@ -1462,6 +1462,18 @@
       "status": "imported"
     },
     {
+      "key": "mutation.networkConfig.socketWebUi.updatePassword",
+      "kind": "mutation",
+      "sdk_file": "sources/mutation.networkConfig.socketWebUi.updatePassword.gql",
+      "sdk_name": "SocketWebUiUpdatePassword",
+      "variables": [
+        "accountId",
+        "input"
+      ],
+      "document_sha256": "66c4950bf3d3491740d0317821d36e5daf666d1529d950b1dec3e96a862653c8",
+      "status": "sdk_only"
+    },
+    {
       "key": "mutation.notification.createMailingList",
       "kind": "mutation",
       "sdk_file": "sources/mutation.notification.createMailingList.gql",
@@ -9480,6 +9492,30 @@
       "cli_name": "networkConfigSnmpSiteSettingsList",
       "cli_sha256": "d2bea3c819d3acc3c9f1db2e577d340a3c1a0d1713068b3dc8d006c9ff0fc83a",
       "status": "imported"
+    },
+    {
+      "key": "query.networkConfig.socketWebUi.passwordStatus",
+      "kind": "query",
+      "sdk_file": "sources/query.networkConfig.socketWebUi.passwordStatus.gql",
+      "sdk_name": "SocketWebUiPasswordStatus",
+      "variables": [
+        "accountId",
+        "input"
+      ],
+      "document_sha256": "baf7af2db9a2be7c309ee590557e0dfe6ba670378b3db0055f5ab136f1104f03",
+      "status": "sdk_only"
+    },
+    {
+      "key": "query.networkConfig.socketWebUi.passwordStatusList",
+      "kind": "query",
+      "sdk_file": "sources/query.networkConfig.socketWebUi.passwordStatusList.gql",
+      "sdk_name": "SocketWebUiPasswordStatusList",
+      "variables": [
+        "accountId",
+        "input"
+      ],
+      "document_sha256": "fbb62fe16afc25b6b9e4ad862d761c4c2ed00ecdc578ff447e8088d58dc56963",
+      "status": "sdk_only"
     },
     {
       "key": "query.notification",
