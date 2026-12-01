@@ -5,13 +5,17 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"time"
 
 	"github.com/gqlgo/gqlgenc/graphqljson"
+	"github.com/hashicorp/go-retryablehttp"
 )
 
 var (
 	ErrSocketPasswordUpdateUnconfirmed = errors.New("the Cato API did not confirm the password update")
 	ErrSocketPasswordUpdateEndpoint    = errors.New("password updates require a valid HTTPS API endpoint")
+	// ErrSocketPasswordUpdateTransport means rotation stopped before sending a request.
+	ErrSocketPasswordUpdateTransport = errors.New("password updates require a standard HTTP transport")
 )
 
 // SocketPasswordUpdateError carries a recognized error code or HTTP status.
@@ -25,10 +29,53 @@ func (e *SocketPasswordUpdateError) Error() string {
 	return "the Cato API rejected the Socket password update"
 }
 
-func executeSocketPasswordUpdate(client *http.Client, req *http.Request, result any) error {
+func newSocketPasswordClient(configured *http.Client) (*http.Client, error) {
+	var client http.Client
+	if configured != nil {
+		client = *configured
+	}
+	if wrapper, ok := client.Transport.(*retryablehttp.RoundTripper); ok {
+		if wrapper == nil || wrapper.Client == nil || wrapper.Client.HTTPClient == nil {
+			return nil, ErrSocketPasswordUpdateTransport
+		}
+		underlying := wrapper.Client.HTTPClient
+		client.Transport = underlying.Transport
+		if client.Jar == nil {
+			client.Jar = underlying.Jar
+		}
+		if underlying.Timeout > 0 && (client.Timeout <= 0 || underlying.Timeout < client.Timeout) {
+			client.Timeout = underlying.Timeout
+		}
+	}
+	if client.Transport == nil {
+		client.Transport = http.DefaultTransport
+	}
+	transport, ok := client.Transport.(*http.Transport)
+	if !ok || transport == nil {
+		return nil, ErrSocketPasswordUpdateTransport
+	}
+	// Clone preserves proxy and TLS configuration and excludes registered protocol handlers.
+	direct := transport.Clone()
+	direct.TLSNextProto = nil
+	client.Transport = direct
+	if client.Timeout <= 0 {
+		client.Timeout = 60 * time.Second
+	}
+	client.CheckRedirect = func(_ *http.Request, _ []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+	return &client, nil
+}
+
+func executeSocketPasswordUpdate(configured *http.Client, req *http.Request, result any) error {
 	if req.URL.Scheme != "https" || req.URL.Hostname() == "" || req.URL.User != nil {
 		return ErrSocketPasswordUpdateEndpoint
 	}
+	client, err := newSocketPasswordClient(configured)
+	if err != nil {
+		return err
+	}
+	defer client.CloseIdleConnections()
 	// Rotation is non-idempotent and its input contains two passwords.
 	// Skip the generic retries, trace capture, and body logging for this operation.
 	req.GetBody = nil
