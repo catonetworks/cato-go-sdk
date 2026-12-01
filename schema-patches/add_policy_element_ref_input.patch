@@ -1,6 +1,6 @@
 --- a/cato_api.graphqls
 +++ b/cato_api.graphqls
-@@ -11090,9 +11090,52 @@ input PolicyDiscardRevisionInput {
+@@ -13588,8 +13588,51 @@
  input PolicyDiscardRevisionInput {
    id: ID
  }
@@ -48,8 +48,7 @@
 +  ref: PolicyElementRefInput!
 +}
 +
+ """ Configuration supplied when working with policy level enum filter. """
  input PolicyLevelEnumFilterInput {
    eq: PolicyLevelEnum
    in: [PolicyLevelEnum!]
-   neq: PolicyLevelEnum
-   nin: [PolicyLevelEnum!]

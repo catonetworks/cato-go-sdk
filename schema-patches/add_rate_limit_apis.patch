@@ -7,8 +7,8 @@
 +  rateLimit: RateLimit @beta
 +  rateLimitEstimate(query: String!, variables: Map, operationName: String): RateLimitEstimate @beta
    rbac(accountId: ID!): RBACQueries!
+   reporting(accountId: ID!): ReportingQueries
    sandbox(accountId: ID!): SandboxQueries @rollout
-   servicePrincipalAdmin(accountId: ID!, adminID: ID!): GetServicePrincipalAdminPayload @ga
 @@ -5922,6 +5924,17 @@
    id: ID!
    isPredefined: Boolean!
