@@ -9977,14 +9977,16 @@ type NetworkConfigDNSUpdateSuffixSetPayload struct {
 
 // Network-configuration write operations.
 type NetworkConfigMutations struct {
-	Dhcp *NetworkConfigDhcpMutations `json:"dhcp"`
-	DNS  *NetworkConfigDNSMutations  `json:"dns"`
+	Dhcp        *NetworkConfigDhcpMutations        `json:"dhcp"`
+	DNS         *NetworkConfigDNSMutations         `json:"dns"`
+	SocketWebUI *NetworkConfigSocketWebUIMutations `json:"socketWebUi"`
 }
 
 // Network-configuration read operations.
 type NetworkConfigQueries struct {
-	Dhcp *NetworkConfigDhcpQueries `json:"dhcp"`
-	DNS  *NetworkConfigDNSQueries  `json:"dns"`
+	Dhcp        *NetworkConfigDhcpQueries        `json:"dhcp"`
+	DNS         *NetworkConfigDNSQueries         `json:"dns"`
+	SocketWebUI *NetworkConfigSocketWebUIQueries `json:"socketWebUi"`
 }
 
 // A reference to an existing SNMP profile.
@@ -9996,6 +9998,108 @@ type NetworkConfigSnmpProfileRef struct {
 func (NetworkConfigSnmpProfileRef) IsObjectRef()         {}
 func (this NetworkConfigSnmpProfileRef) GetID() string   { return this.ID }
 func (this NetworkConfigSnmpProfileRef) GetName() string { return this.Name }
+
+// Socket WebUI write operations for the account.
+type NetworkConfigSocketWebUIMutations struct {
+	// Update the WebUI administrator password for one connected Socket.
+	UpdatePassword *NetworkConfigSocketWebUIUpdatePasswordPayload `json:"updatePassword,omitempty"`
+}
+
+// Filter values for Socket password states.
+type NetworkConfigSocketWebUIPasswordStateFilterInput struct {
+	// Matches one password status.
+	Eq *NetworkConfigSocketWebUIPasswordState `json:"eq,omitempty"`
+	// Includes only the supplied password statuses.
+	In []NetworkConfigSocketWebUIPasswordState `json:"in,omitempty"`
+	// Excludes one password status.
+	Neq *NetworkConfigSocketWebUIPasswordState `json:"neq,omitempty"`
+	// Excludes the supplied password statuses.
+	Nin []NetworkConfigSocketWebUIPasswordState `json:"nin,omitempty"`
+}
+
+// Password status for a Socket WebUI administrator password.
+type NetworkConfigSocketWebUIPasswordStatus struct {
+	// Time at which the configured password expires, when applicable.
+	ExpiresAt *string `json:"expiresAt,omitempty"`
+	// Time of the last reported password state update, when available.
+	LastUpdated *string `json:"lastUpdated,omitempty"`
+	// Last reported WebUI administrator password state for the Socket.
+	PasswordStatus NetworkConfigSocketWebUIPasswordState `json:"passwordStatus"`
+	// Socket this password status belongs to.
+	Socket *SocketRef `json:"socket"`
+	// Latest observed connectivity across the Socket's WAN interfaces; null until observed.
+	SocketConnectivityStatus *NetworkConfigSocketWebUISocketConnectivityStatus `json:"socketConnectivityStatus,omitempty"`
+}
+
+// Filter conditions for Socket password statuses.
+type NetworkConfigSocketWebUIPasswordStatusFilterInput struct {
+	// Filters by password state.
+	PasswordStatus *NetworkConfigSocketWebUIPasswordStateFilterInput `json:"passwordStatus,omitempty"`
+	// Filters by Socket reference.
+	Socket *SocketRefFilterInput `json:"socket,omitempty"`
+}
+
+// Input for reading the password status of one Socket.
+type NetworkConfigSocketWebUIPasswordStatusInput struct {
+	// Socket whose password status is requested.
+	Socket *SocketRefInput `json:"socket"`
+}
+
+// Input for reading Socket password statuses in an account.
+type NetworkConfigSocketWebUIPasswordStatusListInput struct {
+	// Optional conditions used to select Socket password statuses.
+	Filter *NetworkConfigSocketWebUIPasswordStatusFilterInput `json:"filter,omitempty"`
+	// Paging configuration for account-wide reads.
+	Paging *PagingInput `json:"paging"`
+	// Sort configuration for deterministic paged reads.
+	Sort *NetworkConfigSocketWebUIPasswordStatusSortInput `json:"sort"`
+}
+
+// Paged Socket password-status results.
+type NetworkConfigSocketWebUIPasswordStatusListPayload struct {
+	// Socket password statuses matching the request.
+	Items []*NetworkConfigSocketWebUIPasswordStatus `json:"items"`
+	// Paging metadata for the returned statuses.
+	Paging *PageInfo `json:"paging"`
+}
+
+// Sort options for Socket password statuses.
+type NetworkConfigSocketWebUIPasswordStatusSortInput struct {
+	// Sorts by password expiration time.
+	ExpiresAt *SortOrderInput `json:"expiresAt,omitempty"`
+	// Sorts by the time at which the status was last updated.
+	LastUpdated *SortOrderInput `json:"lastUpdated,omitempty"`
+	// Sorts by password state.
+	PasswordStatus *SortOrderInput `json:"passwordStatus,omitempty"`
+	// Sorts by Socket identifier.
+	SocketID *SortOrderInput `json:"socketId,omitempty"`
+	// Sorts by Socket name.
+	SocketName *SortOrderInput `json:"socketName,omitempty"`
+}
+
+// Socket WebUI read operations for the account.
+type NetworkConfigSocketWebUIQueries struct {
+	// Password status for one Socket.
+	PasswordStatus *NetworkConfigSocketWebUIPasswordStatus `json:"passwordStatus,omitempty"`
+	// Password statuses for Sockets in the account.
+	PasswordStatusList *NetworkConfigSocketWebUIPasswordStatusListPayload `json:"passwordStatusList,omitempty"`
+}
+
+// Input for updating one Socket WebUI administrator password.
+type NetworkConfigSocketWebUIUpdatePasswordInput struct {
+	// Current WebUI administrator password. This write-only value is never returned, stored, or logged by this API.
+	CurrentPassword string `json:"currentPassword"`
+	// New WebUI administrator password. This write-only value is never returned, stored, or logged by this API.
+	NewPassword string `json:"newPassword"`
+	// Connected Socket whose WebUI password is updated.
+	Socket *SocketRefInput `json:"socket"`
+}
+
+// Response payload for a successful Socket WebUI password update.
+type NetworkConfigSocketWebUIUpdatePasswordPayload struct {
+	// Password status after the update.
+	PasswordStatus *NetworkConfigSocketWebUIPasswordStatus `json:"passwordStatus"`
+}
 
 type NetworkDhcpSettingsInput struct {
 	DhcpMicrosegmentation     *bool                          `json:"dhcpMicrosegmentation,omitempty"`
@@ -15656,6 +15760,26 @@ type SocketRef struct {
 func (SocketRef) IsObjectRef()         {}
 func (this SocketRef) GetID() string   { return this.ID }
 func (this SocketRef) GetName() string { return this.Name }
+
+// Filter conditions for Socket references.
+type SocketRefFilterInput struct {
+	// Matches one Socket reference.
+	Eq *SocketRefInput `json:"eq,omitempty"`
+	// Includes only the supplied Socket references.
+	In []*SocketRefInput `json:"in,omitempty"`
+	// Excludes one Socket reference.
+	Neq *SocketRefInput `json:"neq,omitempty"`
+	// Excludes the supplied Socket references.
+	Nin []*SocketRefInput `json:"nin,omitempty"`
+}
+
+// Input reference identifying a Socket by ID or name.
+type SocketRefInput struct {
+	// Reference attribute used to locate the Socket.
+	By ObjectRefBy `json:"by"`
+	// Socket identifier or name, according to `by`.
+	Input string `json:"input"`
+}
 
 // Detailed information about an available socket version.
 type SocketVersionInfo struct {
@@ -29715,6 +29839,125 @@ func (e *NetworkConfigDhcpOptionType) UnmarshalJSON(b []byte) error {
 }
 
 func (e NetworkConfigDhcpOptionType) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+// WebUI administrator password state for a Socket.
+type NetworkConfigSocketWebUIPasswordState string
+
+const (
+	// The Socket has an unexpired administrator password configured locally or centrally.
+	NetworkConfigSocketWebUIPasswordStateConfigured NetworkConfigSocketWebUIPasswordState = "CONFIGURED"
+	// The Socket uses its default administrator password.
+	NetworkConfigSocketWebUIPasswordStateDefault NetworkConfigSocketWebUIPasswordState = "DEFAULT"
+	// The administrator password configured locally or centrally has expired.
+	NetworkConfigSocketWebUIPasswordStateExpired NetworkConfigSocketWebUIPasswordState = "EXPIRED"
+	// The current password status cannot be determined.
+	NetworkConfigSocketWebUIPasswordStateUnknown NetworkConfigSocketWebUIPasswordState = "UNKNOWN"
+	// Centralized password management is not supported by this Socket.
+	NetworkConfigSocketWebUIPasswordStateUnsupported NetworkConfigSocketWebUIPasswordState = "UNSUPPORTED"
+)
+
+var AllNetworkConfigSocketWebUIPasswordState = []NetworkConfigSocketWebUIPasswordState{
+	NetworkConfigSocketWebUIPasswordStateConfigured,
+	NetworkConfigSocketWebUIPasswordStateDefault,
+	NetworkConfigSocketWebUIPasswordStateExpired,
+	NetworkConfigSocketWebUIPasswordStateUnknown,
+	NetworkConfigSocketWebUIPasswordStateUnsupported,
+}
+
+func (e NetworkConfigSocketWebUIPasswordState) IsValid() bool {
+	switch e {
+	case NetworkConfigSocketWebUIPasswordStateConfigured, NetworkConfigSocketWebUIPasswordStateDefault, NetworkConfigSocketWebUIPasswordStateExpired, NetworkConfigSocketWebUIPasswordStateUnknown, NetworkConfigSocketWebUIPasswordStateUnsupported:
+		return true
+	}
+	return false
+}
+
+func (e NetworkConfigSocketWebUIPasswordState) String() string {
+	return string(e)
+}
+
+func (e *NetworkConfigSocketWebUIPasswordState) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = NetworkConfigSocketWebUIPasswordState(str)
+	return nil
+}
+
+func (e NetworkConfigSocketWebUIPasswordState) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *NetworkConfigSocketWebUIPasswordState) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e NetworkConfigSocketWebUIPasswordState) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+// Observed Socket connectivity across all WAN interfaces.
+type NetworkConfigSocketWebUISocketConnectivityStatus string
+
+const (
+	// At least one WAN interface is connected.
+	NetworkConfigSocketWebUISocketConnectivityStatusConnected NetworkConfigSocketWebUISocketConnectivityStatus = "CONNECTED"
+	// All WAN interfaces are disconnected.
+	NetworkConfigSocketWebUISocketConnectivityStatusDisconnected NetworkConfigSocketWebUISocketConnectivityStatus = "DISCONNECTED"
+)
+
+var AllNetworkConfigSocketWebUISocketConnectivityStatus = []NetworkConfigSocketWebUISocketConnectivityStatus{
+	NetworkConfigSocketWebUISocketConnectivityStatusConnected,
+	NetworkConfigSocketWebUISocketConnectivityStatusDisconnected,
+}
+
+func (e NetworkConfigSocketWebUISocketConnectivityStatus) IsValid() bool {
+	switch e {
+	case NetworkConfigSocketWebUISocketConnectivityStatusConnected, NetworkConfigSocketWebUISocketConnectivityStatusDisconnected:
+		return true
+	}
+	return false
+}
+
+func (e NetworkConfigSocketWebUISocketConnectivityStatus) String() string {
+	return string(e)
+}
+
+func (e *NetworkConfigSocketWebUISocketConnectivityStatus) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = NetworkConfigSocketWebUISocketConnectivityStatus(str)
+	return nil
+}
+
+func (e NetworkConfigSocketWebUISocketConnectivityStatus) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *NetworkConfigSocketWebUISocketConnectivityStatus) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e NetworkConfigSocketWebUISocketConnectivityStatus) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

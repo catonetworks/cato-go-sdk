@@ -4674,12 +4674,148 @@ type NetworkConfigDnsUpdateSuffixSetPayload {
 type NetworkConfigMutations {
   dhcp: NetworkConfigDhcpMutations!
   dns: NetworkConfigDnsMutations!
+  socketWebUi: NetworkConfigSocketWebUiMutations!
 }
 
 """ Network-configuration read operations. """
 type NetworkConfigQueries {
   dhcp: NetworkConfigDhcpQueries!
   dns: NetworkConfigDnsQueries!
+  socketWebUi: NetworkConfigSocketWebUiQueries!
+}
+
+"""Socket WebUI write operations for the account."""
+type NetworkConfigSocketWebUiMutations {
+  """Update the WebUI administrator password for one connected Socket."""
+  updatePassword(input: NetworkConfigSocketWebUiUpdatePasswordInput!): NetworkConfigSocketWebUiUpdatePasswordPayload @rollout @beta
+}
+
+"""Socket WebUI read operations for the account."""
+type NetworkConfigSocketWebUiQueries {
+  """Password status for one Socket."""
+  passwordStatus(input: NetworkConfigSocketWebUiPasswordStatusInput!): NetworkConfigSocketWebUiPasswordStatus @rollout @beta
+  """Password statuses for Sockets in the account."""
+  passwordStatusList(input: NetworkConfigSocketWebUiPasswordStatusListInput! = {sort: {socketId: {direction: ASC, priority: 1}, socketName: {direction: ASC, priority: 1}}, paging: {limit: 100, from: 0}}): NetworkConfigSocketWebUiPasswordStatusListPayload @rollout @beta
+}
+
+"""Password status for a Socket WebUI administrator password."""
+type NetworkConfigSocketWebUiPasswordStatus {
+  """Time at which the configured password expires, when applicable."""
+  expiresAt: DateTime
+  """Time of the last reported password state update, when available."""
+  lastUpdated: DateTime
+  """Last reported WebUI administrator password state for the Socket."""
+  passwordStatus: NetworkConfigSocketWebUiPasswordState!
+  """Socket this password status belongs to."""
+  socket: SocketRef!
+  """
+  Latest observed connectivity across the Socket's WAN interfaces; null until observed.
+  """
+  socketConnectivityStatus: NetworkConfigSocketWebUiSocketConnectivityStatus
+}
+
+"""WebUI administrator password state for a Socket."""
+enum NetworkConfigSocketWebUiPasswordState {
+  """
+  The Socket has an unexpired administrator password configured locally or centrally.
+  """
+  CONFIGURED
+  """The Socket uses its default administrator password."""
+  DEFAULT
+  """
+  The administrator password configured locally or centrally has expired.
+  """
+  EXPIRED
+  """The current password status cannot be determined."""
+  UNKNOWN
+  """Centralized password management is not supported by this Socket."""
+  UNSUPPORTED
+}
+
+"""Input for reading the password status of one Socket."""
+input NetworkConfigSocketWebUiPasswordStatusInput {
+  """Socket whose password status is requested."""
+  socket: SocketRefInput!
+}
+
+"""Input for reading Socket password statuses in an account."""
+input NetworkConfigSocketWebUiPasswordStatusListInput {
+  """Optional conditions used to select Socket password statuses."""
+  filter: NetworkConfigSocketWebUiPasswordStatusFilterInput
+  """Paging configuration for account-wide reads."""
+  paging: PagingInput! = {limit: 100, from: 0}
+  """Sort configuration for deterministic paged reads."""
+  sort: NetworkConfigSocketWebUiPasswordStatusSortInput! = {socketId: {direction: ASC, priority: 1}, socketName: {direction: ASC, priority: 1}}
+}
+
+"""Filter conditions for Socket password statuses."""
+input NetworkConfigSocketWebUiPasswordStatusFilterInput {
+  """Filters by password state."""
+  passwordStatus: NetworkConfigSocketWebUiPasswordStateFilterInput
+  """Filters by Socket reference."""
+  socket: SocketRefFilterInput
+}
+
+"""Filter values for Socket password states."""
+input NetworkConfigSocketWebUiPasswordStateFilterInput {
+  """Matches one password status."""
+  eq: NetworkConfigSocketWebUiPasswordState
+  """Includes only the supplied password statuses."""
+  in: [NetworkConfigSocketWebUiPasswordState!]
+  """Excludes one password status."""
+  neq: NetworkConfigSocketWebUiPasswordState
+  """Excludes the supplied password statuses."""
+  nin: [NetworkConfigSocketWebUiPasswordState!]
+}
+
+"""Sort options for Socket password statuses."""
+input NetworkConfigSocketWebUiPasswordStatusSortInput {
+  """Sorts by password expiration time."""
+  expiresAt: SortOrderInput
+  """Sorts by the time at which the status was last updated."""
+  lastUpdated: SortOrderInput
+  """Sorts by password state."""
+  passwordStatus: SortOrderInput
+  """Sorts by Socket identifier."""
+  socketId: SortOrderInput
+  """Sorts by Socket name."""
+  socketName: SortOrderInput
+}
+
+"""Paged Socket password-status results."""
+type NetworkConfigSocketWebUiPasswordStatusListPayload {
+  """Socket password statuses matching the request."""
+  items: [NetworkConfigSocketWebUiPasswordStatus!]!
+  """Paging metadata for the returned statuses."""
+  paging: PageInfo!
+}
+
+"""Input for updating one Socket WebUI administrator password."""
+input NetworkConfigSocketWebUiUpdatePasswordInput {
+  """
+  Current WebUI administrator password. This write-only value is never returned, stored, or logged by this API.
+  """
+  currentPassword: Secret!
+  """
+  New WebUI administrator password. This write-only value is never returned, stored, or logged by this API.
+  """
+  newPassword: Secret!
+  """Connected Socket whose WebUI password is updated."""
+  socket: SocketRefInput!
+}
+
+"""Response payload for a successful Socket WebUI password update."""
+type NetworkConfigSocketWebUiUpdatePasswordPayload {
+  """Password status after the update."""
+  passwordStatus: NetworkConfigSocketWebUiPasswordStatus!
+}
+
+"""Observed Socket connectivity across all WAN interfaces."""
+enum NetworkConfigSocketWebUiSocketConnectivityStatus {
+  """At least one WAN interface is connected."""
+  CONNECTED
+  """All WAN interfaces are disconnected."""
+  DISCONNECTED
 }
 
 """ A reference to an existing SNMP profile. """
@@ -7493,6 +7629,26 @@ type SocketPortMetricsTimeSeries {
 type SocketRef implements ObjectRef {
   id: ID!
   name: String!
+}
+
+"""Input reference identifying a Socket by ID or name."""
+input SocketRefInput {
+  """Reference attribute used to locate the Socket."""
+  by: ObjectRefBy! = ID
+  """Socket identifier or name, according to `by`."""
+  input: String!
+}
+
+"""Filter conditions for Socket references."""
+input SocketRefFilterInput {
+  """Matches one Socket reference."""
+  eq: SocketRefInput
+  """Includes only the supplied Socket references."""
+  in: [SocketRefInput!]
+  """Excludes one Socket reference."""
+  neq: SocketRefInput
+  """Excludes the supplied Socket references."""
+  nin: [SocketRefInput!]
 }
 
 """ Detailed information about an available socket version. """
