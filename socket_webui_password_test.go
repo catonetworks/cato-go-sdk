@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -12,6 +13,21 @@ import (
 	cato_models "github.com/catonetworks/cato-go-sdk/models"
 	"github.com/hashicorp/go-retryablehttp"
 )
+
+func TestDecodeSocketWebUIPasswordUpdatePreservesStatusPersistenceFailure(t *testing.T) {
+	body := strings.NewReader(`{"errors":[{"message":"untrusted server detail","extensions":{"code":"SOCKET_PASSWORD_STATUS_PERSISTENCE_FAILED"}}]}`)
+	err := decodeSocketPasswordUpdate(body, &SocketWebUIUpdatePassword{})
+	var updateErr *SocketPasswordUpdateError
+	if !errors.As(err, &updateErr) || updateErr.Code != "SOCKET_PASSWORD_STATUS_PERSISTENCE_FAILED" {
+		t.Fatalf("got %v, want the typed status persistence error", err)
+	}
+	if !errors.Is(err, ErrSocketPasswordStatusPersistenceFailed) || errors.Is(err, ErrSocketPasswordUpdateUnconfirmed) {
+		t.Fatal("the error must distinguish a confirmed change from an unconfirmed outcome")
+	}
+	if strings.Contains(err.Error(), "untrusted server detail") {
+		t.Fatal("the error must omit server-supplied details")
+	}
+}
 
 func TestSocketWebUIPasswordUpdateRequiresConfirmation(t *testing.T) {
 	var requests atomic.Int32
