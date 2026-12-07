@@ -46,9 +46,53 @@ func curateCLIContent(path string, content []byte) ([]byte, error) {
 		return removeAnonymousSelectionSets(content)
 	case "query.policy.socketLan.policy.txt":
 		return addSocketLanSectionOwner(content, path)
+	case "query.networkConfig.socketWebUi.passwordStatus.txt":
+		return retainSocketPasswordStatusFields(content, path)
 	default:
 		return content, nil
 	}
+}
+
+func retainSocketPasswordStatusFields(content []byte, path string) ([]byte, error) {
+	query, err := parseQueryDocument(path, content)
+	if err != nil {
+		return nil, err
+	}
+
+	const statusPath = "field:networkConfig/field:socketWebUi/field:passwordStatus"
+	var status *ast.Field
+	walkSelections(query.Operations[0].SelectionSet, nil, func(key string, field *ast.Field) {
+		if key == statusPath {
+			status = field
+		}
+	})
+	if status == nil {
+		return nil, fmt.Errorf("known repair for %q could not find the Socket password status selection", path)
+	}
+
+	// Keep the full SDK response when the CLI query uses a smaller selection.
+	ensureUnaliasedField(status, "passwordStatus")
+	socket := ensureUnaliasedField(status, "socket")
+	ensureUnaliasedField(socket, "id")
+	ensureUnaliasedField(socket, "name")
+	ensureUnaliasedField(status, "socketConnectivityStatus")
+	ensureUnaliasedField(status, "lastUpdated")
+	ensureUnaliasedField(status, "expiresAt")
+
+	var output bytes.Buffer
+	formatter.NewFormatter(&output).FormatQueryDocument(query)
+	return output.Bytes(), nil
+}
+
+func ensureUnaliasedField(parent *ast.Field, name string) *ast.Field {
+	for _, selection := range parent.SelectionSet {
+		if field, ok := selection.(*ast.Field); ok && field.Name == name && field.Alias == name {
+			return field
+		}
+	}
+	field := &ast.Field{Alias: name, Name: name}
+	parent.SelectionSet = append(parent.SelectionSet, field)
+	return field
 }
 
 func addSocketLanSectionOwner(content []byte, path string) ([]byte, error) {

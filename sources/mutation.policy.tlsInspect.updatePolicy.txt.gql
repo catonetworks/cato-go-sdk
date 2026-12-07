@@ -140,6 +140,10 @@ mutation policyTlsInspectUpdatePolicy ($tlsInspectPolicyUpdateInput: TlsInspectP
 									name
 								}
 								tlsInspectCategory
+								group {
+									id
+									name
+								}
 							}
 							action
 							untrustedCertificateAction

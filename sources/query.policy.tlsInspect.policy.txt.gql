@@ -139,6 +139,10 @@ query tlsinspectpolicy ($accountId: ID!, $tlsInspectPolicyInput: TlsInspectPolic
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction

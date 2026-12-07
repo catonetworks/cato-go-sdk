@@ -106,6 +106,7 @@ type CatoClient interface {
 	NetworkConfigSnmpUpdateProfileList(ctx context.Context, accountID string, networkConfigSnmpUpdateProfileListInput cato_models.NetworkConfigSnmpUpdateProfileListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpUpdateProfileList, error)
 	NetworkConfigSnmpUpdateSiteSettings(ctx context.Context, accountID string, networkConfigSnmpUpdateSiteSettingsInput cato_models.NetworkConfigSnmpUpdateSiteSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpUpdateSiteSettings, error)
 	NetworkConfigSnmpUpdateSiteSettingsList(ctx context.Context, accountID string, networkConfigSnmpUpdateSiteSettingsListInput cato_models.NetworkConfigSnmpUpdateSiteSettingsListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSnmpUpdateSiteSettingsList, error)
+	NetworkConfigSocketWebUIUpdateLanAccess(ctx context.Context, accountID string, networkConfigSocketWebUILanAccessSiteOverrideListInput cato_models.NetworkConfigSocketWebUILanAccessSiteOverrideListInput, networkConfigSocketWebUIUpdateLanAccessInput cato_models.NetworkConfigSocketWebUIUpdateLanAccessInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSocketWebUIUpdateLanAccess, error)
 	SocketWebUIUpdatePassword(ctx context.Context, accountID string, input cato_models.NetworkConfigSocketWebUIUpdatePasswordInput, interceptors ...clientv2.RequestInterceptor) (*SocketWebUIUpdatePassword, error)
 	NotificationCreateMailingList(ctx context.Context, accountID string, createMailingListInput cato_models.CreateMailingListInput, interceptors ...clientv2.RequestInterceptor) (*NotificationCreateMailingList, error)
 	NotificationCreateSubscriptionGroup(ctx context.Context, accountID string, createSubscriptionGroupInput cato_models.CreateSubscriptionGroupInput, interceptors ...clientv2.RequestInterceptor) (*NotificationCreateSubscriptionGroup, error)
@@ -120,6 +121,11 @@ type CatoClient interface {
 	ObjectCreateGlobalIPRangeBulk(ctx context.Context, accountID string, input []*cato_models.CreateGlobalIPRangeInput, interceptors ...clientv2.RequestInterceptor) (*ObjectCreateGlobalIPRangeBulk, error)
 	ObjectDeleteGlobalIPRangeBulk(ctx context.Context, accountID string, input []*cato_models.GlobalIPRangeRefInput, interceptors ...clientv2.RequestInterceptor) (*ObjectDeleteGlobalIPRangeBulk, error)
 	ObjectUpdateGlobalIPRangeBulk(ctx context.Context, accountID string, input []*cato_models.UpdateGlobalIPRangeInput, interceptors ...clientv2.RequestInterceptor) (*ObjectUpdateGlobalIPRangeBulk, error)
+	PolicyAdaptiveThreatPreventionCreatePolicyRevision(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, policyCreateRevisionInput cato_models.PolicyCreateRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionCreatePolicyRevision, error)
+	PolicyAdaptiveThreatPreventionDiscardPolicyRevision(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, policyDiscardRevisionInput *cato_models.PolicyDiscardRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionDiscardPolicyRevision, error)
+	PolicyAdaptiveThreatPreventionPublishPolicyRevision(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, policyPublishRevisionInput *cato_models.PolicyPublishRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionPublishPolicyRevision, error)
+	PolicyAdaptiveThreatPreventionUpdatePolicy(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, adaptiveThreatPreventionPolicyUpdateInput cato_models.AdaptiveThreatPreventionPolicyUpdateInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionUpdatePolicy, error)
+	PolicyAdaptiveThreatPreventionUpdateRule(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, adaptiveThreatPreventionUpdateRuleInput cato_models.AdaptiveThreatPreventionUpdateRuleInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionUpdateRule, error)
 	PolicyAntiMalwareFileHashAddRule(ctx context.Context, accountID string, antiMalwareFileHashPolicyMutationInput *cato_models.AntiMalwareFileHashPolicyMutationInput, antiMalwareFileHashAddRuleInput cato_models.AntiMalwareFileHashAddRuleInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAntiMalwareFileHashAddRule, error)
 	PolicyAntiMalwareFileHashAddSection(ctx context.Context, accountID string, antiMalwareFileHashPolicyMutationInput *cato_models.AntiMalwareFileHashPolicyMutationInput, policyAddSectionInput cato_models.PolicyAddSectionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAntiMalwareFileHashAddSection, error)
 	PolicyAntiMalwareFileHashCreatePolicyRevision(ctx context.Context, accountID string, antiMalwareFileHashPolicyMutationInput *cato_models.AntiMalwareFileHashPolicyMutationInput, policyCreateRevisionInput cato_models.PolicyCreateRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAntiMalwareFileHashCreatePolicyRevision, error)
@@ -608,7 +614,7 @@ type CatoClient interface {
 	GroupsMembers(ctx context.Context, groupRefInput cato_models.GroupRefInput, groupMembersListInput cato_models.GroupMembersListInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsMembers, error)
 	GroupsWhereUsed(ctx context.Context, groupRefInput cato_models.GroupRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsWhereUsed, error)
 	GroupsList(ctx context.Context, groupListInput *cato_models.GroupListInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsList, error)
-	Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error)
+	Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, hardwareEstimateShippingCostInput cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error)
 	HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, socketInventoryDistributionInput *cato_models.SocketInventoryDistributionInput, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error)
 	Licensing(ctx context.Context, accountID string, interceptors ...clientv2.RequestInterceptor) (*Licensing, error)
 	NetworkConfigDhcpOption(ctx context.Context, accountID string, networkConfigDhcpOptionRefInput cato_models.NetworkConfigDhcpOptionRefInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpOption, error)
@@ -643,6 +649,7 @@ type CatoClient interface {
 	ObjectGlobalIPRange(ctx context.Context, accountID string, globalIPRangeRefInput cato_models.GlobalIPRangeRefInput, interceptors ...clientv2.RequestInterceptor) (*ObjectGlobalIPRange, error)
 	ObjectGlobalIPRangeList(ctx context.Context, accountID string, input *cato_models.GlobalIPRangeListInput, interceptors ...clientv2.RequestInterceptor) (*ObjectGlobalIPRangeList, error)
 	Object(ctx context.Context, accountID string, globalIPRangeRefInput cato_models.GlobalIPRangeRefInput, globalIPRangeListInput *cato_models.GlobalIPRangeListInput, interceptors ...clientv2.RequestInterceptor) (*Object, error)
+	PolicyAdaptiveThreatPreventionPolicy(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyInput *cato_models.AdaptiveThreatPreventionPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionPolicy, error)
 	PolicyAntiMalwareFileHashPolicy(ctx context.Context, accountID string, antiMalwareFileHashPolicyInput *cato_models.AntiMalwareFileHashPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAntiMalwareFileHashPolicy, error)
 	AppTenantRestrictionPolicy(ctx context.Context, accountID string, appTenantRestrictionPolicyInput *cato_models.AppTenantRestrictionPolicyInput, interceptors ...clientv2.RequestInterceptor) (*AppTenantRestrictionPolicy, error)
 	PolicyAppTenantRestrictionRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAppTenantRestrictionRevisions, error)
@@ -10126,10 +10133,12 @@ func (t *HardwareUpdateHwShipping_Hardware) GetUpdateHwShipping() *HardwareUpdat
 
 type HardwareUpdateSettings_Hardware_UpdateSettings_Settings struct {
 	AllowEditing                   cato_models.HardwareShippingEnablement "json:\"allowEditing\" graphql:\"allowEditing\""
+	AllowEditingAudience           cato_models.HardwareShippingAudience   "json:\"allowEditingAudience\" graphql:\"allowEditingAudience\""
 	IncotermRestrictionIncludeSelf bool                                   "json:\"incotermRestrictionIncludeSelf\" graphql:\"incotermRestrictionIncludeSelf\""
 	ParentRestrictedIncoterm       []cato_models.Incoterms                "json:\"parentRestrictedIncoterm\" graphql:\"parentRestrictedIncoterm\""
 	RestrictedIncoterm             []cato_models.Incoterms                "json:\"restrictedIncoterm\" graphql:\"restrictedIncoterm\""
 	ShippingCostVisibility         cato_models.HardwareShippingEnablement "json:\"shippingCostVisibility\" graphql:\"shippingCostVisibility\""
+	ShippingCostVisibilityAudience cato_models.HardwareShippingAudience   "json:\"shippingCostVisibilityAudience\" graphql:\"shippingCostVisibilityAudience\""
 }
 
 func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetAllowEditing() *cato_models.HardwareShippingEnablement {
@@ -10137,6 +10146,12 @@ func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetAllowEditin
 		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
 	}
 	return &t.AllowEditing
+}
+func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetAllowEditingAudience() *cato_models.HardwareShippingAudience {
+	if t == nil {
+		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
+	}
+	return &t.AllowEditingAudience
 }
 func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetIncotermRestrictionIncludeSelf() bool {
 	if t == nil {
@@ -10161,6 +10176,12 @@ func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetShippingCos
 		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
 	}
 	return &t.ShippingCostVisibility
+}
+func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetShippingCostVisibilityAudience() *cato_models.HardwareShippingAudience {
+	if t == nil {
+		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
+	}
+	return &t.ShippingCostVisibilityAudience
 }
 
 type HardwareUpdateSettings_Hardware_UpdateSettings struct {
@@ -10588,6 +10609,17 @@ func (t *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccoun
 	return t.Total
 }
 
+type LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -10721,6 +10753,7 @@ func (t *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccoun
 }
 
 type LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License struct {
+	AISecurityAgentsLicense       LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -10756,6 +10789,12 @@ type LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_Li
 	Status                        cato_models.LicenseStatus                                                                                      "json:\"status\" graphql:\"status\""
 }
 
+func (t *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License) GetAISecurityAgentsLicense() *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License) GetAISecurityApplicationsLicense() *LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &LicensingAddLicenseToManagedAccount_Licensing_AddLicenseToManagedAccount_License{}
@@ -11424,6 +11463,17 @@ func (t *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromMan
 	return t.Total
 }
 
+type LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -11557,6 +11607,7 @@ func (t *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromMan
 }
 
 type LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License struct {
+	AISecurityAgentsLicense       LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -11592,6 +11643,12 @@ type LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManaged
 	Status                        cato_models.LicenseStatus                                                                                                "json:\"status\" graphql:\"status\""
 }
 
+func (t *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License) GetAISecurityAgentsLicense() *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License) GetAISecurityApplicationsLicense() *LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &LicensingRemoveLicenseFromManagedAccount_Licensing_RemoveLicenseFromManagedAccount_License{}
@@ -12277,6 +12334,17 @@ func (t *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_Lice
 	return t.Total
 }
 
+type LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -12410,6 +12478,7 @@ func (t *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_Lice
 }
 
 type LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License struct {
+	AISecurityAgentsLicense       LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -12445,6 +12514,12 @@ type LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License 
 	Status                        cato_models.LicenseStatus                                                                                "json:\"status\" graphql:\"status\""
 }
 
+func (t *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License) GetAISecurityAgentsLicense() *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License) GetAISecurityApplicationsLicense() *LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &LicensingUpdateCommercialLicense_Licensing_UpdateCommercialLicense_License{}
@@ -13069,6 +13144,17 @@ func (t *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManag
 	return t.Total
 }
 
+type LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -13202,6 +13288,7 @@ func (t *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManag
 }
 
 type LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License struct {
+	AISecurityAgentsLicense       LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -13237,6 +13324,12 @@ type LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAc
 	Status                        cato_models.LicenseStatus                                                                                              "json:\"status\" graphql:\"status\""
 }
 
+func (t *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License) GetAISecurityAgentsLicense() *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License) GetAISecurityApplicationsLicense() *LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &LicensingUpdateLicenseForManagedAccount_Licensing_UpdateLicenseForManagedAccount_License{}
@@ -16895,6 +16988,226 @@ func (t *NetworkConfigSnmpUpdateSiteSettingsList_NetworkConfig) GetSnmp() *Netwo
 	return &t.Snmp
 }
 
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site) GetID() string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site{}
+	}
+	return t.ID
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site) GetName() string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site{}
+	}
+	return t.Name
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP struct {
+	Description *string "json:\"description,omitempty\" graphql:\"description\""
+	Value       string  "json:\"value\" graphql:\"value\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP) GetDescription() *string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP{}
+	}
+	return t.Description
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP) GetValue() string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP{}
+	}
+	return t.Value
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr struct {
+	Description *string "json:\"description,omitempty\" graphql:\"description\""
+	Value       string  "json:\"value\" graphql:\"value\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr) GetDescription() *string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr{}
+	}
+	return t.Description
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr) GetValue() string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr{}
+	}
+	return t.Value
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value struct {
+	From string "json:\"from\" graphql:\"from\""
+	To   string "json:\"to\" graphql:\"to\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value) GetFrom() string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value{}
+	}
+	return t.From
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value) GetTo() string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value{}
+	}
+	return t.To
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange struct {
+	Description *string                                                                                                                                         "json:\"description,omitempty\" graphql:\"description\""
+	Value       NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value "json:\"value\" graphql:\"value\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange) GetDescription() *string {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange{}
+	}
+	return t.Description
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange) GetValue() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange_Value {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange{}
+	}
+	return &t.Value
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources struct {
+	Cidr    []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr    "json:\"cidr\" graphql:\"cidr\""
+	IP      []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP      "json:\"ip\" graphql:\"ip\""
+	IPRange []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange "json:\"ipRange\" graphql:\"ipRange\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources) GetCidr() []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_Cidr {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources{}
+	}
+	return t.Cidr
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources) GetIP() []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IP {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources{}
+	}
+	return t.IP
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources) GetIPRange() []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources_IPRange {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources{}
+	}
+	return t.IPRange
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items struct {
+	AllowedSources NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources "json:\"allowedSources\" graphql:\"allowedSources\""
+	BlockAccess    bool                                                                                                                              "json:\"blockAccess\" graphql:\"blockAccess\""
+	Site           NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site           "json:\"site\" graphql:\"site\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items) GetAllowedSources() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_AllowedSources {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items{}
+	}
+	return &t.AllowedSources
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items) GetBlockAccess() bool {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items{}
+	}
+	return t.BlockAccess
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items) GetSite() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items_Site {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items{}
+	}
+	return &t.Site
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Paging{}
+	}
+	return t.Total
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList struct {
+	Items  []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items "json:\"items\" graphql:\"items\""
+	Paging NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Paging   "json:\"paging\" graphql:\"paging\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList) GetItems() []*NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Items {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList{}
+	}
+	return t.Items
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList) GetPaging() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList_Paging {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList{}
+	}
+	return &t.Paging
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess struct {
+	BlockAccess      bool                                                                                                          "json:\"blockAccess\" graphql:\"blockAccess\""
+	SiteOverrideList *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList "json:\"siteOverrideList,omitempty\" graphql:\"siteOverrideList\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess) GetBlockAccess() bool {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess{}
+	}
+	return t.BlockAccess
+}
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess) GetSiteOverrideList() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess_SiteOverrideList {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess{}
+	}
+	return t.SiteOverrideList
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess struct {
+	LanAccess NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess "json:\"lanAccess\" graphql:\"lanAccess\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess) GetLanAccess() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess_LanAccess {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess{}
+	}
+	return &t.LanAccess
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI struct {
+	UpdateLanAccess *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess "json:\"updateLanAccess,omitempty\" graphql:\"updateLanAccess\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI) GetUpdateLanAccess() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI_UpdateLanAccess {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI{}
+	}
+	return t.UpdateLanAccess
+}
+
+type NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig struct {
+	SocketWebUI NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI "json:\"socketWebUi\" graphql:\"socketWebUi\""
+}
+
+func (t *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig) GetSocketWebUI() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig_SocketWebUI {
+	if t == nil {
+		t = &NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig{}
+	}
+	return &t.SocketWebUI
+}
+
 type SocketWebUiUpdatePassword_NetworkConfig_SocketWebUI_UpdatePassword_PasswordStatus_Socket struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -19258,6 +19571,2802 @@ func (t *ObjectUpdateGlobalIpRangeBulk_Object) GetUpdateGlobalIPRangeBulk() *Obj
 	return t.UpdateGlobalIPRangeBulk
 }
 
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata) GetLock() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Event struct {
+	Enabled bool "json:\"enabled\" graphql:\"enabled\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Event) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Event{}
+	}
+	return t.Enabled
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert struct {
+	Enabled           bool                                                                                                                                                          "json:\"enabled\" graphql:\"enabled\""
+	Frequency         cato_models.PolicyRuleTrackingFrequencyEnum                                                                                                                   "json:\"frequency\" graphql:\"frequency\""
+	MailingList       []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList       "json:\"mailingList\" graphql:\"mailingList\""
+	SubscriptionGroup []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup "json:\"subscriptionGroup\" graphql:\"subscriptionGroup\""
+	Webhook           []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook           "json:\"webhook\" graphql:\"webhook\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetFrequency() *cato_models.PolicyRuleTrackingFrequencyEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return &t.Frequency
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetMailingList() []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.MailingList
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetSubscriptionGroup() []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.SubscriptionGroup
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetWebhook() []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Webhook
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking struct {
+	Alert PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert "json:\"alert\" graphql:\"alert\""
+	Event PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Event "json:\"event\" graphql:\"event\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking) GetAlert() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Alert {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Alert
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking) GetEvent() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking_Event {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Event
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule struct {
+	Description string                                                                                                                             "json:\"description\" graphql:\"description\""
+	Enabled     bool                                                                                                                               "json:\"enabled\" graphql:\"enabled\""
+	ID          string                                                                                                                             "json:\"id\" graphql:\"id\""
+	Index       int64                                                                                                                              "json:\"index\" graphql:\"index\""
+	Name        string                                                                                                                             "json:\"name\" graphql:\"name\""
+	Section     PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section  "json:\"section\" graphql:\"section\""
+	Tracking    PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking "json:\"tracking\" graphql:\"tracking\""
+	Type        cato_models.AdaptiveThreatPreventionRuleType                                                                                       "json:\"type\" graphql:\"type\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetIndex() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Index
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetSection() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Section
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetTracking() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule_Tracking {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Tracking
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule) GetType() *cato_models.AdaptiveThreatPreventionRuleType {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Type
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules struct {
+	Audit      PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                                      "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules) GetAudit() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules) GetMetadata() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules) GetRule() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules{}
+	}
+	return &t.Rule
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata) GetLock() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections struct {
+	Audit      PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                                         "json:\"properties\" graphql:\"properties\""
+	Section    PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section   "json:\"section\" graphql:\"section\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections) GetAudit() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections) GetMetadata() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections) GetSection() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections{}
+	}
+	return &t.Section
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision struct {
+	Audit       *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                                                          "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                                                         "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                                                         "json:\"description\" graphql:\"description\""
+	ID          string                                                                                                                         "json:\"id\" graphql:\"id\""
+	Name        string                                                                                                                         "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                                                                "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                                                         "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetAudit() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy struct {
+	Audit    *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit      "json:\"audit,omitempty\" graphql:\"audit\""
+	Enabled  bool                                                                                                                       "json:\"enabled\" graphql:\"enabled\""
+	Revision *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision   "json:\"revision,omitempty\" graphql:\"revision\""
+	Rules    []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules    "json:\"rules\" graphql:\"rules\""
+	Sections []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections "json:\"sections\" graphql:\"sections\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy) GetAudit() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy) GetRevision() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Revision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy{}
+	}
+	return t.Revision
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy) GetRules() []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Rules {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy{}
+	}
+	return t.Rules
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy) GetSections() []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy_Sections {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy{}
+	}
+	return t.Sections
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors struct {
+	ErrorCode    *string "json:\"errorCode,omitempty\" graphql:\"errorCode\""
+	ErrorMessage *string "json:\"errorMessage,omitempty\" graphql:\"errorMessage\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors) GetErrorCode() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors{}
+	}
+	return t.ErrorCode
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors) GetErrorMessage() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors{}
+	}
+	return t.ErrorMessage
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision struct {
+	Errors []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors "json:\"errors\" graphql:\"errors\""
+	Policy *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy   "json:\"policy,omitempty\" graphql:\"policy\""
+	Status cato_models.PolicyMutationStatus                                                                                  "json:\"status\" graphql:\"status\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision) GetErrors() []*PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Errors {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision{}
+	}
+	return t.Errors
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision) GetPolicy() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision{}
+	}
+	return t.Policy
+}
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision) GetStatus() *cato_models.PolicyMutationStatus {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision{}
+	}
+	return &t.Status
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention struct {
+	CreatePolicyRevision PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision "json:\"createPolicyRevision\" graphql:\"createPolicyRevision\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention) GetCreatePolicyRevision() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention_CreatePolicyRevision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention{}
+	}
+	return &t.CreatePolicyRevision
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy struct {
+	AdaptiveThreatPrevention *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention "json:\"adaptiveThreatPrevention,omitempty\" graphql:\"adaptiveThreatPrevention\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy) GetAdaptiveThreatPrevention() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy_AdaptiveThreatPrevention {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy{}
+	}
+	return t.AdaptiveThreatPrevention
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata) GetLock() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Event struct {
+	Enabled bool "json:\"enabled\" graphql:\"enabled\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Event) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Event{}
+	}
+	return t.Enabled
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert struct {
+	Enabled           bool                                                                                                                                                            "json:\"enabled\" graphql:\"enabled\""
+	Frequency         cato_models.PolicyRuleTrackingFrequencyEnum                                                                                                                     "json:\"frequency\" graphql:\"frequency\""
+	MailingList       []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList       "json:\"mailingList\" graphql:\"mailingList\""
+	SubscriptionGroup []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup "json:\"subscriptionGroup\" graphql:\"subscriptionGroup\""
+	Webhook           []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook           "json:\"webhook\" graphql:\"webhook\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetFrequency() *cato_models.PolicyRuleTrackingFrequencyEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return &t.Frequency
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetMailingList() []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.MailingList
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetSubscriptionGroup() []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.SubscriptionGroup
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetWebhook() []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Webhook
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking struct {
+	Alert PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert "json:\"alert\" graphql:\"alert\""
+	Event PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Event "json:\"event\" graphql:\"event\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking) GetAlert() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Alert {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Alert
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking) GetEvent() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking_Event {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Event
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule struct {
+	Description string                                                                                                                               "json:\"description\" graphql:\"description\""
+	Enabled     bool                                                                                                                                 "json:\"enabled\" graphql:\"enabled\""
+	ID          string                                                                                                                               "json:\"id\" graphql:\"id\""
+	Index       int64                                                                                                                                "json:\"index\" graphql:\"index\""
+	Name        string                                                                                                                               "json:\"name\" graphql:\"name\""
+	Section     PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section  "json:\"section\" graphql:\"section\""
+	Tracking    PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking "json:\"tracking\" graphql:\"tracking\""
+	Type        cato_models.AdaptiveThreatPreventionRuleType                                                                                         "json:\"type\" graphql:\"type\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetIndex() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Index
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetSection() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Section
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetTracking() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule_Tracking {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Tracking
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule) GetType() *cato_models.AdaptiveThreatPreventionRuleType {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Type
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules struct {
+	Audit      PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                                        "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules) GetAudit() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules) GetMetadata() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules) GetRule() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules{}
+	}
+	return &t.Rule
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata) GetLock() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections struct {
+	Audit      PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                                           "json:\"properties\" graphql:\"properties\""
+	Section    PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section   "json:\"section\" graphql:\"section\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections) GetAudit() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections) GetMetadata() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections) GetSection() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections{}
+	}
+	return &t.Section
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision struct {
+	Audit       *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                                                            "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                                                           "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                                                           "json:\"description\" graphql:\"description\""
+	ID          string                                                                                                                           "json:\"id\" graphql:\"id\""
+	Name        string                                                                                                                           "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                                                                  "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                                                           "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetAudit() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy struct {
+	Audit    *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit      "json:\"audit,omitempty\" graphql:\"audit\""
+	Enabled  bool                                                                                                                         "json:\"enabled\" graphql:\"enabled\""
+	Revision *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision   "json:\"revision,omitempty\" graphql:\"revision\""
+	Rules    []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules    "json:\"rules\" graphql:\"rules\""
+	Sections []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections "json:\"sections\" graphql:\"sections\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy) GetAudit() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy) GetRevision() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Revision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy{}
+	}
+	return t.Revision
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy) GetRules() []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Rules {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy{}
+	}
+	return t.Rules
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy) GetSections() []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy_Sections {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy{}
+	}
+	return t.Sections
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors struct {
+	ErrorCode    *string "json:\"errorCode,omitempty\" graphql:\"errorCode\""
+	ErrorMessage *string "json:\"errorMessage,omitempty\" graphql:\"errorMessage\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors) GetErrorCode() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors{}
+	}
+	return t.ErrorCode
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors) GetErrorMessage() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors{}
+	}
+	return t.ErrorMessage
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision struct {
+	Errors []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors "json:\"errors\" graphql:\"errors\""
+	Policy *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy   "json:\"policy,omitempty\" graphql:\"policy\""
+	Status cato_models.PolicyMutationStatus                                                                                    "json:\"status\" graphql:\"status\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision) GetErrors() []*PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Errors {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision{}
+	}
+	return t.Errors
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision) GetPolicy() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision{}
+	}
+	return t.Policy
+}
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision) GetStatus() *cato_models.PolicyMutationStatus {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision{}
+	}
+	return &t.Status
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention struct {
+	DiscardPolicyRevision PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision "json:\"discardPolicyRevision\" graphql:\"discardPolicyRevision\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention) GetDiscardPolicyRevision() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention_DiscardPolicyRevision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention{}
+	}
+	return &t.DiscardPolicyRevision
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy struct {
+	AdaptiveThreatPrevention *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention "json:\"adaptiveThreatPrevention,omitempty\" graphql:\"adaptiveThreatPrevention\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy) GetAdaptiveThreatPrevention() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy_AdaptiveThreatPrevention {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy{}
+	}
+	return t.AdaptiveThreatPrevention
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata) GetLock() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Event struct {
+	Enabled bool "json:\"enabled\" graphql:\"enabled\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Event) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Event{}
+	}
+	return t.Enabled
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert struct {
+	Enabled           bool                                                                                                                                                            "json:\"enabled\" graphql:\"enabled\""
+	Frequency         cato_models.PolicyRuleTrackingFrequencyEnum                                                                                                                     "json:\"frequency\" graphql:\"frequency\""
+	MailingList       []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList       "json:\"mailingList\" graphql:\"mailingList\""
+	SubscriptionGroup []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup "json:\"subscriptionGroup\" graphql:\"subscriptionGroup\""
+	Webhook           []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook           "json:\"webhook\" graphql:\"webhook\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetFrequency() *cato_models.PolicyRuleTrackingFrequencyEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return &t.Frequency
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetMailingList() []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_MailingList {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.MailingList
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetSubscriptionGroup() []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.SubscriptionGroup
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert) GetWebhook() []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert_Webhook {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Webhook
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking struct {
+	Alert PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert "json:\"alert\" graphql:\"alert\""
+	Event PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Event "json:\"event\" graphql:\"event\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking) GetAlert() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Alert {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Alert
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking) GetEvent() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking_Event {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Event
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule struct {
+	Description string                                                                                                                               "json:\"description\" graphql:\"description\""
+	Enabled     bool                                                                                                                                 "json:\"enabled\" graphql:\"enabled\""
+	ID          string                                                                                                                               "json:\"id\" graphql:\"id\""
+	Index       int64                                                                                                                                "json:\"index\" graphql:\"index\""
+	Name        string                                                                                                                               "json:\"name\" graphql:\"name\""
+	Section     PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section  "json:\"section\" graphql:\"section\""
+	Tracking    PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking "json:\"tracking\" graphql:\"tracking\""
+	Type        cato_models.AdaptiveThreatPreventionRuleType                                                                                         "json:\"type\" graphql:\"type\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetIndex() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Index
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetSection() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Section
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetTracking() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule_Tracking {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Tracking
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule) GetType() *cato_models.AdaptiveThreatPreventionRuleType {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule{}
+	}
+	return &t.Type
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules struct {
+	Audit      PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                                        "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules) GetAudit() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules) GetMetadata() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules) GetRule() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules{}
+	}
+	return &t.Rule
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata) GetLock() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections struct {
+	Audit      PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                                           "json:\"properties\" graphql:\"properties\""
+	Section    PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section   "json:\"section\" graphql:\"section\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections) GetAudit() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections) GetMetadata() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections) GetSection() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections{}
+	}
+	return &t.Section
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision struct {
+	Audit       *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                                                            "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                                                           "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                                                           "json:\"description\" graphql:\"description\""
+	ID          string                                                                                                                           "json:\"id\" graphql:\"id\""
+	Name        string                                                                                                                           "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                                                                  "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                                                           "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetAudit() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy struct {
+	Audit    *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit      "json:\"audit,omitempty\" graphql:\"audit\""
+	Enabled  bool                                                                                                                         "json:\"enabled\" graphql:\"enabled\""
+	Revision *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision   "json:\"revision,omitempty\" graphql:\"revision\""
+	Rules    []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules    "json:\"rules\" graphql:\"rules\""
+	Sections []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections "json:\"sections\" graphql:\"sections\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy) GetAudit() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy) GetRevision() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Revision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy{}
+	}
+	return t.Revision
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy) GetRules() []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Rules {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy{}
+	}
+	return t.Rules
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy) GetSections() []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy_Sections {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy{}
+	}
+	return t.Sections
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors struct {
+	ErrorCode    *string "json:\"errorCode,omitempty\" graphql:\"errorCode\""
+	ErrorMessage *string "json:\"errorMessage,omitempty\" graphql:\"errorMessage\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors) GetErrorCode() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors{}
+	}
+	return t.ErrorCode
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors) GetErrorMessage() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors{}
+	}
+	return t.ErrorMessage
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision struct {
+	Errors []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors "json:\"errors\" graphql:\"errors\""
+	Policy *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy   "json:\"policy,omitempty\" graphql:\"policy\""
+	Status cato_models.PolicyMutationStatus                                                                                    "json:\"status\" graphql:\"status\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision) GetErrors() []*PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Errors {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision{}
+	}
+	return t.Errors
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision) GetPolicy() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision{}
+	}
+	return t.Policy
+}
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision) GetStatus() *cato_models.PolicyMutationStatus {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision{}
+	}
+	return &t.Status
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention struct {
+	PublishPolicyRevision PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision "json:\"publishPolicyRevision\" graphql:\"publishPolicyRevision\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention) GetPublishPolicyRevision() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention_PublishPolicyRevision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention{}
+	}
+	return &t.PublishPolicyRevision
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy struct {
+	AdaptiveThreatPrevention *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention "json:\"adaptiveThreatPrevention,omitempty\" graphql:\"adaptiveThreatPrevention\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy) GetAdaptiveThreatPrevention() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy_AdaptiveThreatPrevention {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy{}
+	}
+	return t.AdaptiveThreatPrevention
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata) GetLock() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Event struct {
+	Enabled bool "json:\"enabled\" graphql:\"enabled\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Event) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Event{}
+	}
+	return t.Enabled
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert struct {
+	Enabled           bool                                                                                                                                          "json:\"enabled\" graphql:\"enabled\""
+	Frequency         cato_models.PolicyRuleTrackingFrequencyEnum                                                                                                   "json:\"frequency\" graphql:\"frequency\""
+	MailingList       []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList       "json:\"mailingList\" graphql:\"mailingList\""
+	SubscriptionGroup []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup "json:\"subscriptionGroup\" graphql:\"subscriptionGroup\""
+	Webhook           []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook           "json:\"webhook\" graphql:\"webhook\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert) GetFrequency() *cato_models.PolicyRuleTrackingFrequencyEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return &t.Frequency
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert) GetMailingList() []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_MailingList {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.MailingList
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert) GetSubscriptionGroup() []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.SubscriptionGroup
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert) GetWebhook() []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert_Webhook {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Webhook
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking struct {
+	Alert PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert "json:\"alert\" graphql:\"alert\""
+	Event PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Event "json:\"event\" graphql:\"event\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking) GetAlert() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Alert {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Alert
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking) GetEvent() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking_Event {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Event
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule struct {
+	Description string                                                                                                             "json:\"description\" graphql:\"description\""
+	Enabled     bool                                                                                                               "json:\"enabled\" graphql:\"enabled\""
+	ID          string                                                                                                             "json:\"id\" graphql:\"id\""
+	Index       int64                                                                                                              "json:\"index\" graphql:\"index\""
+	Name        string                                                                                                             "json:\"name\" graphql:\"name\""
+	Section     PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section  "json:\"section\" graphql:\"section\""
+	Tracking    PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking "json:\"tracking\" graphql:\"tracking\""
+	Type        cato_models.AdaptiveThreatPreventionRuleType                                                                       "json:\"type\" graphql:\"type\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetIndex() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return t.Index
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetSection() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return &t.Section
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetTracking() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule_Tracking {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return &t.Tracking
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule) GetType() *cato_models.AdaptiveThreatPreventionRuleType {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule{}
+	}
+	return &t.Type
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules struct {
+	Audit      PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                      "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules) GetAudit() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules) GetMetadata() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules) GetRule() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules{}
+	}
+	return &t.Rule
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata) GetLock() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections struct {
+	Audit      PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                         "json:\"properties\" graphql:\"properties\""
+	Section    PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section   "json:\"section\" graphql:\"section\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections) GetAudit() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections) GetMetadata() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections) GetSection() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections{}
+	}
+	return &t.Section
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision struct {
+	Audit       *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                                          "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                                         "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                                         "json:\"description\" graphql:\"description\""
+	ID          string                                                                                                         "json:\"id\" graphql:\"id\""
+	Name        string                                                                                                         "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                                                "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                                         "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetAudit() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy struct {
+	Audit    *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit      "json:\"audit,omitempty\" graphql:\"audit\""
+	Enabled  bool                                                                                                       "json:\"enabled\" graphql:\"enabled\""
+	Revision *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision   "json:\"revision,omitempty\" graphql:\"revision\""
+	Rules    []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules    "json:\"rules\" graphql:\"rules\""
+	Sections []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections "json:\"sections\" graphql:\"sections\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy) GetAudit() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy) GetRevision() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Revision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy{}
+	}
+	return t.Revision
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy) GetRules() []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Rules {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy{}
+	}
+	return t.Rules
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy) GetSections() []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy_Sections {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy{}
+	}
+	return t.Sections
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors struct {
+	ErrorCode    *string "json:\"errorCode,omitempty\" graphql:\"errorCode\""
+	ErrorMessage *string "json:\"errorMessage,omitempty\" graphql:\"errorMessage\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors) GetErrorCode() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors{}
+	}
+	return t.ErrorCode
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors) GetErrorMessage() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors{}
+	}
+	return t.ErrorMessage
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy struct {
+	Errors []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors "json:\"errors\" graphql:\"errors\""
+	Policy *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy   "json:\"policy,omitempty\" graphql:\"policy\""
+	Status cato_models.PolicyMutationStatus                                                                  "json:\"status\" graphql:\"status\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy) GetErrors() []*PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Errors {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy{}
+	}
+	return t.Errors
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy) GetPolicy() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy{}
+	}
+	return t.Policy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy) GetStatus() *cato_models.PolicyMutationStatus {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy{}
+	}
+	return &t.Status
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention struct {
+	UpdatePolicy PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy "json:\"updatePolicy\" graphql:\"updatePolicy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention) GetUpdatePolicy() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention_UpdatePolicy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention{}
+	}
+	return &t.UpdatePolicy
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy_Policy struct {
+	AdaptiveThreatPrevention *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention "json:\"adaptiveThreatPrevention,omitempty\" graphql:\"adaptiveThreatPrevention\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy) GetAdaptiveThreatPrevention() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy_AdaptiveThreatPrevention {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy_Policy{}
+	}
+	return t.AdaptiveThreatPrevention
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata) GetLock() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Event struct {
+	Enabled bool "json:\"enabled\" graphql:\"enabled\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Event) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Event{}
+	}
+	return t.Enabled
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert struct {
+	Enabled           bool                                                                                                                              "json:\"enabled\" graphql:\"enabled\""
+	Frequency         cato_models.PolicyRuleTrackingFrequencyEnum                                                                                       "json:\"frequency\" graphql:\"frequency\""
+	MailingList       []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList       "json:\"mailingList\" graphql:\"mailingList\""
+	SubscriptionGroup []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup "json:\"subscriptionGroup\" graphql:\"subscriptionGroup\""
+	Webhook           []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook           "json:\"webhook\" graphql:\"webhook\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert) GetFrequency() *cato_models.PolicyRuleTrackingFrequencyEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert{}
+	}
+	return &t.Frequency
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert) GetMailingList() []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_MailingList {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert{}
+	}
+	return t.MailingList
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert) GetSubscriptionGroup() []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_SubscriptionGroup {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert{}
+	}
+	return t.SubscriptionGroup
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert) GetWebhook() []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert_Webhook {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert{}
+	}
+	return t.Webhook
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking struct {
+	Alert PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert "json:\"alert\" graphql:\"alert\""
+	Event PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Event "json:\"event\" graphql:\"event\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking) GetAlert() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Alert {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking{}
+	}
+	return &t.Alert
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking) GetEvent() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking_Event {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking{}
+	}
+	return &t.Event
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule struct {
+	Description string                                                                                                 "json:\"description\" graphql:\"description\""
+	Enabled     bool                                                                                                   "json:\"enabled\" graphql:\"enabled\""
+	ID          string                                                                                                 "json:\"id\" graphql:\"id\""
+	Index       int64                                                                                                  "json:\"index\" graphql:\"index\""
+	Name        string                                                                                                 "json:\"name\" graphql:\"name\""
+	Section     PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section  "json:\"section\" graphql:\"section\""
+	Tracking    PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking "json:\"tracking\" graphql:\"tracking\""
+	Type        cato_models.AdaptiveThreatPreventionRuleType                                                           "json:\"type\" graphql:\"type\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetIndex() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return t.Index
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetSection() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return &t.Section
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetTracking() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule_Tracking {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return &t.Tracking
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule) GetType() *cato_models.AdaptiveThreatPreventionRuleType {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule{}
+	}
+	return &t.Type
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule struct {
+	Audit      PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                          "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule      "json:\"rule\" graphql:\"rule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule) GetAudit() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule) GetMetadata() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule) GetRule() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule{}
+	}
+	return &t.Rule
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision struct {
+	Audit       *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                               "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                              "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                              "json:\"description\" graphql:\"description\""
+	ID          string                                                                                              "json:\"id\" graphql:\"id\""
+	Name        string                                                                                              "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                                     "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                              "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetAudit() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors struct {
+	ErrorCode    *string "json:\"errorCode,omitempty\" graphql:\"errorCode\""
+	ErrorMessage *string "json:\"errorMessage,omitempty\" graphql:\"errorMessage\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors) GetErrorCode() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors{}
+	}
+	return t.ErrorCode
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors) GetErrorMessage() *string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors{}
+	}
+	return t.ErrorMessage
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule struct {
+	Errors   []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors "json:\"errors\" graphql:\"errors\""
+	Revision *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision "json:\"revision,omitempty\" graphql:\"revision\""
+	Rule     *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
+	Status   cato_models.PolicyMutationStatus                                                              "json:\"status\" graphql:\"status\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule) GetErrors() []*PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Errors {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule{}
+	}
+	return t.Errors
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule) GetRevision() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Revision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule{}
+	}
+	return t.Revision
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule) GetRule() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule{}
+	}
+	return t.Rule
+}
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule) GetStatus() *cato_models.PolicyMutationStatus {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule{}
+	}
+	return &t.Status
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention struct {
+	UpdateRule PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule "json:\"updateRule\" graphql:\"updateRule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention) GetUpdateRule() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention_UpdateRule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention{}
+	}
+	return &t.UpdateRule
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule_Policy struct {
+	AdaptiveThreatPrevention *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention "json:\"adaptiveThreatPrevention,omitempty\" graphql:\"adaptiveThreatPrevention\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule_Policy) GetAdaptiveThreatPrevention() *PolicyAdaptiveThreatPreventionUpdateRule_Policy_AdaptiveThreatPrevention {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule_Policy{}
+	}
+	return t.AdaptiveThreatPrevention
+}
+
 type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Audit struct {
 	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
 	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
@@ -19274,6 +22383,42 @@ func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rul
 		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Audit{}
 	}
 	return t.UpdatedTime
+}
+
+type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata) GetLock() *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata{}
+	}
+	return t.Lock
 }
 
 type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Rule_Section struct {
@@ -19369,9 +22514,10 @@ func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rul
 }
 
 type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule struct {
-	Audit      PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                      "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                          "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule) GetAudit() *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Audit {
@@ -19379,6 +22525,12 @@ func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rul
 		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule) GetMetadata() *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -19391,6 +22543,84 @@ func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rul
 		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule{}
 	}
 	return &t.Rule
+}
+
+type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision struct {
+	Audit       *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                               "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                              "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                              "json:\"description\" graphql:\"description\""
+	ID          string                                                                              "json:\"id\" graphql:\"id\""
+	Name        string                                                                              "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                     "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                              "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetAudit() *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision_Audit {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision{}
+	}
+	return t.UpdatedTime
 }
 
 type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Errors struct {
@@ -19412,9 +22642,10 @@ func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Err
 }
 
 type PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule struct {
-	Errors []*PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Errors "json:\"errors\" graphql:\"errors\""
-	Rule   *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
-	Status cato_models.PolicyMutationStatus                                              "json:\"status\" graphql:\"status\""
+	Errors   []*PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Errors "json:\"errors\" graphql:\"errors\""
+	Revision *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision "json:\"revision,omitempty\" graphql:\"revision\""
+	Rule     *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
+	Status   cato_models.PolicyMutationStatus                                              "json:\"status\" graphql:\"status\""
 }
 
 func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule) GetErrors() []*PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Errors {
@@ -19422,6 +22653,12 @@ func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule) Ge
 		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule{}
 	}
 	return t.Errors
+}
+func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule) GetRevision() *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Revision {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule{}
+	}
+	return t.Revision
 }
 func (t *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule) GetRule() *PolicyAntiMalwareFileHashAddRule_Policy_AntiMalwareFileHash_AddRule_Rule {
 	if t == nil {
@@ -19730,6 +22967,42 @@ func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHas
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata) GetLock() *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -19823,9 +23096,10 @@ func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHas
 }
 
 type PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules struct {
-	Audit      PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                                                        "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                            "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules) GetAudit() *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Audit {
@@ -19833,6 +23107,12 @@ func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHas
 		t = &PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules) GetMetadata() *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashCreatePolicyRevision_Policy_AntiMalwareFileHash_CreatePolicyRevision_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -20169,6 +23449,42 @@ func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHa
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata) GetLock() *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -20262,9 +23578,10 @@ func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHa
 }
 
 type PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules struct {
-	Audit      PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                                                          "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                              "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules) GetAudit() *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Audit {
@@ -20272,6 +23589,12 @@ func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHa
 		t = &PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules) GetMetadata() *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashDiscardPolicyRevision_Policy_AntiMalwareFileHash_DiscardPolicyRevision_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -20608,6 +23931,42 @@ func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_R
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata) GetLock() *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -20701,9 +24060,10 @@ func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_R
 }
 
 type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule struct {
-	Audit      PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                        "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                            "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule) GetAudit() *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Audit {
@@ -20711,6 +24071,12 @@ func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_R
 		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule) GetMetadata() *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -20723,6 +24089,84 @@ func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_R
 		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule{}
 	}
 	return &t.Rule
+}
+
+type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision struct {
+	Audit       *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                 "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                "json:\"description\" graphql:\"description\""
+	ID          string                                                                                "json:\"id\" graphql:\"id\""
+	Name        string                                                                                "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                       "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetAudit() *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision_Audit {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision{}
+	}
+	return t.UpdatedTime
 }
 
 type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Errors struct {
@@ -20744,9 +24188,10 @@ func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_E
 }
 
 type PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule struct {
-	Errors []*PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Errors "json:\"errors\" graphql:\"errors\""
-	Rule   *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
-	Status cato_models.PolicyMutationStatus                                                "json:\"status\" graphql:\"status\""
+	Errors   []*PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Errors "json:\"errors\" graphql:\"errors\""
+	Revision *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision "json:\"revision,omitempty\" graphql:\"revision\""
+	Rule     *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
+	Status   cato_models.PolicyMutationStatus                                                "json:\"status\" graphql:\"status\""
 }
 
 func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule) GetErrors() []*PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Errors {
@@ -20754,6 +24199,12 @@ func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule) 
 		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule{}
 	}
 	return t.Errors
+}
+func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule) GetRevision() *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Revision {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule{}
+	}
+	return t.Revision
 }
 func (t *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule) GetRule() *PolicyAntiMalwareFileHashMoveRule_Policy_AntiMalwareFileHash_MoveRule_Rule {
 	if t == nil {
@@ -21062,6 +24513,42 @@ func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHa
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata) GetLock() *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -21155,9 +24642,10 @@ func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHa
 }
 
 type PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules struct {
-	Audit      PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                                                          "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                                              "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules) GetAudit() *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Audit {
@@ -21165,6 +24653,12 @@ func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHa
 		t = &PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules) GetMetadata() *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashPublishPolicyRevision_Policy_AntiMalwareFileHash_PublishPolicyRevision_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -21501,6 +24995,42 @@ func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRu
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata) GetLock() *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -21594,9 +25124,10 @@ func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRu
 }
 
 type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule struct {
-	Audit      PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                            "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule) GetAudit() *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Audit {
@@ -21604,6 +25135,12 @@ func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRu
 		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule) GetMetadata() *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -21616,6 +25153,84 @@ func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRu
 		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule{}
 	}
 	return &t.Rule
+}
+
+type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision struct {
+	Audit       *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                     "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                    "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                    "json:\"description\" graphql:\"description\""
+	ID          string                                                                                    "json:\"id\" graphql:\"id\""
+	Name        string                                                                                    "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                           "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                    "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetAudit() *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision_Audit {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision{}
+	}
+	return t.UpdatedTime
 }
 
 type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Errors struct {
@@ -21637,9 +25252,10 @@ func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRu
 }
 
 type PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule struct {
-	Errors []*PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Errors "json:\"errors\" graphql:\"errors\""
-	Rule   *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
-	Status cato_models.PolicyMutationStatus                                                    "json:\"status\" graphql:\"status\""
+	Errors   []*PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Errors "json:\"errors\" graphql:\"errors\""
+	Revision *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision "json:\"revision,omitempty\" graphql:\"revision\""
+	Rule     *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
+	Status   cato_models.PolicyMutationStatus                                                    "json:\"status\" graphql:\"status\""
 }
 
 func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule) GetErrors() []*PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Errors {
@@ -21647,6 +25263,12 @@ func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRu
 		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule{}
 	}
 	return t.Errors
+}
+func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule) GetRevision() *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Revision {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule{}
+	}
+	return t.Revision
 }
 func (t *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule) GetRule() *PolicyAntiMalwareFileHashRemoveRule_Policy_AntiMalwareFileHash_RemoveRule_Rule {
 	if t == nil {
@@ -21955,6 +25577,42 @@ func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_Update
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata) GetLock() *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -22048,9 +25706,10 @@ func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_Update
 }
 
 type PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules struct {
-	Audit      PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                                        "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                            "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules) GetAudit() *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Audit {
@@ -22058,6 +25717,12 @@ func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_Update
 		t = &PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules) GetMetadata() *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashUpdatePolicy_Policy_AntiMalwareFileHash_UpdatePolicy_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -22394,6 +26059,42 @@ func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRu
 	return t.UpdatedTime
 }
 
+type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata) GetLock() *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata{}
+	}
+	return t.Lock
+}
+
 type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Rule_Section struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -22487,9 +26188,10 @@ func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRu
 }
 
 type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule struct {
-	Audit      PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                            "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule) GetAudit() *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Audit {
@@ -22497,6 +26199,12 @@ func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRu
 		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule) GetMetadata() *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -22509,6 +26217,84 @@ func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRu
 		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule{}
 	}
 	return &t.Rule
+}
+
+type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision struct {
+	Audit       *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                     "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                    "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                    "json:\"description\" graphql:\"description\""
+	ID          string                                                                                    "json:\"id\" graphql:\"id\""
+	Name        string                                                                                    "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                           "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                    "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetAudit() *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision_Audit {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision{}
+	}
+	return t.UpdatedTime
 }
 
 type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Errors struct {
@@ -22530,9 +26316,10 @@ func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRu
 }
 
 type PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule struct {
-	Errors []*PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Errors "json:\"errors\" graphql:\"errors\""
-	Rule   *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
-	Status cato_models.PolicyMutationStatus                                                    "json:\"status\" graphql:\"status\""
+	Errors   []*PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Errors "json:\"errors\" graphql:\"errors\""
+	Revision *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision "json:\"revision,omitempty\" graphql:\"revision\""
+	Rule     *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule     "json:\"rule,omitempty\" graphql:\"rule\""
+	Status   cato_models.PolicyMutationStatus                                                    "json:\"status\" graphql:\"status\""
 }
 
 func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule) GetErrors() []*PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Errors {
@@ -22540,6 +26327,12 @@ func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRu
 		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule{}
 	}
 	return t.Errors
+}
+func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule) GetRevision() *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Revision {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule{}
+	}
+	return t.Revision
 }
 func (t *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule) GetRule() *PolicyAntiMalwareFileHashUpdateRule_Policy_AntiMalwareFileHash_UpdateRule_Rule {
 	if t == nil {
@@ -188967,6 +192760,24 @@ func (t *PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application
 	return t.Name
 }
 
+type PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application struct {
 	AppCategory                  []*PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_AppCategory                  "json:\"appCategory\" graphql:\"appCategory\""
 	Application                  []*PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Application                  "json:\"application\" graphql:\"application\""
@@ -188978,6 +192789,7 @@ type PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application str
 	Domain                       []string                                                                                                "json:\"domain\" graphql:\"domain\""
 	Fqdn                         []string                                                                                                "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange                []*PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_GlobalIPRange                "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                        []*PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group                        "json:\"group\" graphql:\"group\""
 	IP                           []string                                                                                                "json:\"ip\" graphql:\"ip\""
 	IPRangeTLSInspectApplication []*PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_IPRangeTLSInspectApplication "json:\"ipRangeTlsInspectApplication\" graphql:\"ipRangeTlsInspectApplication\""
 	RemoteAsn                    []scalars.Asn32                                                                                         "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -189045,6 +192857,12 @@ func (t *PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application
 		t = &PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application) GetGroup() []*PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectAddRule_Policy_TLSInspect_AddRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -190259,6 +194077,24 @@ func (t *PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevi
 	return t.Name
 }
 
+type PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application struct {
 	AppCategory        []*PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_AppCategory     "json:\"appCategory\" graphql:\"appCategory\""
 	Application        []*PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Application     "json:\"application\" graphql:\"application\""
@@ -190270,6 +194106,7 @@ type PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision
 	Domain             []string                                                                                                                     "json:\"domain\" graphql:\"domain\""
 	Fqdn               []string                                                                                                                     "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange      []*PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_GlobalIPRange   "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group              []*PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group           "json:\"group\" graphql:\"group\""
 	IP                 []string                                                                                                                     "json:\"ip\" graphql:\"ip\""
 	IPRange            []*PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_IPRange         "json:\"ipRange\" graphql:\"ipRange\""
 	RemoteAsn          []scalars.Asn32                                                                                                              "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -190337,6 +194174,12 @@ func (t *PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevi
 		t = &PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application) GetGroup() []*PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectCreatePolicyRevision_Policy_TLSInspect_CreatePolicyRevision_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -191476,6 +195319,24 @@ func (t *PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRe
 	return t.Name
 }
 
+type PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application struct {
 	AppCategory        []*PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_AppCategory     "json:\"appCategory\" graphql:\"appCategory\""
 	Application        []*PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Application     "json:\"application\" graphql:\"application\""
@@ -191487,6 +195348,7 @@ type PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevisi
 	Domain             []string                                                                                                                       "json:\"domain\" graphql:\"domain\""
 	Fqdn               []string                                                                                                                       "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange      []*PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_GlobalIPRange   "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group              []*PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group           "json:\"group\" graphql:\"group\""
 	IP                 []string                                                                                                                       "json:\"ip\" graphql:\"ip\""
 	IPRange            []*PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_IPRange         "json:\"ipRange\" graphql:\"ipRange\""
 	RemoteAsn          []scalars.Asn32                                                                                                                "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -191554,6 +195416,12 @@ func (t *PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRe
 		t = &PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application) GetGroup() []*PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectDiscardPolicyRevision_Policy_TLSInspect_DiscardPolicyRevision_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -192693,6 +196561,24 @@ func (t *PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Applicati
 	return t.Name
 }
 
+type PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application struct {
 	AppCategory                  []*PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_AppCategory                  "json:\"appCategory\" graphql:\"appCategory\""
 	Application                  []*PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Application                  "json:\"application\" graphql:\"application\""
@@ -192704,6 +196590,7 @@ type PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application s
 	Domain                       []string                                                                                                  "json:\"domain\" graphql:\"domain\""
 	Fqdn                         []string                                                                                                  "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange                []*PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_GlobalIPRange                "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                        []*PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group                        "json:\"group\" graphql:\"group\""
 	IP                           []string                                                                                                  "json:\"ip\" graphql:\"ip\""
 	IPRangeTLSInspectApplication []*PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_IPRangeTLSInspectApplication "json:\"ipRangeTlsInspectApplication\" graphql:\"ipRangeTlsInspectApplication\""
 	RemoteAsn                    []scalars.Asn32                                                                                           "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -192771,6 +196658,12 @@ func (t *PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Applicati
 		t = &PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application) GetGroup() []*PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectMoveRule_Policy_TLSInspect_MoveRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -193985,6 +197878,24 @@ func (t *PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRe
 	return t.Name
 }
 
+type PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application struct {
 	AppCategory        []*PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_AppCategory     "json:\"appCategory\" graphql:\"appCategory\""
 	Application        []*PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Application     "json:\"application\" graphql:\"application\""
@@ -193996,6 +197907,7 @@ type PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevisi
 	Domain             []string                                                                                                                       "json:\"domain\" graphql:\"domain\""
 	Fqdn               []string                                                                                                                       "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange      []*PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_GlobalIPRange   "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group              []*PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group           "json:\"group\" graphql:\"group\""
 	IP                 []string                                                                                                                       "json:\"ip\" graphql:\"ip\""
 	IPRange            []*PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_IPRange         "json:\"ipRange\" graphql:\"ipRange\""
 	RemoteAsn          []scalars.Asn32                                                                                                                "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -194063,6 +197975,12 @@ func (t *PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRe
 		t = &PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application) GetGroup() []*PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectPublishPolicyRevision_Policy_TLSInspect_PublishPolicyRevision_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -195202,6 +199120,24 @@ func (t *PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Appli
 	return t.Name
 }
 
+type PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application struct {
 	AppCategory                  []*PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_AppCategory                  "json:\"appCategory\" graphql:\"appCategory\""
 	Application                  []*PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Application                  "json:\"application\" graphql:\"application\""
@@ -195213,6 +199149,7 @@ type PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Applicati
 	Domain                       []string                                                                                                      "json:\"domain\" graphql:\"domain\""
 	Fqdn                         []string                                                                                                      "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange                []*PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_GlobalIPRange                "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                        []*PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group                        "json:\"group\" graphql:\"group\""
 	IP                           []string                                                                                                      "json:\"ip\" graphql:\"ip\""
 	IPRangeTLSInspectApplication []*PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_IPRangeTLSInspectApplication "json:\"ipRangeTlsInspectApplication\" graphql:\"ipRangeTlsInspectApplication\""
 	RemoteAsn                    []scalars.Asn32                                                                                               "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -195280,6 +199217,12 @@ func (t *PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Appli
 		t = &PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application) GetGroup() []*PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectRemoveRule_Policy_TLSInspect_RemoveRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -196494,6 +200437,24 @@ func (t *PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rule
 	return t.Name
 }
 
+type PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application struct {
 	AppCategory        []*PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_AppCategory     "json:\"appCategory\" graphql:\"appCategory\""
 	Application        []*PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Application     "json:\"application\" graphql:\"application\""
@@ -196505,6 +200466,7 @@ type PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Ru
 	Domain             []string                                                                                                     "json:\"domain\" graphql:\"domain\""
 	Fqdn               []string                                                                                                     "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange      []*PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_GlobalIPRange   "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group              []*PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group           "json:\"group\" graphql:\"group\""
 	IP                 []string                                                                                                     "json:\"ip\" graphql:\"ip\""
 	IPRange            []*PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_IPRange         "json:\"ipRange\" graphql:\"ipRange\""
 	RemoteAsn          []scalars.Asn32                                                                                              "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -196572,6 +200534,12 @@ func (t *PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rule
 		t = &PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application) GetGroup() []*PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectUpdatePolicy_Policy_TLSInspect_UpdatePolicy_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -197711,6 +201679,24 @@ func (t *PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Appli
 	return t.Name
 }
 
+type PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application struct {
 	AppCategory                  []*PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_AppCategory                  "json:\"appCategory\" graphql:\"appCategory\""
 	Application                  []*PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Application                  "json:\"application\" graphql:\"application\""
@@ -197722,6 +201708,7 @@ type PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Applicati
 	Domain                       []string                                                                                                      "json:\"domain\" graphql:\"domain\""
 	Fqdn                         []string                                                                                                      "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange                []*PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_GlobalIPRange                "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                        []*PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group                        "json:\"group\" graphql:\"group\""
 	IP                           []string                                                                                                      "json:\"ip\" graphql:\"ip\""
 	IPRangeTLSInspectApplication []*PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_IPRangeTLSInspectApplication "json:\"ipRangeTlsInspectApplication\" graphql:\"ipRangeTlsInspectApplication\""
 	RemoteAsn                    []scalars.Asn32                                                                                               "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -197789,6 +201776,12 @@ func (t *PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Appli
 		t = &PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application) GetGroup() []*PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyTlsInspectUpdateRule_Policy_TLSInspect_UpdateRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -199238,6 +203231,24 @@ func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Applicati
 	return t.Name
 }
 
+type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -199246,6 +203257,7 @@ type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application s
 	Domain                 []string                                                                                            "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                            "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                            "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -199293,6 +203305,12 @@ func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Applicati
 		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application) GetGroup() []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -200414,6 +204432,24 @@ func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exception
 	return t.Name
 }
 
+type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -200422,6 +204458,7 @@ type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Ap
 	Domain                 []string                                                                                                       "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                       "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                       "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -200469,6 +204506,12 @@ func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exception
 		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -202208,6 +206251,24 @@ func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Ru
 	return t.Name
 }
 
+type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -202216,6 +206277,7 @@ type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_
 	Domain                 []string                                                                                                              "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                              "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                              "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -202263,6 +206325,12 @@ func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Ru
 		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application) GetGroup() []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -203384,6 +207452,24 @@ func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Ru
 	return t.Name
 }
 
+type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -203392,6 +207478,7 @@ type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_
 	Domain                 []string                                                                                                                         "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                         "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                         "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -203439,6 +207526,12 @@ func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Ru
 		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -205224,6 +209317,24 @@ func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRe
 	return t.Name
 }
 
+type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -205232,6 +209343,7 @@ type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevisi
 	Domain                 []string                                                                                                                              "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                              "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                              "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -205279,6 +209391,12 @@ func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRe
 		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application) GetGroup() []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -206400,6 +210518,24 @@ func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRe
 	return t.Name
 }
 
+type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -206408,6 +210544,7 @@ type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevisi
 	Domain                 []string                                                                                                                                         "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                                         "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                                         "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -206455,6 +210592,12 @@ func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRe
 		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -208240,6 +212383,24 @@ func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicy
 	return t.Name
 }
 
+type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -208248,6 +212409,7 @@ type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevi
 	Domain                 []string                                                                                                                                "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                                "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                                "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -208295,6 +212457,12 @@ func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicy
 		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application) GetGroup() []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -209416,6 +213584,24 @@ func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicy
 	return t.Name
 }
 
+type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -209424,6 +213610,7 @@ type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevi
 	Domain                 []string                                                                                                                                           "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                                           "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                                           "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -209471,6 +213658,12 @@ func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicy
 		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -211256,6 +215449,24 @@ func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Applica
 	return t.Name
 }
 
+type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -211264,6 +215475,7 @@ type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application
 	Domain                 []string                                                                                              "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                              "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                              "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -211311,6 +215523,12 @@ func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Applica
 		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application) GetGroup() []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -212432,6 +216650,24 @@ func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Excepti
 	return t.Name
 }
 
+type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -212440,6 +216676,7 @@ type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_
 	Domain                 []string                                                                                                         "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                         "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                         "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -212487,6 +216724,12 @@ func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Excepti
 		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -214226,6 +218469,24 @@ func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicy
 	return t.Name
 }
 
+type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -214234,6 +218495,7 @@ type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevi
 	Domain                 []string                                                                                                                                "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                                "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                                "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -214281,6 +218543,12 @@ func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicy
 		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application) GetGroup() []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -215402,6 +219670,24 @@ func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicy
 	return t.Name
 }
 
+type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -215410,6 +219696,7 @@ type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevi
 	Domain                 []string                                                                                                                                           "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                                           "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                                           "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -215457,6 +219744,12 @@ func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicy
 		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -217242,6 +221535,24 @@ func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_App
 	return t.Name
 }
 
+type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -217250,6 +221561,7 @@ type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Applica
 	Domain                 []string                                                                                                  "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                  "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                  "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -217297,6 +221609,12 @@ func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_App
 		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application) GetGroup() []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -218418,6 +222736,24 @@ func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exc
 	return t.Name
 }
 
+type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -218426,6 +222762,7 @@ type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Excepti
 	Domain                 []string                                                                                                             "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                             "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                             "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -218473,6 +222810,12 @@ func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exc
 		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -220212,6 +224555,24 @@ func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Pol
 	return t.Name
 }
 
+type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -220220,6 +224581,7 @@ type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_
 	Domain                 []string                                                                                                                    "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                    "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                    "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -220267,6 +224629,12 @@ func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Pol
 		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application) GetGroup() []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -221388,6 +225756,24 @@ func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Pol
 	return t.Name
 }
 
+type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -221396,6 +225782,7 @@ type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_
 	Domain                 []string                                                                                                                               "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                               "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                               "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -221443,6 +225830,12 @@ func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Pol
 		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -223450,6 +227843,24 @@ func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Ru
 	return t.Name
 }
 
+type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -223458,6 +227869,7 @@ type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_
 	Domain                 []string                                                                                                              "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                              "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                              "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -223505,6 +227917,12 @@ func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Ru
 		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application) GetGroup() []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -224626,6 +229044,24 @@ func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Ru
 	return t.Name
 }
 
+type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -224634,6 +229070,7 @@ type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_
 	Domain                 []string                                                                                                                         "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                                         "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                                         "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -224681,6 +229118,12 @@ func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Ru
 		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -226466,6 +230909,24 @@ func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_App
 	return t.Name
 }
 
+type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application struct {
 	AppCategory            []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -226474,6 +230935,7 @@ type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Applica
 	Domain                 []string                                                                                                  "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                  "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                  "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -226521,6 +230983,12 @@ func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_App
 		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application) GetGroup() []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -227642,6 +232110,24 @@ func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exc
 	return t.Name
 }
 
+type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application struct {
 	AppCategory            []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -227650,6 +232136,7 @@ type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Excepti
 	Domain                 []string                                                                                                             "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                             "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                             "json:\"ip\" graphql:\"ip\""
 	IPRange                []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -227697,6 +232184,12 @@ func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exc
 		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application) GetGroup() []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -265034,6 +269527,17 @@ func (t *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityApplica
 	return t.Total
 }
 
+type AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -265167,6 +269671,7 @@ func (t *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_MspMdrBandwidthLi
 }
 
 type AssignSiteBwLicense_Sites_AssignSiteBwLicense_License struct {
+	AISecurityAgentsLicense       AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -265202,6 +269707,12 @@ type AssignSiteBwLicense_Sites_AssignSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                           "json:\"status\" graphql:\"status\""
 }
 
+func (t *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License) GetAISecurityAgentsLicense() *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &AssignSiteBwLicense_Sites_AssignSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License) GetAISecurityApplicationsLicense() *AssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &AssignSiteBwLicense_Sites_AssignSiteBwLicense_License{}
@@ -268773,6 +273284,17 @@ func (t *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityApplica
 	return t.Total
 }
 
+type RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -268906,6 +273428,7 @@ func (t *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_MspMdrBandwidthLi
 }
 
 type RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License struct {
+	AISecurityAgentsLicense       RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -268941,6 +273464,12 @@ type RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                           "json:\"status\" graphql:\"status\""
 }
 
+func (t *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License) GetAISecurityAgentsLicense() *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License) GetAISecurityApplicationsLicense() *RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &RemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License{}
@@ -269826,6 +274355,17 @@ func (t *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAppli
 	return t.Total
 }
 
+type ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -269959,6 +274499,7 @@ func (t *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_MspMdrBandwidth
 }
 
 type ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License struct {
+	AISecurityAgentsLicense       ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -269994,6 +274535,12 @@ type ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                             "json:\"status\" graphql:\"status\""
 }
 
+func (t *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License) GetAISecurityAgentsLicense() *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License) GetAISecurityApplicationsLicense() *ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &ReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License{}
@@ -272974,6 +277521,17 @@ func (t *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityApplica
 	return t.Total
 }
 
+type UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -273107,6 +277665,7 @@ func (t *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_MspMdrBandwidthLi
 }
 
 type UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License struct {
+	AISecurityAgentsLicense       UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -273142,6 +277701,12 @@ type UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                           "json:\"status\" graphql:\"status\""
 }
 
+func (t *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License) GetAISecurityAgentsLicense() *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License) GetAISecurityApplicationsLicense() *UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &UpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License{}
@@ -275650,6 +280215,17 @@ func (t *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAp
 	return t.Total
 }
 
+type SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -275783,6 +280359,7 @@ func (t *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_MspMdrBandwi
 }
 
 type SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License struct {
+	AISecurityAgentsLicense       SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -275818,6 +280395,12 @@ type SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                                "json:\"status\" graphql:\"status\""
 }
 
+func (t *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License) GetAISecurityAgentsLicense() *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License) GetAISecurityApplicationsLicense() *SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &SitesAssignSiteBwLicense_Sites_AssignSiteBwLicense_License{}
@@ -279389,6 +283972,17 @@ func (t *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAp
 	return t.Total
 }
 
+type SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -279522,6 +284116,7 @@ func (t *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_MspMdrBandwi
 }
 
 type SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License struct {
+	AISecurityAgentsLicense       SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -279557,6 +284152,12 @@ type SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                                "json:\"status\" graphql:\"status\""
 }
 
+func (t *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License) GetAISecurityAgentsLicense() *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License) GetAISecurityApplicationsLicense() *SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &SitesRemoveSiteBwLicense_Sites_RemoveSiteBwLicense_License{}
@@ -280442,6 +285043,17 @@ func (t *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurity
 	return t.Total
 }
 
+type SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -280575,6 +285187,7 @@ func (t *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_MspMdrBand
 }
 
 type SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License struct {
+	AISecurityAgentsLicense       SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -280610,6 +285223,12 @@ type SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                                  "json:\"status\" graphql:\"status\""
 }
 
+func (t *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License) GetAISecurityAgentsLicense() *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License) GetAISecurityApplicationsLicense() *SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &SitesReplaceSiteBwLicense_Sites_ReplaceSiteBwLicense_License{}
@@ -283590,6 +288209,17 @@ func (t *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAp
 	return t.Total
 }
 
+type SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -283723,6 +288353,7 @@ func (t *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_MspMdrBandwi
 }
 
 type SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License struct {
+	AISecurityAgentsLicense       SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -283758,6 +288389,12 @@ type SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License struct {
 	Status                        cato_models.LicenseStatus                                                                "json:\"status\" graphql:\"status\""
 }
 
+func (t *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License) GetAISecurityAgentsLicense() *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityAgentsLicense {
+	if t == nil {
+		t = &SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License) GetAISecurityApplicationsLicense() *SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &SitesUpdateSiteBwLicense_Sites_UpdateSiteBwLicense_License{}
@@ -290487,6 +295124,52 @@ func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRInciden
 	return t.SupportPhone
 }
 
+type XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList struct {
+	ActiveLicense    *bool                             "json:\"activeLicense,omitempty\" graphql:\"activeLicense\""
+	Comments         *string                           "json:\"comments,omitempty\" graphql:\"comments\""
+	Description      *string                           "json:\"description,omitempty\" graphql:\"description\""
+	IspLinkID        *string                           "json:\"ispLinkId,omitempty\" graphql:\"ispLinkId\""
+	LinkID           *string                           "json:\"linkId,omitempty\" graphql:\"linkId\""
+	OnboardingStatus *cato_models.IlmmOnboardingStatus "json:\"onboardingStatus,omitempty\" graphql:\"onboardingStatus\""
+}
+
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetActiveLicense() *bool {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.ActiveLicense
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetComments() *string {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.Comments
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetDescription() *string {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.Description
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetIspLinkID() *string {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.IspLinkID
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetLinkID() *string {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.LinkID
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetOnboardingStatus() *cato_models.IlmmOnboardingStatus {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.OnboardingStatus
+}
+
 type XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_Contacts struct {
 	Email *string "json:\"email,omitempty\" graphql:\"email\""
 	Name  *string "json:\"name,omitempty\" graphql:\"name\""
@@ -290513,9 +295196,10 @@ func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRInciden
 }
 
 type XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails struct {
-	Contacts    []*XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_Contacts  "json:\"contacts,omitempty\" graphql:\"contacts\""
-	IspDetails  *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_IspDetails  "json:\"ispDetails,omitempty\" graphql:\"ispDetails\""
-	LinkDetails *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetails "json:\"linkDetails,omitempty\" graphql:\"linkDetails\""
+	Contacts        []*XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_Contacts        "json:\"contacts,omitempty\" graphql:\"contacts\""
+	IspDetails      *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_IspDetails        "json:\"ispDetails,omitempty\" graphql:\"ispDetails\""
+	LinkDetails     *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetails       "json:\"linkDetails,omitempty\" graphql:\"linkDetails\""
+	LinkDetailsList []*XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList "json:\"linkDetailsList,omitempty\" graphql:\"linkDetailsList\""
 }
 
 func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails) GetContacts() []*XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_Contacts {
@@ -290535,6 +295219,12 @@ func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRInciden
 		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails{}
 	}
 	return t.LinkDetails
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails) GetLinkDetailsList() []*XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails{}
+	}
+	return t.LinkDetailsList
 }
 
 type XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident struct {
@@ -290557,6 +295247,7 @@ type XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident st
 	HostIP                  *string                                                                                             "json:\"hostIp,omitempty\" graphql:\"hostIp\""
 	RuleName                *string                                                                                             "json:\"ruleName,omitempty\" graphql:\"ruleName\""
 	IlmmDetails             *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_IlmmDetails               "json:\"ilmmDetails,omitempty\" graphql:\"ilmmDetails\""
+	IlmmOnboardingStatus    *cato_models.IlmmOnboardingStatus                                                                   "json:\"ilmmOnboardingStatus,omitempty\" graphql:\"ilmmOnboardingStatus\""
 }
 
 func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident) GetSimilarStoriesData() []*XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident_SimilarStoriesData {
@@ -290672,6 +295363,12 @@ func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRInciden
 		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident{}
 	}
 	return t.IlmmDetails
+}
+func (t *XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident) GetIlmmOnboardingStatus() *cato_models.IlmmOnboardingStatus {
+	if t == nil {
+		t = &XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_NetworkXDRIncident{}
+	}
+	return t.IlmmOnboardingStatus
 }
 
 type XdrAnalystFeedback_Xdr_AnalystFeedback_Story_Incident_AiOperationsIncident_SimilarStoriesData struct {
@@ -314817,9 +319514,93 @@ func (t *Hardware_Hardware_CountHardwareByStatus) GetPendingInfo() *int64 {
 	return t.PendingInfo
 }
 
+type Hardware_Hardware_EstimateShippingCost_Items struct {
+	Country     string  "json:\"country\" graphql:\"country\""
+	Incoterm    string  "json:\"incoterm\" graphql:\"incoterm\""
+	Price       float64 "json:\"price\" graphql:\"price\""
+	ProductName string  "json:\"productName\" graphql:\"productName\""
+	Quantity    int64   "json:\"quantity\" graphql:\"quantity\""
+}
+
+func (t *Hardware_Hardware_EstimateShippingCost_Items) GetCountry() string {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Country
+}
+func (t *Hardware_Hardware_EstimateShippingCost_Items) GetIncoterm() string {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Incoterm
+}
+func (t *Hardware_Hardware_EstimateShippingCost_Items) GetPrice() float64 {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Price
+}
+func (t *Hardware_Hardware_EstimateShippingCost_Items) GetProductName() string {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.ProductName
+}
+func (t *Hardware_Hardware_EstimateShippingCost_Items) GetQuantity() int64 {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Quantity
+}
+
+type Hardware_Hardware_EstimateShippingCost struct {
+	Cost                 *float64                                        "json:\"cost,omitempty\" graphql:\"cost\""
+	HasUncalculatedCosts bool                                            "json:\"hasUncalculatedCosts\" graphql:\"hasUncalculatedCosts\""
+	Items                []*Hardware_Hardware_EstimateShippingCost_Items "json:\"items\" graphql:\"items\""
+	NumberOfCountries    int64                                           "json:\"numberOfCountries\" graphql:\"numberOfCountries\""
+}
+
+func (t *Hardware_Hardware_EstimateShippingCost) GetCost() *float64 {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost{}
+	}
+	return t.Cost
+}
+func (t *Hardware_Hardware_EstimateShippingCost) GetHasUncalculatedCosts() bool {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost{}
+	}
+	return t.HasUncalculatedCosts
+}
+func (t *Hardware_Hardware_EstimateShippingCost) GetItems() []*Hardware_Hardware_EstimateShippingCost_Items {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost{}
+	}
+	return t.Items
+}
+func (t *Hardware_Hardware_EstimateShippingCost) GetNumberOfCountries() int64 {
+	if t == nil {
+		t = &Hardware_Hardware_EstimateShippingCost{}
+	}
+	return t.NumberOfCountries
+}
+
+type Hardware_Hardware_ProductsForShippingCalculator struct {
+	ProductNames []string "json:\"productNames\" graphql:\"productNames\""
+}
+
+func (t *Hardware_Hardware_ProductsForShippingCalculator) GetProductNames() []string {
+	if t == nil {
+		t = &Hardware_Hardware_ProductsForShippingCalculator{}
+	}
+	return t.ProductNames
+}
+
 type Hardware_Hardware struct {
-	CountHardwareByStatus *Hardware_Hardware_CountHardwareByStatus "json:\"countHardwareByStatus,omitempty\" graphql:\"countHardwareByStatus\""
-	Hardware              *Hardware_Hardware_Hardware              "json:\"hardware,omitempty\" graphql:\"hardware\""
+	CountHardwareByStatus         *Hardware_Hardware_CountHardwareByStatus         "json:\"countHardwareByStatus,omitempty\" graphql:\"countHardwareByStatus\""
+	EstimateShippingCost          *Hardware_Hardware_EstimateShippingCost          "json:\"estimateShippingCost,omitempty\" graphql:\"estimateShippingCost\""
+	Hardware                      *Hardware_Hardware_Hardware                      "json:\"hardware,omitempty\" graphql:\"hardware\""
+	ProductsForShippingCalculator *Hardware_Hardware_ProductsForShippingCalculator "json:\"productsForShippingCalculator,omitempty\" graphql:\"productsForShippingCalculator\""
 }
 
 func (t *Hardware_Hardware) GetCountHardwareByStatus() *Hardware_Hardware_CountHardwareByStatus {
@@ -314828,11 +319609,23 @@ func (t *Hardware_Hardware) GetCountHardwareByStatus() *Hardware_Hardware_CountH
 	}
 	return t.CountHardwareByStatus
 }
+func (t *Hardware_Hardware) GetEstimateShippingCost() *Hardware_Hardware_EstimateShippingCost {
+	if t == nil {
+		t = &Hardware_Hardware{}
+	}
+	return t.EstimateShippingCost
+}
 func (t *Hardware_Hardware) GetHardware() *Hardware_Hardware_Hardware {
 	if t == nil {
 		t = &Hardware_Hardware{}
 	}
 	return t.Hardware
+}
+func (t *Hardware_Hardware) GetProductsForShippingCalculator() *Hardware_Hardware_ProductsForShippingCalculator {
+	if t == nil {
+		t = &Hardware_Hardware{}
+	}
+	return t.ProductsForShippingCalculator
 }
 
 type HardwareManagement_HardwareManagement_SocketInventory_Items_Site struct {
@@ -315508,6 +320301,17 @@ func (t *Licensing_Licensing_LicensingInfo_Licenses_AISecurityApplicationsLicens
 	return t.Total
 }
 
+type Licensing_Licensing_LicensingInfo_Licenses_AISecurityAgentsLicense struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *Licensing_Licensing_LicensingInfo_Licenses_AISecurityAgentsLicense) GetTotal() int64 {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_Licenses_AISecurityAgentsLicense{}
+	}
+	return t.Total
+}
+
 type Licensing_Licensing_LicensingInfo_Licenses_MspCasbUsersLicense struct {
 	Total int64 "json:\"total\" graphql:\"total\""
 }
@@ -315641,6 +320445,7 @@ func (t *Licensing_Licensing_LicensingInfo_Licenses_MspMdrBandwidthLicense) GetT
 }
 
 type Licensing_Licensing_LicensingInfo_Licenses struct {
+	AISecurityAgentsLicense       Licensing_Licensing_LicensingInfo_Licenses_AISecurityAgentsLicense       "graphql:\"... on AISecurityAgentsLicense\""
 	AISecurityApplicationsLicense Licensing_Licensing_LicensingInfo_Licenses_AISecurityApplicationsLicense "graphql:\"... on AISecurityApplicationsLicense\""
 	AISecurityUsersLicense        Licensing_Licensing_LicensingInfo_Licenses_AISecurityUsersLicense        "graphql:\"... on AISecurityUsersLicense\""
 	AssetsSecurityLicense         Licensing_Licensing_LicensingInfo_Licenses_AssetsSecurityLicense         "graphql:\"... on AssetsSecurityLicense\""
@@ -315676,6 +320481,12 @@ type Licensing_Licensing_LicensingInfo_Licenses struct {
 	Status                        cato_models.LicenseStatus                                                "json:\"status\" graphql:\"status\""
 }
 
+func (t *Licensing_Licensing_LicensingInfo_Licenses) GetAISecurityAgentsLicense() *Licensing_Licensing_LicensingInfo_Licenses_AISecurityAgentsLicense {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_Licenses{}
+	}
+	return &t.AISecurityAgentsLicense
+}
 func (t *Licensing_Licensing_LicensingInfo_Licenses) GetAISecurityApplicationsLicense() *Licensing_Licensing_LicensingInfo_Licenses_AISecurityApplicationsLicense {
 	if t == nil {
 		t = &Licensing_Licensing_LicensingInfo_Licenses{}
@@ -317906,6 +322717,133 @@ func (t *Licensing_Licensing_LicensingInfo_AiSecurityApplications) GetTotal() in
 	return t.Total
 }
 
+type Licensing_Licensing_LicensingInfo_AiSecurityAgents struct {
+	Description    *string                   "json:\"description,omitempty\" graphql:\"description\""
+	ExpirationDate string                    "json:\"expirationDate\" graphql:\"expirationDate\""
+	ID             *string                   "json:\"id,omitempty\" graphql:\"id\""
+	LastUpdated    *string                   "json:\"lastUpdated,omitempty\" graphql:\"lastUpdated\""
+	Plan           cato_models.LicensePlan   "json:\"plan\" graphql:\"plan\""
+	Sku            cato_models.LicenseSku    "json:\"sku\" graphql:\"sku\""
+	StartDate      *string                   "json:\"startDate,omitempty\" graphql:\"startDate\""
+	Status         cato_models.LicenseStatus "json:\"status\" graphql:\"status\""
+	Total          int64                     "json:\"total\" graphql:\"total\""
+}
+
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetDescription() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return t.Description
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetExpirationDate() string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return t.ExpirationDate
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetID() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return t.ID
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetLastUpdated() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return t.LastUpdated
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetPlan() *cato_models.LicensePlan {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return &t.Plan
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetSku() *cato_models.LicenseSku {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return &t.Sku
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetStartDate() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return t.StartDate
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetStatus() *cato_models.LicenseStatus {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return &t.Status
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityAgents) GetTotal() int64 {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityAgents{}
+	}
+	return t.Total
+}
+
+type Licensing_Licensing_LicensingInfo_AiSecurityWorkforce struct {
+	Description    *string                   "json:\"description,omitempty\" graphql:\"description\""
+	ExpirationDate string                    "json:\"expirationDate\" graphql:\"expirationDate\""
+	ID             *string                   "json:\"id,omitempty\" graphql:\"id\""
+	LastUpdated    *string                   "json:\"lastUpdated,omitempty\" graphql:\"lastUpdated\""
+	Plan           cato_models.LicensePlan   "json:\"plan\" graphql:\"plan\""
+	Sku            cato_models.LicenseSku    "json:\"sku\" graphql:\"sku\""
+	StartDate      *string                   "json:\"startDate,omitempty\" graphql:\"startDate\""
+	Status         cato_models.LicenseStatus "json:\"status\" graphql:\"status\""
+}
+
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetDescription() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return t.Description
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetExpirationDate() string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return t.ExpirationDate
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetID() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return t.ID
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetLastUpdated() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return t.LastUpdated
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetPlan() *cato_models.LicensePlan {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return &t.Plan
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetSku() *cato_models.LicenseSku {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return &t.Sku
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetStartDate() *string {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return t.StartDate
+}
+func (t *Licensing_Licensing_LicensingInfo_AiSecurityWorkforce) GetStatus() *cato_models.LicenseStatus {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo_AiSecurityWorkforce{}
+	}
+	return &t.Status
+}
+
 type Licensing_Licensing_LicensingInfo_GlobalLicenseAllocations_PublicIps struct {
 	Allocated int64 "json:\"allocated\" graphql:\"allocated\""
 	Available int64 "json:\"available\" graphql:\"available\""
@@ -318202,8 +323140,10 @@ func (t *Licensing_Licensing_LicensingInfo_GlobalLicenseAllocations) GetZtnaUser
 type Licensing_Licensing_LicensingInfo struct {
 	Adsp                     []*Licensing_Licensing_LicensingInfo_Adsp                     "json:\"adsp\" graphql:\"adsp\""
 	AgenticThreatPrevention  []*Licensing_Licensing_LicensingInfo_AgenticThreatPrevention  "json:\"agenticThreatPrevention\" graphql:\"agenticThreatPrevention\""
+	AiSecurityAgents         []*Licensing_Licensing_LicensingInfo_AiSecurityAgents         "json:\"aiSecurityAgents\" graphql:\"aiSecurityAgents\""
 	AiSecurityApplications   []*Licensing_Licensing_LicensingInfo_AiSecurityApplications   "json:\"aiSecurityApplications\" graphql:\"aiSecurityApplications\""
 	AiSecurityUsers          []*Licensing_Licensing_LicensingInfo_AiSecurityUsers          "json:\"aiSecurityUsers\" graphql:\"aiSecurityUsers\""
+	AiSecurityWorkforce      []*Licensing_Licensing_LicensingInfo_AiSecurityWorkforce      "json:\"aiSecurityWorkforce\" graphql:\"aiSecurityWorkforce\""
 	AssetsSecurity           []*Licensing_Licensing_LicensingInfo_AssetsSecurity           "json:\"assetsSecurity\" graphql:\"assetsSecurity\""
 	Atp                      []*Licensing_Licensing_LicensingInfo_Atp                      "json:\"atp\" graphql:\"atp\""
 	Casb                     []*Licensing_Licensing_LicensingInfo_Casb                     "json:\"casb\" graphql:\"casb\""
@@ -318244,6 +323184,12 @@ func (t *Licensing_Licensing_LicensingInfo) GetAgenticThreatPrevention() []*Lice
 	}
 	return t.AgenticThreatPrevention
 }
+func (t *Licensing_Licensing_LicensingInfo) GetAiSecurityAgents() []*Licensing_Licensing_LicensingInfo_AiSecurityAgents {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo{}
+	}
+	return t.AiSecurityAgents
+}
 func (t *Licensing_Licensing_LicensingInfo) GetAiSecurityApplications() []*Licensing_Licensing_LicensingInfo_AiSecurityApplications {
 	if t == nil {
 		t = &Licensing_Licensing_LicensingInfo{}
@@ -318255,6 +323201,12 @@ func (t *Licensing_Licensing_LicensingInfo) GetAiSecurityUsers() []*Licensing_Li
 		t = &Licensing_Licensing_LicensingInfo{}
 	}
 	return t.AiSecurityUsers
+}
+func (t *Licensing_Licensing_LicensingInfo) GetAiSecurityWorkforce() []*Licensing_Licensing_LicensingInfo_AiSecurityWorkforce {
+	if t == nil {
+		t = &Licensing_Licensing_LicensingInfo{}
+	}
+	return t.AiSecurityWorkforce
 }
 func (t *Licensing_Licensing_LicensingInfo) GetAssetsSecurity() []*Licensing_Licensing_LicensingInfo_AssetsSecurity {
 	if t == nil {
@@ -324369,6 +329321,553 @@ func (t *Object_Object) GetGlobalIPRangeList() *Object_Object_GlobalIPRangeList 
 	return t.GlobalIPRangeList
 }
 
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata) GetLock() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Event struct {
+	Enabled bool "json:\"enabled\" graphql:\"enabled\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Event) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Event{}
+	}
+	return t.Enabled
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert struct {
+	Enabled           bool                                                                                                                       "json:\"enabled\" graphql:\"enabled\""
+	Frequency         cato_models.PolicyRuleTrackingFrequencyEnum                                                                                "json:\"frequency\" graphql:\"frequency\""
+	MailingList       []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList       "json:\"mailingList\" graphql:\"mailingList\""
+	SubscriptionGroup []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup "json:\"subscriptionGroup\" graphql:\"subscriptionGroup\""
+	Webhook           []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook           "json:\"webhook\" graphql:\"webhook\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert) GetFrequency() *cato_models.PolicyRuleTrackingFrequencyEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return &t.Frequency
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert) GetMailingList() []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_MailingList {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.MailingList
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert) GetSubscriptionGroup() []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_SubscriptionGroup {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.SubscriptionGroup
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert) GetWebhook() []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert_Webhook {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert{}
+	}
+	return t.Webhook
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking struct {
+	Alert PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert "json:\"alert\" graphql:\"alert\""
+	Event PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Event "json:\"event\" graphql:\"event\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking) GetAlert() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Alert {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Alert
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking) GetEvent() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking_Event {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking{}
+	}
+	return &t.Event
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule struct {
+	Description string                                                                                          "json:\"description\" graphql:\"description\""
+	Enabled     bool                                                                                            "json:\"enabled\" graphql:\"enabled\""
+	ID          string                                                                                          "json:\"id\" graphql:\"id\""
+	Index       int64                                                                                           "json:\"index\" graphql:\"index\""
+	Name        string                                                                                          "json:\"name\" graphql:\"name\""
+	Section     PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section  "json:\"section\" graphql:\"section\""
+	Tracking    PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking "json:\"tracking\" graphql:\"tracking\""
+	Type        cato_models.AdaptiveThreatPreventionRuleType                                                    "json:\"type\" graphql:\"type\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetIndex() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return t.Index
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetSection() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return &t.Section
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetTracking() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule_Tracking {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return &t.Tracking
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule) GetType() *cato_models.AdaptiveThreatPreventionRuleType {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule{}
+	}
+	return &t.Type
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules struct {
+	Audit      PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                   "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules) GetAudit() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules) GetMetadata() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules) GetRule() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules_Rule {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules{}
+	}
+	return &t.Rule
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit struct {
+	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
+	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit) GetUpdatedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit{}
+	}
+	return t.UpdatedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata struct {
+	Lock *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata) GetLock() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata{}
+	}
+	return t.Lock
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section{}
+	}
+	return t.Name
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections struct {
+	Audit      PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                                      "json:\"properties\" graphql:\"properties\""
+	Section    PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section   "json:\"section\" graphql:\"section\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections) GetAudit() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections{}
+	}
+	return &t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections) GetMetadata() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Metadata {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections{}
+	}
+	return t.Metadata
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections) GetProperties() []cato_models.PolicyElementPropertiesEnum {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections{}
+	}
+	return t.Properties
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections) GetSection() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections_Section {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections{}
+	}
+	return &t.Section
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision struct {
+	Audit       *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                                       "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                                      "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                                      "json:\"description\" graphql:\"description\""
+	ID          string                                                                                      "json:\"id\" graphql:\"id\""
+	Name        string                                                                                      "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                                             "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                                      "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetAudit() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy struct {
+	Audit    *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit      "json:\"audit,omitempty\" graphql:\"audit\""
+	Enabled  bool                                                                                    "json:\"enabled\" graphql:\"enabled\""
+	Revision *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision   "json:\"revision,omitempty\" graphql:\"revision\""
+	Rules    []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules    "json:\"rules\" graphql:\"rules\""
+	Sections []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections "json:\"sections\" graphql:\"sections\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy) GetAudit() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Audit {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy{}
+	}
+	return t.Audit
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy) GetEnabled() bool {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy{}
+	}
+	return t.Enabled
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy) GetRevision() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Revision {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy{}
+	}
+	return t.Revision
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy) GetRules() []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Rules {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy{}
+	}
+	return t.Rules
+}
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy) GetSections() []*PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy_Sections {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy{}
+	}
+	return t.Sections
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention struct {
+	Policy PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention) GetPolicy() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention{}
+	}
+	return &t.Policy
+}
+
+type PolicyAdaptiveThreatPreventionPolicy_Policy struct {
+	AdaptiveThreatPrevention *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention "json:\"adaptiveThreatPrevention,omitempty\" graphql:\"adaptiveThreatPrevention\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy_Policy) GetAdaptiveThreatPrevention() *PolicyAdaptiveThreatPreventionPolicy_Policy_AdaptiveThreatPrevention {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy_Policy{}
+	}
+	return t.AdaptiveThreatPrevention
+}
+
 type PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Audit struct {
 	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
 	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
@@ -324385,6 +329884,42 @@ func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules
 		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Audit{}
 	}
 	return t.UpdatedTime
+}
+
+type PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock struct {
+	LockingAdminEmail string "json:\"lockingAdminEmail\" graphql:\"lockingAdminEmail\""
+	LockingRevisionID string "json:\"lockingRevisionId\" graphql:\"lockingRevisionId\""
+	LockingTime       string "json:\"lockingTime\" graphql:\"lockingTime\""
+}
+
+func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock) GetLockingAdminEmail() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingAdminEmail
+}
+func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock) GetLockingRevisionID() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingRevisionID
+}
+func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock) GetLockingTime() string {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock{}
+	}
+	return t.LockingTime
+}
+
+type PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata struct {
+	Lock *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock "json:\"lock,omitempty\" graphql:\"lock\""
+}
+
+func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata) GetLock() *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata_Lock {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata{}
+	}
+	return t.Lock
 }
 
 type PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Rule_Section struct {
@@ -324480,9 +330015,10 @@ func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules
 }
 
 type PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules struct {
-	Audit      PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Audit "json:\"audit\" graphql:\"audit\""
-	Properties []cato_models.PolicyElementPropertiesEnum                                     "json:\"properties\" graphql:\"properties\""
-	Rule       PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Rule  "json:\"rule\" graphql:\"rule\""
+	Audit      PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Audit     "json:\"audit\" graphql:\"audit\""
+	Metadata   *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata "json:\"metadata,omitempty\" graphql:\"metadata\""
+	Properties []cato_models.PolicyElementPropertiesEnum                                         "json:\"properties\" graphql:\"properties\""
+	Rule       PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Rule      "json:\"rule\" graphql:\"rule\""
 }
 
 func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules) GetAudit() *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Audit {
@@ -324490,6 +330026,12 @@ func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules
 		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules{}
 	}
 	return &t.Audit
+}
+func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules) GetMetadata() *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules_Metadata {
+	if t == nil {
+		t = &PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules{}
+	}
+	return t.Metadata
 }
 func (t *PolicyAntiMalwareFileHashPolicy_Policy_AntiMalwareFileHash_Policy_Rules) GetProperties() []cato_models.PolicyElementPropertiesEnum {
 	if t == nil {
@@ -349458,6 +355000,24 @@ func (t *Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Servic
 	return t.Name
 }
 
+type Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application struct {
 	AppCategory                  []*Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_AppCategory                  "json:\"appCategory\" graphql:\"appCategory\""
 	Application                  []*Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Application                  "json:\"application\" graphql:\"application\""
@@ -349469,6 +355029,7 @@ type Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application struct {
 	Domain                       []string                                                                                         "json:\"domain\" graphql:\"domain\""
 	Fqdn                         []string                                                                                         "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange                []*Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_GlobalIPRange                "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                        []*Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group                        "json:\"group\" graphql:\"group\""
 	IP                           []string                                                                                         "json:\"ip\" graphql:\"ip\""
 	IPRangeTLSInspectApplication []*Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_IPRangeTLSInspectApplication "json:\"ipRangeTlsInspectApplication\" graphql:\"ipRangeTlsInspectApplication\""
 	RemoteAsn                    []scalars.Asn32                                                                                  "json:\"remoteAsn\" graphql:\"remoteAsn\""
@@ -349536,6 +355097,12 @@ func (t *Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application) GetGl
 		t = &Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application) GetGroup() []*Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *Tlsinspectpolicy_Policy_TLSInspect_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -350996,6 +356563,24 @@ func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Glob
 	return t.Name
 }
 
+type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group) GetID() string {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.ID
+}
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group) GetName() string {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group{}
+	}
+	return t.Name
+}
+
 type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application struct {
 	AppCategory            []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Application            "json:\"application\" graphql:\"application\""
@@ -351004,6 +356589,7 @@ type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application struct {
 	Domain                 []string                                                                                     "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                     "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                     "json:\"ip\" graphql:\"ip\""
 	IPRange                []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -351051,6 +356637,12 @@ func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application) Get
 		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application) GetGroup() []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application_Group {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application{}
+	}
+	return t.Group
 }
 func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Application) GetIP() []string {
 	if t == nil {
@@ -352172,6 +357764,24 @@ func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Appli
 	return t.Name
 }
 
+type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group) GetID() string {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.ID
+}
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group) GetName() string {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group{}
+	}
+	return t.Name
+}
+
 type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application struct {
 	AppCategory            []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_AppCategory            "json:\"appCategory\" graphql:\"appCategory\""
 	Application            []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Application            "json:\"application\" graphql:\"application\""
@@ -352180,6 +357790,7 @@ type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Applicati
 	Domain                 []string                                                                                                "json:\"domain\" graphql:\"domain\""
 	Fqdn                   []string                                                                                                "json:\"fqdn\" graphql:\"fqdn\""
 	GlobalIPRange          []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_GlobalIPRange          "json:\"globalIpRange\" graphql:\"globalIpRange\""
+	Group                  []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group                  "json:\"group\" graphql:\"group\""
 	IP                     []string                                                                                                "json:\"ip\" graphql:\"ip\""
 	IPRange                []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_IPRange                "json:\"ipRange\" graphql:\"ipRange\""
 	SanctionedAppsCategory []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_SanctionedAppsCategory "json:\"sanctionedAppsCategory\" graphql:\"sanctionedAppsCategory\""
@@ -352227,6 +357838,12 @@ func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Appli
 		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application{}
 	}
 	return t.GlobalIPRange
+}
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application) GetGroup() []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application_Group {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application{}
+	}
+	return t.Group
 }
 func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_Exceptions_Application) GetIP() []string {
 	if t == nil {
@@ -375677,6 +381294,52 @@ func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_IspDetail
 	return t.SupportPhone
 }
 
+type Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList struct {
+	ActiveLicense    *bool                             "json:\"activeLicense,omitempty\" graphql:\"activeLicense\""
+	Comments         *string                           "json:\"comments,omitempty\" graphql:\"comments\""
+	Description      *string                           "json:\"description,omitempty\" graphql:\"description\""
+	IspLinkID        *string                           "json:\"ispLinkId,omitempty\" graphql:\"ispLinkId\""
+	LinkID           *string                           "json:\"linkId,omitempty\" graphql:\"linkId\""
+	OnboardingStatus *cato_models.IlmmOnboardingStatus "json:\"onboardingStatus,omitempty\" graphql:\"onboardingStatus\""
+}
+
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetActiveLicense() *bool {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.ActiveLicense
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetComments() *string {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.Comments
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetDescription() *string {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.Description
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetIspLinkID() *string {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.IspLinkID
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetLinkID() *string {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.LinkID
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList) GetOnboardingStatus() *cato_models.IlmmOnboardingStatus {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList{}
+	}
+	return t.OnboardingStatus
+}
+
 type Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_Contacts struct {
 	Email *string "json:\"email,omitempty\" graphql:\"email\""
 	Name  *string "json:\"name,omitempty\" graphql:\"name\""
@@ -375706,6 +381369,7 @@ type Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails struct {
 	Contacts               []*Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_Contacts             "json:\"contacts,omitempty\" graphql:\"contacts\""
 	IspDetailsIlmmDetails  *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_IspDetailsIlmmDetails  "json:\"ispDetailsIlmmDetails,omitempty\" graphql:\"ispDetailsIlmmDetails\""
 	LinkDetailsIlmmDetails *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsIlmmDetails "json:\"linkDetailsIlmmDetails,omitempty\" graphql:\"linkDetailsIlmmDetails\""
+	LinkDetailsList        []*Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList      "json:\"linkDetailsList,omitempty\" graphql:\"linkDetailsList\""
 }
 
 func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails) GetContacts() []*Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_Contacts {
@@ -375725,6 +381389,12 @@ func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails) GetLinkD
 		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails{}
 	}
 	return t.LinkDetailsIlmmDetails
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails) GetLinkDetailsList() []*Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsList {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails{}
+	}
+	return t.LinkDetailsList
 }
 
 type Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident struct {
@@ -375747,6 +381417,7 @@ type Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident struct {
 	HostIP                  *string                                                                      "json:\"hostIp,omitempty\" graphql:\"hostIp\""
 	RuleName                *string                                                                      "json:\"ruleName,omitempty\" graphql:\"ruleName\""
 	IlmmDetails             *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_IlmmDetails               "json:\"ilmmDetails,omitempty\" graphql:\"ilmmDetails\""
+	IlmmOnboardingStatus    *cato_models.IlmmOnboardingStatus                                            "json:\"ilmmOnboardingStatus,omitempty\" graphql:\"ilmmOnboardingStatus\""
 }
 
 func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident) GetSimilarStoriesData() []*Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident_SimilarStoriesData {
@@ -375862,6 +381533,12 @@ func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident) GetIlmmDetails() *Xd
 		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident{}
 	}
 	return t.IlmmDetails
+}
+func (t *Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident) GetIlmmOnboardingStatus() *cato_models.IlmmOnboardingStatus {
+	if t == nil {
+		t = &Xdr_Xdr_Stories_Items_Incident_NetworkXDRIncident{}
+	}
+	return t.IlmmOnboardingStatus
 }
 
 type Xdr_Xdr_Stories_Items_Incident_AiOperationsIncident_SimilarStoriesData struct {
@@ -382399,6 +388076,52 @@ func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_IspDeta
 	return t.SupportPhone
 }
 
+type XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails struct {
+	ActiveLicense    *bool                             "json:\"activeLicense,omitempty\" graphql:\"activeLicense\""
+	Comments         *string                           "json:\"comments,omitempty\" graphql:\"comments\""
+	Description      *string                           "json:\"description,omitempty\" graphql:\"description\""
+	IspLinkID        *string                           "json:\"ispLinkId,omitempty\" graphql:\"ispLinkId\""
+	LinkID           *string                           "json:\"linkId,omitempty\" graphql:\"linkId\""
+	OnboardingStatus *cato_models.IlmmOnboardingStatus "json:\"onboardingStatus,omitempty\" graphql:\"onboardingStatus\""
+}
+
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails) GetActiveLicense() *bool {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails{}
+	}
+	return t.ActiveLicense
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails) GetComments() *string {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails{}
+	}
+	return t.Comments
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails) GetDescription() *string {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails{}
+	}
+	return t.Description
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails) GetIspLinkID() *string {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails{}
+	}
+	return t.IspLinkID
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails) GetLinkID() *string {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails{}
+	}
+	return t.LinkID
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails) GetOnboardingStatus() *cato_models.IlmmOnboardingStatus {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails{}
+	}
+	return t.OnboardingStatus
+}
+
 type XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_ContactsIlmmDetails struct {
 	Email *string "json:\"email,omitempty\" graphql:\"email\""
 	Name  *string "json:\"name,omitempty\" graphql:\"name\""
@@ -382425,9 +388148,10 @@ func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_Contact
 }
 
 type XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails struct {
-	ContactsIlmmDetails    []*XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_ContactsIlmmDetails  "json:\"contactsIlmmDetails,omitempty\" graphql:\"contactsIlmmDetails\""
-	IspDetailsIlmmDetails  *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_IspDetailsIlmmDetails  "json:\"ispDetailsIlmmDetails,omitempty\" graphql:\"ispDetailsIlmmDetails\""
-	LinkDetailsIlmmDetails *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsIlmmDetails "json:\"linkDetailsIlmmDetails,omitempty\" graphql:\"linkDetailsIlmmDetails\""
+	ContactsIlmmDetails        []*XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_ContactsIlmmDetails        "json:\"contactsIlmmDetails,omitempty\" graphql:\"contactsIlmmDetails\""
+	IspDetailsIlmmDetails      *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_IspDetailsIlmmDetails        "json:\"ispDetailsIlmmDetails,omitempty\" graphql:\"ispDetailsIlmmDetails\""
+	LinkDetailsIlmmDetails     *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsIlmmDetails       "json:\"linkDetailsIlmmDetails,omitempty\" graphql:\"linkDetailsIlmmDetails\""
+	LinkDetailsListIlmmDetails []*XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails "json:\"linkDetailsListIlmmDetails,omitempty\" graphql:\"linkDetailsListIlmmDetails\""
 }
 
 func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails) GetContactsIlmmDetails() []*XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_ContactsIlmmDetails {
@@ -382447,6 +388171,12 @@ func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails) GetLin
 		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails{}
 	}
 	return t.LinkDetailsIlmmDetails
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails) GetLinkDetailsListIlmmDetails() []*XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails_LinkDetailsListIlmmDetails {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails{}
+	}
+	return t.LinkDetailsListIlmmDetails
 }
 
 type XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident struct {
@@ -382469,6 +388199,7 @@ type XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident struct {
 	HostIP                  *string                                                                        "json:\"hostIp,omitempty\" graphql:\"hostIp\""
 	RuleName                *string                                                                        "json:\"ruleName,omitempty\" graphql:\"ruleName\""
 	IlmmDetails             *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_IlmmDetails               "json:\"ilmmDetails,omitempty\" graphql:\"ilmmDetails\""
+	IlmmOnboardingStatus    *cato_models.IlmmOnboardingStatus                                              "json:\"ilmmOnboardingStatus,omitempty\" graphql:\"ilmmOnboardingStatus\""
 }
 
 func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident) GetSimilarStoriesData() []*XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident_SimilarStoriesData {
@@ -382584,6 +388315,12 @@ func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident) GetIlmmDetails() *
 		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident{}
 	}
 	return t.IlmmDetails
+}
+func (t *XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident) GetIlmmOnboardingStatus() *cato_models.IlmmOnboardingStatus {
+	if t == nil {
+		t = &XdrStoryQuery_Xdr_Story_Incident_NetworkXDRIncident{}
+	}
+	return t.IlmmOnboardingStatus
 }
 
 type XdrStoryQuery_Xdr_Story_Incident_AiOperationsIncident_SimilarStoriesData struct {
@@ -386769,6 +392506,17 @@ func (t *NetworkConfigSnmpUpdateSiteSettingsList) GetNetworkConfig() *NetworkCon
 	return t.NetworkConfig
 }
 
+type NetworkConfigSocketWebUIUpdateLanAccess struct {
+	NetworkConfig *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *NetworkConfigSocketWebUIUpdateLanAccess) GetNetworkConfig() *NetworkConfigSocketWebUiUpdateLanAccess_NetworkConfig {
+	if t == nil {
+		t = &NetworkConfigSocketWebUIUpdateLanAccess{}
+	}
+	return t.NetworkConfig
+}
+
 type SocketWebUIUpdatePassword struct {
 	NetworkConfig *SocketWebUiUpdatePassword_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
 }
@@ -386921,6 +392669,61 @@ func (t *ObjectUpdateGlobalIPRangeBulk) GetObject() *ObjectUpdateGlobalIpRangeBu
 		t = &ObjectUpdateGlobalIPRangeBulk{}
 	}
 	return t.Object
+}
+
+type PolicyAdaptiveThreatPreventionCreatePolicyRevision struct {
+	Policy PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionCreatePolicyRevision) GetPolicy() *PolicyAdaptiveThreatPreventionCreatePolicyRevision_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionCreatePolicyRevision{}
+	}
+	return &t.Policy
+}
+
+type PolicyAdaptiveThreatPreventionDiscardPolicyRevision struct {
+	Policy PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionDiscardPolicyRevision) GetPolicy() *PolicyAdaptiveThreatPreventionDiscardPolicyRevision_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionDiscardPolicyRevision{}
+	}
+	return &t.Policy
+}
+
+type PolicyAdaptiveThreatPreventionPublishPolicyRevision struct {
+	Policy PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPublishPolicyRevision) GetPolicy() *PolicyAdaptiveThreatPreventionPublishPolicyRevision_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPublishPolicyRevision{}
+	}
+	return &t.Policy
+}
+
+type PolicyAdaptiveThreatPreventionUpdatePolicy struct {
+	Policy PolicyAdaptiveThreatPreventionUpdatePolicy_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdatePolicy) GetPolicy() *PolicyAdaptiveThreatPreventionUpdatePolicy_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdatePolicy{}
+	}
+	return &t.Policy
+}
+
+type PolicyAdaptiveThreatPreventionUpdateRule struct {
+	Policy PolicyAdaptiveThreatPreventionUpdateRule_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionUpdateRule) GetPolicy() *PolicyAdaptiveThreatPreventionUpdateRule_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionUpdateRule{}
+	}
+	return &t.Policy
 }
 
 type PolicyAntiMalwareFileHashAddRule struct {
@@ -392676,6 +398479,17 @@ func (t *Object) GetObject() *Object_Object {
 	return t.Object
 }
 
+type PolicyAdaptiveThreatPreventionPolicy struct {
+	Policy PolicyAdaptiveThreatPreventionPolicy_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyAdaptiveThreatPreventionPolicy) GetPolicy() *PolicyAdaptiveThreatPreventionPolicy_Policy {
+	if t == nil {
+		t = &PolicyAdaptiveThreatPreventionPolicy{}
+	}
+	return &t.Policy
+}
+
 type PolicyAntiMalwareFileHashPolicy struct {
 	Policy PolicyAntiMalwareFileHashPolicy_Policy "json:\"policy\" graphql:\"policy\""
 }
@@ -396563,6 +402377,8 @@ const HardwareUpdateSettingsDocument = `mutation hardwareUpdateSettings ($accoun
 				incotermRestrictionIncludeSelf
 				shippingCostVisibility
 				allowEditing
+				shippingCostVisibilityAudience
+				allowEditingAudience
 			}
 		}
 	}
@@ -396677,6 +402493,9 @@ const LicensingAddLicenseToManagedAccountDocument = `mutation licensingAddLicens
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -396885,6 +402704,9 @@ const LicensingRemoveLicenseFromManagedAccountDocument = `mutation licensingRemo
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}
@@ -397070,6 +402892,9 @@ const LicensingUpdateCommercialLicenseDocument = `mutation licensingUpdateCommer
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}
@@ -397220,6 +403045,9 @@ const LicensingUpdateLicenseForManagedAccountDocument = `mutation licensingUpdat
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -398685,6 +404513,67 @@ func (c *Client) NetworkConfigSnmpUpdateSiteSettingsList(ctx context.Context, ac
 	return &res, nil
 }
 
+const NetworkConfigSocketWebUIUpdateLanAccessDocument = `mutation networkConfigSocketWebUiUpdateLanAccess ($accountId: ID!, $networkConfigSocketWebUiLanAccessSiteOverrideListInput: NetworkConfigSocketWebUiLanAccessSiteOverrideListInput!, $networkConfigSocketWebUiUpdateLanAccessInput: NetworkConfigSocketWebUiUpdateLanAccessInput!) {
+	networkConfig(accountId: $accountId) {
+		socketWebUi {
+			updateLanAccess(input: $networkConfigSocketWebUiUpdateLanAccessInput) {
+				lanAccess {
+					blockAccess
+					siteOverrideList(input: $networkConfigSocketWebUiLanAccessSiteOverrideListInput) {
+						items {
+							site {
+								id
+								name
+							}
+							blockAccess
+							allowedSources {
+								ip {
+									value
+									description
+								}
+								cidr {
+									value
+									description
+								}
+								ipRange {
+									value {
+										from
+										to
+									}
+									description
+								}
+							}
+						}
+						paging {
+							total
+						}
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) NetworkConfigSocketWebUIUpdateLanAccess(ctx context.Context, accountID string, networkConfigSocketWebUILanAccessSiteOverrideListInput cato_models.NetworkConfigSocketWebUILanAccessSiteOverrideListInput, networkConfigSocketWebUIUpdateLanAccessInput cato_models.NetworkConfigSocketWebUIUpdateLanAccessInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigSocketWebUIUpdateLanAccess, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"networkConfigSocketWebUiLanAccessSiteOverrideListInput": networkConfigSocketWebUILanAccessSiteOverrideListInput,
+		"networkConfigSocketWebUiUpdateLanAccessInput":           networkConfigSocketWebUIUpdateLanAccessInput,
+	}
+
+	var res NetworkConfigSocketWebUIUpdateLanAccess
+	if err := c.Client.Post(ctx, "networkConfigSocketWebUiUpdateLanAccess", NetworkConfigSocketWebUIUpdateLanAccessDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const SocketWebUIUpdatePasswordDocument = `mutation SocketWebUiUpdatePassword ($accountId: ID!, $input: NetworkConfigSocketWebUiUpdatePasswordInput!) {
 	networkConfig(accountId: $accountId) {
 		socketWebUi {
@@ -399393,6 +405282,576 @@ func (c *Client) ObjectUpdateGlobalIPRangeBulk(ctx context.Context, accountID st
 	return &res, nil
 }
 
+const PolicyAdaptiveThreatPreventionCreatePolicyRevisionDocument = `mutation policyAdaptiveThreatPreventionCreatePolicyRevision ($accountId: ID!, $adaptiveThreatPreventionPolicyMutationInput: AdaptiveThreatPreventionPolicyMutationInput, $policyCreateRevisionInput: PolicyCreateRevisionInput!) {
+	policy(accountId: $accountId) {
+		adaptiveThreatPrevention(input: $adaptiveThreatPreventionPolicyMutationInput) {
+			createPolicyRevision(input: $policyCreateRevisionInput) {
+				policy {
+					enabled
+					rules {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						rule {
+							id
+							name
+							description
+							index
+							section {
+								id
+								name
+							}
+							enabled
+							type
+							tracking {
+								event {
+									enabled
+								}
+								alert {
+									enabled
+									frequency
+									subscriptionGroup {
+										id
+										name
+									}
+									webhook {
+										id
+										name
+									}
+									mailingList {
+										id
+										name
+									}
+								}
+							}
+						}
+						properties
+					}
+					sections {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						section {
+							id
+							name
+						}
+						properties
+					}
+					audit {
+						publishedTime
+						publishedBy
+					}
+					revision {
+						id
+						name
+						description
+						changes
+						createdTime
+						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
+					}
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyAdaptiveThreatPreventionCreatePolicyRevision(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, policyCreateRevisionInput cato_models.PolicyCreateRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionCreatePolicyRevision, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"adaptiveThreatPreventionPolicyMutationInput": adaptiveThreatPreventionPolicyMutationInput,
+		"policyCreateRevisionInput":                   policyCreateRevisionInput,
+	}
+
+	var res PolicyAdaptiveThreatPreventionCreatePolicyRevision
+	if err := c.Client.Post(ctx, "policyAdaptiveThreatPreventionCreatePolicyRevision", PolicyAdaptiveThreatPreventionCreatePolicyRevisionDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const PolicyAdaptiveThreatPreventionDiscardPolicyRevisionDocument = `mutation policyAdaptiveThreatPreventionDiscardPolicyRevision ($accountId: ID!, $adaptiveThreatPreventionPolicyMutationInput: AdaptiveThreatPreventionPolicyMutationInput, $policyDiscardRevisionInput: PolicyDiscardRevisionInput) {
+	policy(accountId: $accountId) {
+		adaptiveThreatPrevention(input: $adaptiveThreatPreventionPolicyMutationInput) {
+			discardPolicyRevision(input: $policyDiscardRevisionInput) {
+				policy {
+					enabled
+					rules {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						rule {
+							id
+							name
+							description
+							index
+							section {
+								id
+								name
+							}
+							enabled
+							type
+							tracking {
+								event {
+									enabled
+								}
+								alert {
+									enabled
+									frequency
+									subscriptionGroup {
+										id
+										name
+									}
+									webhook {
+										id
+										name
+									}
+									mailingList {
+										id
+										name
+									}
+								}
+							}
+						}
+						properties
+					}
+					sections {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						section {
+							id
+							name
+						}
+						properties
+					}
+					audit {
+						publishedTime
+						publishedBy
+					}
+					revision {
+						id
+						name
+						description
+						changes
+						createdTime
+						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
+					}
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyAdaptiveThreatPreventionDiscardPolicyRevision(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, policyDiscardRevisionInput *cato_models.PolicyDiscardRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionDiscardPolicyRevision, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"adaptiveThreatPreventionPolicyMutationInput": adaptiveThreatPreventionPolicyMutationInput,
+		"policyDiscardRevisionInput":                  policyDiscardRevisionInput,
+	}
+
+	var res PolicyAdaptiveThreatPreventionDiscardPolicyRevision
+	if err := c.Client.Post(ctx, "policyAdaptiveThreatPreventionDiscardPolicyRevision", PolicyAdaptiveThreatPreventionDiscardPolicyRevisionDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const PolicyAdaptiveThreatPreventionPublishPolicyRevisionDocument = `mutation policyAdaptiveThreatPreventionPublishPolicyRevision ($accountId: ID!, $adaptiveThreatPreventionPolicyMutationInput: AdaptiveThreatPreventionPolicyMutationInput, $policyPublishRevisionInput: PolicyPublishRevisionInput) {
+	policy(accountId: $accountId) {
+		adaptiveThreatPrevention(input: $adaptiveThreatPreventionPolicyMutationInput) {
+			publishPolicyRevision(input: $policyPublishRevisionInput) {
+				policy {
+					enabled
+					rules {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						rule {
+							id
+							name
+							description
+							index
+							section {
+								id
+								name
+							}
+							enabled
+							type
+							tracking {
+								event {
+									enabled
+								}
+								alert {
+									enabled
+									frequency
+									subscriptionGroup {
+										id
+										name
+									}
+									webhook {
+										id
+										name
+									}
+									mailingList {
+										id
+										name
+									}
+								}
+							}
+						}
+						properties
+					}
+					sections {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						section {
+							id
+							name
+						}
+						properties
+					}
+					audit {
+						publishedTime
+						publishedBy
+					}
+					revision {
+						id
+						name
+						description
+						changes
+						createdTime
+						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
+					}
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyAdaptiveThreatPreventionPublishPolicyRevision(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, policyPublishRevisionInput *cato_models.PolicyPublishRevisionInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionPublishPolicyRevision, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"adaptiveThreatPreventionPolicyMutationInput": adaptiveThreatPreventionPolicyMutationInput,
+		"policyPublishRevisionInput":                  policyPublishRevisionInput,
+	}
+
+	var res PolicyAdaptiveThreatPreventionPublishPolicyRevision
+	if err := c.Client.Post(ctx, "policyAdaptiveThreatPreventionPublishPolicyRevision", PolicyAdaptiveThreatPreventionPublishPolicyRevisionDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const PolicyAdaptiveThreatPreventionUpdatePolicyDocument = `mutation policyAdaptiveThreatPreventionUpdatePolicy ($accountId: ID!, $adaptiveThreatPreventionPolicyMutationInput: AdaptiveThreatPreventionPolicyMutationInput, $adaptiveThreatPreventionPolicyUpdateInput: AdaptiveThreatPreventionPolicyUpdateInput!) {
+	policy(accountId: $accountId) {
+		adaptiveThreatPrevention(input: $adaptiveThreatPreventionPolicyMutationInput) {
+			updatePolicy(input: $adaptiveThreatPreventionPolicyUpdateInput) {
+				policy {
+					enabled
+					rules {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						rule {
+							id
+							name
+							description
+							index
+							section {
+								id
+								name
+							}
+							enabled
+							type
+							tracking {
+								event {
+									enabled
+								}
+								alert {
+									enabled
+									frequency
+									subscriptionGroup {
+										id
+										name
+									}
+									webhook {
+										id
+										name
+									}
+									mailingList {
+										id
+										name
+									}
+								}
+							}
+						}
+						properties
+					}
+					sections {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						section {
+							id
+							name
+						}
+						properties
+					}
+					audit {
+						publishedTime
+						publishedBy
+					}
+					revision {
+						id
+						name
+						description
+						changes
+						createdTime
+						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
+					}
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyAdaptiveThreatPreventionUpdatePolicy(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, adaptiveThreatPreventionPolicyUpdateInput cato_models.AdaptiveThreatPreventionPolicyUpdateInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionUpdatePolicy, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"adaptiveThreatPreventionPolicyMutationInput": adaptiveThreatPreventionPolicyMutationInput,
+		"adaptiveThreatPreventionPolicyUpdateInput":   adaptiveThreatPreventionPolicyUpdateInput,
+	}
+
+	var res PolicyAdaptiveThreatPreventionUpdatePolicy
+	if err := c.Client.Post(ctx, "policyAdaptiveThreatPreventionUpdatePolicy", PolicyAdaptiveThreatPreventionUpdatePolicyDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const PolicyAdaptiveThreatPreventionUpdateRuleDocument = `mutation policyAdaptiveThreatPreventionUpdateRule ($accountId: ID!, $adaptiveThreatPreventionPolicyMutationInput: AdaptiveThreatPreventionPolicyMutationInput, $adaptiveThreatPreventionUpdateRuleInput: AdaptiveThreatPreventionUpdateRuleInput!) {
+	policy(accountId: $accountId) {
+		adaptiveThreatPrevention(input: $adaptiveThreatPreventionPolicyMutationInput) {
+			updateRule(input: $adaptiveThreatPreventionUpdateRuleInput) {
+				rule {
+					audit {
+						updatedTime
+						updatedBy
+					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
+					rule {
+						id
+						name
+						description
+						index
+						section {
+							id
+							name
+						}
+						enabled
+						type
+						tracking {
+							event {
+								enabled
+							}
+							alert {
+								enabled
+								frequency
+								subscriptionGroup {
+									id
+									name
+								}
+								webhook {
+									id
+									name
+								}
+								mailingList {
+									id
+									name
+								}
+							}
+						}
+					}
+					properties
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyAdaptiveThreatPreventionUpdateRule(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyMutationInput *cato_models.AdaptiveThreatPreventionPolicyMutationInput, adaptiveThreatPreventionUpdateRuleInput cato_models.AdaptiveThreatPreventionUpdateRuleInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionUpdateRule, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"adaptiveThreatPreventionPolicyMutationInput": adaptiveThreatPreventionPolicyMutationInput,
+		"adaptiveThreatPreventionUpdateRuleInput":     adaptiveThreatPreventionUpdateRuleInput,
+	}
+
+	var res PolicyAdaptiveThreatPreventionUpdateRule
+	if err := c.Client.Post(ctx, "policyAdaptiveThreatPreventionUpdateRule", PolicyAdaptiveThreatPreventionUpdateRuleDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const PolicyAntiMalwareFileHashAddRuleDocument = `mutation policyAntiMalwareFileHashAddRule ($accountId: ID!, $antiMalwareFileHashPolicyMutationInput: AntiMalwareFileHashPolicyMutationInput, $antiMalwareFileHashAddRuleInput: AntiMalwareFileHashAddRuleInput!) {
 	policy(accountId: $accountId) {
 		antiMalwareFileHash(input: $antiMalwareFileHashPolicyMutationInput) {
@@ -399401,6 +405860,13 @@ const PolicyAntiMalwareFileHashAddRuleDocument = `mutation policyAntiMalwareFile
 					audit {
 						updatedTime
 						updatedBy
+					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
 					}
 					rule {
 						id
@@ -399418,6 +405884,19 @@ const PolicyAntiMalwareFileHashAddRuleDocument = `mutation policyAntiMalwareFile
 						sha256
 					}
 					properties
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {
@@ -399525,6 +406004,13 @@ const PolicyAntiMalwareFileHashCreatePolicyRevisionDocument = `mutation policyAn
 							updatedTime
 							updatedBy
 						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
 						rule {
 							id
 							name
@@ -399619,6 +406105,13 @@ const PolicyAntiMalwareFileHashDiscardPolicyRevisionDocument = `mutation policyA
 							updatedTime
 							updatedBy
 						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
 						rule {
 							id
 							name
@@ -399711,6 +406204,13 @@ const PolicyAntiMalwareFileHashMoveRuleDocument = `mutation policyAntiMalwareFil
 						updatedTime
 						updatedBy
 					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
 					rule {
 						id
 						name
@@ -399727,6 +406227,19 @@ const PolicyAntiMalwareFileHashMoveRuleDocument = `mutation policyAntiMalwareFil
 						sha256
 					}
 					properties
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {
@@ -399834,6 +406347,13 @@ const PolicyAntiMalwareFileHashPublishPolicyRevisionDocument = `mutation policyA
 							updatedTime
 							updatedBy
 						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
 						rule {
 							id
 							name
@@ -399926,6 +406446,13 @@ const PolicyAntiMalwareFileHashRemoveRuleDocument = `mutation policyAntiMalwareF
 						updatedTime
 						updatedBy
 					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
 					rule {
 						id
 						name
@@ -399942,6 +406469,19 @@ const PolicyAntiMalwareFileHashRemoveRuleDocument = `mutation policyAntiMalwareF
 						sha256
 					}
 					properties
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {
@@ -400049,6 +406589,13 @@ const PolicyAntiMalwareFileHashUpdatePolicyDocument = `mutation policyAntiMalwar
 							updatedTime
 							updatedBy
 						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
 						rule {
 							id
 							name
@@ -400141,6 +406688,13 @@ const PolicyAntiMalwareFileHashUpdateRuleDocument = `mutation policyAntiMalwareF
 						updatedTime
 						updatedBy
 					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
 					rule {
 						id
 						name
@@ -400157,6 +406711,19 @@ const PolicyAntiMalwareFileHashUpdateRuleDocument = `mutation policyAntiMalwareF
 						sha256
 					}
 					properties
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
 				}
 				status
 				errors {
@@ -430990,6 +437557,10 @@ const PolicyTLSInspectAddRuleDocument = `mutation policyTlsInspectAddRule ($tlsI
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction
@@ -431246,6 +437817,10 @@ const PolicyTLSInspectCreatePolicyRevisionDocument = `mutation policyTlsInspectC
 									name
 								}
 								tlsInspectCategory
+								group {
+									id
+									name
+								}
 							}
 							action
 							untrustedCertificateAction
@@ -431464,6 +438039,10 @@ const PolicyTLSInspectDiscardPolicyRevisionDocument = `mutation policyTlsInspect
 									name
 								}
 								tlsInspectCategory
+								group {
+									id
+									name
+								}
 							}
 							action
 							untrustedCertificateAction
@@ -431680,6 +438259,10 @@ const PolicyTLSInspectMoveRuleDocument = `mutation policyTlsInspectMoveRule ($po
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction
@@ -431936,6 +438519,10 @@ const PolicyTLSInspectPublishPolicyRevisionDocument = `mutation policyTlsInspect
 									name
 								}
 								tlsInspectCategory
+								group {
+									id
+									name
+								}
 							}
 							action
 							untrustedCertificateAction
@@ -432152,6 +438739,10 @@ const PolicyTLSInspectRemoveRuleDocument = `mutation policyTlsInspectRemoveRule 
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction
@@ -432408,6 +438999,10 @@ const PolicyTLSInspectUpdatePolicyDocument = `mutation policyTlsInspectUpdatePol
 									name
 								}
 								tlsInspectCategory
+								group {
+									id
+									name
+								}
 							}
 							action
 							untrustedCertificateAction
@@ -432624,6 +439219,10 @@ const PolicyTLSInspectUpdateRuleDocument = `mutation policyTlsInspectUpdateRule 
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction
@@ -432911,6 +439510,10 @@ const PolicyWanFirewallAddRuleDocument = `mutation policyWanFirewallAddRule ($wa
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -433112,6 +439715,10 @@ const PolicyWanFirewallAddRuleDocument = `mutation policyWanFirewallAddRule ($wa
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -433438,6 +440045,10 @@ const PolicyWanFirewallAddSubPolicyDocument = `mutation policyWanFirewallAddSubP
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -433639,6 +440250,10 @@ const PolicyWanFirewallAddSubPolicyDocument = `mutation policyWanFirewallAddSubP
 										to
 									}
 									globalIpRange {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -433943,6 +440558,10 @@ const PolicyWanFirewallCreatePolicyRevisionDocument = `mutation policyWanFirewal
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -434144,6 +440763,10 @@ const PolicyWanFirewallCreatePolicyRevisionDocument = `mutation policyWanFirewal
 										to
 									}
 									globalIpRange {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -434448,6 +441071,10 @@ const PolicyWanFirewallDiscardPolicyRevisionDocument = `mutation policyWanFirewa
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -434649,6 +441276,10 @@ const PolicyWanFirewallDiscardPolicyRevisionDocument = `mutation policyWanFirewa
 										to
 									}
 									globalIpRange {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -434948,6 +441579,10 @@ const PolicyWanFirewallMoveRuleDocument = `mutation policyWanFirewallMoveRule ($
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -435149,6 +441784,10 @@ const PolicyWanFirewallMoveRuleDocument = `mutation policyWanFirewallMoveRule ($
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -435475,6 +442114,10 @@ const PolicyWanFirewallPublishPolicyRevisionDocument = `mutation policyWanFirewa
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -435676,6 +442319,10 @@ const PolicyWanFirewallPublishPolicyRevisionDocument = `mutation policyWanFirewa
 										to
 									}
 									globalIpRange {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -435975,6 +442622,10 @@ const PolicyWanFirewallRemoveRuleDocument = `mutation policyWanFirewallRemoveRul
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -436176,6 +442827,10 @@ const PolicyWanFirewallRemoveRuleDocument = `mutation policyWanFirewallRemoveRul
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -436502,6 +443157,10 @@ const PolicyWanFirewallRemoveSubPolicyDocument = `mutation policyWanFirewallRemo
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -436703,6 +443362,10 @@ const PolicyWanFirewallRemoveSubPolicyDocument = `mutation policyWanFirewallRemo
 										to
 									}
 									globalIpRange {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -437067,6 +443730,10 @@ const PolicyWanFirewallUpdatePolicyDocument = `mutation policyWanFirewallUpdateP
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -437268,6 +443935,10 @@ const PolicyWanFirewallUpdatePolicyDocument = `mutation policyWanFirewallUpdateP
 										to
 									}
 									globalIpRange {
+										id
+										name
+									}
+									group {
 										id
 										name
 									}
@@ -437567,6 +444238,10 @@ const PolicyWanFirewallUpdateRuleDocument = `mutation policyWanFirewallUpdateRul
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -437768,6 +444443,10 @@ const PolicyWanFirewallUpdateRuleDocument = `mutation policyWanFirewallUpdateRul
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -445492,6 +452171,9 @@ const AssignSiteBwLicenseDocument = `mutation assignSiteBwLicense ($accountId: I
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}
@@ -446551,6 +453233,9 @@ const RemoveSiteBwLicenseDocument = `mutation removeSiteBwLicense ($accountId: I
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}
@@ -446812,6 +453497,9 @@ const ReplaceSiteBwLicenseDocument = `mutation replaceSiteBwLicense ($accountId:
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -447689,6 +454377,9 @@ const UpdateSiteBwLicenseDocument = `mutation updateSiteBwLicense ($accountId: I
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -448683,6 +455374,9 @@ const SitesAssignSiteBwLicenseDocument = `mutation sitesAssignSiteBwLicense ($ac
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -449744,6 +456438,9 @@ const SitesRemoveSiteBwLicenseDocument = `mutation sitesRemoveSiteBwLicense ($ac
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}
@@ -450005,6 +456702,9 @@ const SitesReplaceSiteBwLicenseDocument = `mutation sitesReplaceSiteBwLicense ($
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -450882,6 +457582,9 @@ const SitesUpdateSiteBwLicenseDocument = `mutation sitesUpdateSiteBwLicense ($ac
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -452451,12 +459154,21 @@ const XdrAnalystFeedbackDocument = `mutation xdrAnalystFeedback ($accountId: ID!
 									uploadedAt
 								}
 							}
+							linkDetailsList {
+								linkId
+								description
+								ispLinkId
+								comments
+								onboardingStatus
+								activeLicense
+							}
 							contacts {
 								name
 								phone
 								email
 							}
 						}
+						ilmmOnboardingStatus
 					}
 					... on AiOperationsIncident {
 						similarStoriesData {
@@ -458074,7 +464786,7 @@ func (c *Client) GroupsList(ctx context.Context, groupListInput *cato_models.Gro
 	return &res, nil
 }
 
-const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput: HardwareSearchInput) {
+const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput: HardwareSearchInput, $hardwareEstimateShippingCostInput: HardwareEstimateShippingCostInput!) {
 	hardware(accountId: $accountId) {
 		hardware(input: $hardwareSearchInput) {
 			items {
@@ -458137,14 +464849,30 @@ const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput:
 			IN_TRANSIT
 			DELIVERED
 		}
+		estimateShippingCost(input: $hardwareEstimateShippingCostInput) {
+			cost
+			items {
+				productName
+				quantity
+				country
+				incoterm
+				price
+			}
+			numberOfCountries
+			hasUncalculatedCosts
+		}
+		productsForShippingCalculator {
+			productNames
+		}
 	}
 }
 `
 
-func (c *Client) Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error) {
+func (c *Client) Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, hardwareEstimateShippingCostInput cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error) {
 	vars := map[string]any{
-		"accountId":           accountID,
-		"hardwareSearchInput": hardwareSearchInput,
+		"accountId":                         accountID,
+		"hardwareSearchInput":               hardwareSearchInput,
+		"hardwareEstimateShippingCostInput": hardwareEstimateShippingCostInput,
 	}
 
 	var res Hardware
@@ -458315,6 +465043,9 @@ const LicensingDocument = `query licensing ($accountId: ID!) {
 					total
 				}
 				... on AISecurityApplicationsLicense {
+					total
+				}
+				... on AISecurityAgentsLicense {
 					total
 				}
 				... on MspCasbUsersLicense {
@@ -458687,6 +465418,27 @@ const LicensingDocument = `query licensing ($accountId: ID!) {
 				expirationDate
 				lastUpdated
 				total
+			}
+			aiSecurityAgents {
+				id
+				description
+				plan
+				sku
+				status
+				startDate
+				expirationDate
+				lastUpdated
+				total
+			}
+			aiSecurityWorkforce {
+				id
+				description
+				plan
+				sku
+				status
+				startDate
+				expirationDate
+				lastUpdated
 			}
 			globalLicenseAllocations {
 				publicIps {
@@ -459410,11 +466162,11 @@ const SocketWebUIPasswordStatusDocument = `query SocketWebUiPasswordStatus ($acc
 	networkConfig(accountId: $accountId) {
 		socketWebUi {
 			passwordStatus(input: $input) {
+				passwordStatus
 				socket {
 					id
 					name
 				}
-				passwordStatus
 				socketConnectivityStatus
 				lastUpdated
 				expiresAt
@@ -460462,6 +467214,117 @@ func (c *Client) Object(ctx context.Context, accountID string, globalIPRangeRefI
 	return &res, nil
 }
 
+const PolicyAdaptiveThreatPreventionPolicyDocument = `query policyAdaptiveThreatPreventionPolicy ($accountId: ID!, $adaptiveThreatPreventionPolicyInput: AdaptiveThreatPreventionPolicyInput) {
+	policy(accountId: $accountId) {
+		adaptiveThreatPrevention {
+			policy(input: $adaptiveThreatPreventionPolicyInput) {
+				enabled
+				rules {
+					audit {
+						updatedTime
+						updatedBy
+					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
+					rule {
+						id
+						name
+						description
+						index
+						section {
+							id
+							name
+						}
+						enabled
+						type
+						tracking {
+							event {
+								enabled
+							}
+							alert {
+								enabled
+								frequency
+								subscriptionGroup {
+									id
+									name
+								}
+								webhook {
+									id
+									name
+								}
+								mailingList {
+									id
+									name
+								}
+							}
+						}
+					}
+					properties
+				}
+				sections {
+					audit {
+						updatedTime
+						updatedBy
+					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
+					section {
+						id
+						name
+					}
+					properties
+				}
+				audit {
+					publishedTime
+					publishedBy
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyAdaptiveThreatPreventionPolicy(ctx context.Context, accountID string, adaptiveThreatPreventionPolicyInput *cato_models.AdaptiveThreatPreventionPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicyAdaptiveThreatPreventionPolicy, error) {
+	vars := map[string]any{
+		"accountId":                           accountID,
+		"adaptiveThreatPreventionPolicyInput": adaptiveThreatPreventionPolicyInput,
+	}
+
+	var res PolicyAdaptiveThreatPreventionPolicy
+	if err := c.Client.Post(ctx, "policyAdaptiveThreatPreventionPolicy", PolicyAdaptiveThreatPreventionPolicyDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const PolicyAntiMalwareFileHashPolicyDocument = `query policyAntiMalwareFileHashPolicy ($accountId: ID!, $antiMalwareFileHashPolicyInput: AntiMalwareFileHashPolicyInput) {
 	policy(accountId: $accountId) {
 		antiMalwareFileHash {
@@ -460471,6 +467334,13 @@ const PolicyAntiMalwareFileHashPolicyDocument = `query policyAntiMalwareFileHash
 					audit {
 						updatedTime
 						updatedBy
+					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
 					}
 					rule {
 						id
@@ -465161,6 +472031,10 @@ const TlsinspectpolicyDocument = `query tlsinspectpolicy ($accountId: ID!, $tlsI
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction
@@ -465451,6 +472325,10 @@ const WanFirewallPolicyDocument = `query wanFirewallPolicy ($accountId: ID!, $wa
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -465652,6 +472530,10 @@ const WanFirewallPolicyDocument = `query wanFirewallPolicy ($accountId: ID!, $wa
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}
@@ -471077,12 +477959,21 @@ const XdrDocument = `query xdr ($storyInput: StoryInput!, $accountID: ID!) {
 									uploadedAt
 								}
 							}
+							linkDetailsList {
+								linkId
+								description
+								ispLinkId
+								comments
+								onboardingStatus
+								activeLicense
+							}
 							contacts {
 								name
 								phone
 								email
 							}
 						}
+						ilmmOnboardingStatus
 					}
 					... on AiOperationsIncident {
 						similarStoriesData {
@@ -472120,12 +479011,21 @@ const XdrStoryQueryDocument = `query xdrStoryQuery ($accountID: ID!, $storyId: I
 								uploadedAt
 							}
 						}
+						linkDetailsListIlmmDetails: linkDetailsList {
+							linkId
+							description
+							ispLinkId
+							comments
+							onboardingStatus
+							activeLicense
+						}
 						contactsIlmmDetails: contacts {
 							name
 							phone
 							email
 						}
 					}
+					ilmmOnboardingStatus
 				}
 				... on AiOperationsIncident {
 					similarStoriesData {
@@ -472802,6 +479702,7 @@ var DocumentOperationNames = map[string]string{
 	NetworkConfigSnmpUpdateProfileListDocument:                   "networkConfigSnmpUpdateProfileList",
 	NetworkConfigSnmpUpdateSiteSettingsDocument:                  "networkConfigSnmpUpdateSiteSettings",
 	NetworkConfigSnmpUpdateSiteSettingsListDocument:              "networkConfigSnmpUpdateSiteSettingsList",
+	NetworkConfigSocketWebUIUpdateLanAccessDocument:              "networkConfigSocketWebUiUpdateLanAccess",
 	SocketWebUIUpdatePasswordDocument:                            "SocketWebUiUpdatePassword",
 	NotificationCreateMailingListDocument:                        "notificationCreateMailingList",
 	NotificationCreateSubscriptionGroupDocument:                  "notificationCreateSubscriptionGroup",
@@ -472816,6 +479717,11 @@ var DocumentOperationNames = map[string]string{
 	ObjectCreateGlobalIPRangeBulkDocument:                        "objectCreateGlobalIpRangeBulk",
 	ObjectDeleteGlobalIPRangeBulkDocument:                        "objectDeleteGlobalIpRangeBulk",
 	ObjectUpdateGlobalIPRangeBulkDocument:                        "objectUpdateGlobalIpRangeBulk",
+	PolicyAdaptiveThreatPreventionCreatePolicyRevisionDocument:   "policyAdaptiveThreatPreventionCreatePolicyRevision",
+	PolicyAdaptiveThreatPreventionDiscardPolicyRevisionDocument:  "policyAdaptiveThreatPreventionDiscardPolicyRevision",
+	PolicyAdaptiveThreatPreventionPublishPolicyRevisionDocument:  "policyAdaptiveThreatPreventionPublishPolicyRevision",
+	PolicyAdaptiveThreatPreventionUpdatePolicyDocument:           "policyAdaptiveThreatPreventionUpdatePolicy",
+	PolicyAdaptiveThreatPreventionUpdateRuleDocument:             "policyAdaptiveThreatPreventionUpdateRule",
 	PolicyAntiMalwareFileHashAddRuleDocument:                     "policyAntiMalwareFileHashAddRule",
 	PolicyAntiMalwareFileHashAddSectionDocument:                  "policyAntiMalwareFileHashAddSection",
 	PolicyAntiMalwareFileHashCreatePolicyRevisionDocument:        "policyAntiMalwareFileHashCreatePolicyRevision",
@@ -473339,6 +480245,7 @@ var DocumentOperationNames = map[string]string{
 	ObjectGlobalIPRangeDocument:                                  "objectGlobalIpRange",
 	ObjectGlobalIPRangeListDocument:                              "objectGlobalIpRangeList",
 	ObjectDocument:                                               "object",
+	PolicyAdaptiveThreatPreventionPolicyDocument:                 "policyAdaptiveThreatPreventionPolicy",
 	PolicyAntiMalwareFileHashPolicyDocument:                      "policyAntiMalwareFileHashPolicy",
 	AppTenantRestrictionPolicyDocument:                           "appTenantRestrictionPolicy",
 	PolicyAppTenantRestrictionRevisionsDocument:                  "policyAppTenantRestrictionRevisions",

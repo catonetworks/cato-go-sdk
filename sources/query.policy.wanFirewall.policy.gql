@@ -175,6 +175,10 @@ query wanFirewallPolicy ($accountId: ID!, $wanFirewallPolicyInput: WanFirewallPo
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -376,6 +380,10 @@ query wanFirewallPolicy ($accountId: ID!, $wanFirewallPolicyInput: WanFirewallPo
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}

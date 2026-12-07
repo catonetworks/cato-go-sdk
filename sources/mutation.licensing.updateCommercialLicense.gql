@@ -90,6 +90,9 @@ mutation licensingUpdateCommercialLicense ($accountId: ID!, $updateCommercialLic
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}

@@ -2,6 +2,10 @@
 
 SCHEMA_CURL_URL ?= https://system.cc.catonetworks.com/api/schema?with_undocumented=true
 SCHEMA_FILE ?= cato_api.graphqls
+# Export literal values so Make and the recipe shell treat them as data.
+override SCHEMA_CURL_URL := $(value SCHEMA_CURL_URL)
+override SCHEMA_FILE := $(value SCHEMA_FILE)
+export SCHEMA_CURL_URL SCHEMA_FILE
 PATCH_DIR ?= schema-patches
 PATCH_FILES := $(sort $(wildcard $(PATCH_DIR)/*.patch))
 CLI_ROOT ?= ../cato-cli
@@ -36,13 +40,13 @@ generate-check: operations-check ## Require generated client and models to be cu
 
 .PHONY: schema-update
 schema-update: ## Update cato_api schema using curl source + normalize
-	@tmp_file="$$(mktemp)"; \
-	set -e; \
-	echo "Fetching schema from: $(SCHEMA_CURL_URL)"; \
-	curl -fsSL "$(SCHEMA_CURL_URL)" -o "$$tmp_file"; \
-	go run ./cmd/gqlschema normalize -f "$$tmp_file" -o "$(SCHEMA_FILE)"; \
-	rm -f "$$tmp_file"; \
-	echo "Updated $(SCHEMA_FILE)"
+	@set -e; \
+	tmp_file="$$(mktemp)"; \
+	trap 'rm -f "$$tmp_file"' EXIT; \
+	printf 'Fetching schema from: %s\n' "$$SCHEMA_CURL_URL"; \
+	curl -fsSL --globoff -o "$$tmp_file" -- "$$SCHEMA_CURL_URL"; \
+	go run ./cmd/gqlschema normalize -f "$$tmp_file" -o "$$SCHEMA_FILE"; \
+	printf 'Updated %s\n' "$$SCHEMA_FILE"
 
 .PHONY: apply-patches
 apply-patches: ## Apply schema patches from $(PATCH_DIR)

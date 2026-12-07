@@ -256,6 +256,37 @@ func TestCurateCLIContentKeepsAnalystFeedbackStory(t *testing.T) {
 	}
 }
 
+func TestCurateCLIContentRetainsSocketPasswordStatusFields(t *testing.T) {
+	t.Parallel()
+
+	const path = "query.networkConfig.socketWebUi.passwordStatus.txt"
+	content := []byte(`query networkConfigSocketWebUiPasswordStatus {
+		networkConfig { socketWebUi { passwordStatus { passwordStatus socket { id } } } }
+	}`)
+	curated, err := curateCLIContent(path, content)
+	if err != nil {
+		t.Fatal(err)
+	}
+	query, err := parseQueryDocument(path, curated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var selected []string
+	walkSelections(query.Operations[0].SelectionSet, nil, func(key string, _ *ast.Field) {
+		const statusPrefix = "field:networkConfig/field:socketWebUi/field:passwordStatus/"
+		if strings.HasPrefix(key, statusPrefix) {
+			selected = append(selected, strings.TrimPrefix(key, statusPrefix))
+		}
+	})
+	want := []string{
+		"field:passwordStatus", "field:socket", "field:socket/field:id", "field:socket/field:name",
+		"field:socketConnectivityStatus", "field:lastUpdated", "field:expiresAt",
+	}
+	if !reflect.DeepEqual(selected, want) {
+		t.Fatalf("Socket password status selections = %v, want %v", selected, want)
+	}
+}
+
 func TestImportAvoidsHandwrittenCollisionAndRetainsSDKOnlySource(t *testing.T) {
 	t.Parallel()
 

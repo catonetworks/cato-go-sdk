@@ -394,6 +394,33 @@ type Value interface {
 	IsValue()
 }
 
+// AI Security for Agents service license details
+type AISecurityAgentsLicense struct {
+	Description    *string       `json:"description,omitempty"`
+	ExpirationDate string        `json:"expirationDate"`
+	ID             *string       `json:"id,omitempty"`
+	LastUpdated    *string       `json:"lastUpdated,omitempty"`
+	Plan           LicensePlan   `json:"plan"`
+	Sku            LicenseSku    `json:"sku"`
+	StartDate      *string       `json:"startDate,omitempty"`
+	Status         LicenseStatus `json:"status"`
+	Total          int64         `json:"total"`
+}
+
+func (AISecurityAgentsLicense) IsLicense()                     {}
+func (this AISecurityAgentsLicense) GetDescription() *string   { return this.Description }
+func (this AISecurityAgentsLicense) GetExpirationDate() string { return this.ExpirationDate }
+func (this AISecurityAgentsLicense) GetID() *string            { return this.ID }
+func (this AISecurityAgentsLicense) GetLastUpdated() *string   { return this.LastUpdated }
+func (this AISecurityAgentsLicense) GetPlan() LicensePlan      { return this.Plan }
+func (this AISecurityAgentsLicense) GetSku() LicenseSku        { return this.Sku }
+func (this AISecurityAgentsLicense) GetStartDate() *string     { return this.StartDate }
+func (this AISecurityAgentsLicense) GetStatus() LicenseStatus  { return this.Status }
+
+func (AISecurityAgentsLicense) IsQuantifiableLicense() {}
+
+func (this AISecurityAgentsLicense) GetTotal() int64 { return this.Total }
+
 // AI Security Applications service license details
 type AISecurityApplicationsLicense struct {
 	Description    *string       `json:"description,omitempty"`
@@ -447,6 +474,28 @@ func (this AISecurityUsersLicense) GetStatus() LicenseStatus  { return this.Stat
 func (AISecurityUsersLicense) IsQuantifiableLicense() {}
 
 func (this AISecurityUsersLicense) GetTotal() int64 { return this.Total }
+
+// Cato AI Security for Workforce SASE add-on license details
+type AISecurityWorkforceLicense struct {
+	Description    *string       `json:"description,omitempty"`
+	ExpirationDate string        `json:"expirationDate"`
+	ID             *string       `json:"id,omitempty"`
+	LastUpdated    *string       `json:"lastUpdated,omitempty"`
+	Plan           LicensePlan   `json:"plan"`
+	Sku            LicenseSku    `json:"sku"`
+	StartDate      *string       `json:"startDate,omitempty"`
+	Status         LicenseStatus `json:"status"`
+}
+
+func (AISecurityWorkforceLicense) IsLicense()                     {}
+func (this AISecurityWorkforceLicense) GetDescription() *string   { return this.Description }
+func (this AISecurityWorkforceLicense) GetExpirationDate() string { return this.ExpirationDate }
+func (this AISecurityWorkforceLicense) GetID() *string            { return this.ID }
+func (this AISecurityWorkforceLicense) GetLastUpdated() *string   { return this.LastUpdated }
+func (this AISecurityWorkforceLicense) GetPlan() LicensePlan      { return this.Plan }
+func (this AISecurityWorkforceLicense) GetSku() LicenseSku        { return this.Sku }
+func (this AISecurityWorkforceLicense) GetStartDate() *string     { return this.StartDate }
+func (this AISecurityWorkforceLicense) GetStatus() LicenseStatus  { return this.Status }
 
 type AccessMutations struct {
 	RemoteAccessEligibility *AccessRemoteAccessEligibilityMutations `json:"remoteAccessEligibility"`
@@ -2107,6 +2156,7 @@ type AppStatsTimeSeries struct {
 	To          *string       `json:"to,omitempty"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Add Rule Data Input.
 type AppTenantRestrictionAddRuleDataInput struct {
 	Action      AppTenantRestrictionActionEnum          `json:"action"`
 	Application *ApplicationRefInput                    `json:"application"`
@@ -2119,6 +2169,7 @@ type AppTenantRestrictionAddRuleDataInput struct {
 	Source      *AppTenantRestrictionSourceInput        `json:"source"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Add Rule Input.
 type AppTenantRestrictionAddRuleInput struct {
 	At   *PolicyRulePositionInput              `json:"at,omitempty"`
 	Rule *AppTenantRestrictionAddRuleDataInput `json:"rule"`
@@ -2130,12 +2181,13 @@ type AppTenantRestrictionHeaderValue struct {
 	Value string `json:"value"`
 }
 
-// pair of header name and value
+// Input form of pair of header name and value
 type AppTenantRestrictionHeaderValueInput struct {
 	Name  string `json:"name"`
 	Value string `json:"value"`
 }
 
+// The ordered policy that restricts access to SaaS tenants by injecting application-specific HTTP headers.
 type AppTenantRestrictionPolicy struct {
 	Audit    *PolicyAudit                       `json:"audit,omitempty"`
 	Enabled  bool                               `json:"enabled"`
@@ -2169,14 +2221,17 @@ func (this AppTenantRestrictionPolicy) GetSections() []*PolicySectionPayload {
 	return interfaceSlice
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Policy Input.
 type AppTenantRestrictionPolicyInput struct {
 	Revision *PolicyRevisionInput `json:"revision,omitempty"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Policy Mutation Input.
 type AppTenantRestrictionPolicyMutationInput struct {
 	Revision *PolicyMutationRevisionInput `json:"revision,omitempty"`
 }
 
+// Result of a App Tenant Restriction policy change, including the resulting policy, status, and validation errors.
 type AppTenantRestrictionPolicyMutationPayload struct {
 	Errors []*PolicyMutationError      `json:"errors"`
 	Policy *AppTenantRestrictionPolicy `json:"policy,omitempty"`
@@ -2199,6 +2254,7 @@ func (this AppTenantRestrictionPolicyMutationPayload) GetStatus() PolicyMutation
 	return this.Status
 }
 
+// Mutation operations for changing rules, sections, revisions, and settings in the App Tenant Restriction policy.
 type AppTenantRestrictionPolicyMutations struct {
 	AddRule               *AppTenantRestrictionRuleMutationPayload   `json:"addRule"`
 	AddSection            *PolicySectionMutationPayload              `json:"addSection"`
@@ -2214,19 +2270,23 @@ type AppTenantRestrictionPolicyMutations struct {
 	UpdateSection         *PolicySectionMutationPayload              `json:"updateSection"`
 }
 
+// Query operations for reading the App Tenant Restriction policy and its revisions.
 type AppTenantRestrictionPolicyQueries struct {
 	Policy    *AppTenantRestrictionPolicy `json:"policy"`
 	Revisions *PolicyRevisionsPayload     `json:"revisions,omitempty"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Policy Update Input.
 type AppTenantRestrictionPolicyUpdateInput struct {
 	State *PolicyToggleState `json:"state,omitempty"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Remove Rule Input.
 type AppTenantRestrictionRemoveRuleInput struct {
 	ID string `json:"id"`
 }
 
+// An App Tenant Restriction rule that selects an application, source, schedule, action, severity, and headers to inject.
 type AppTenantRestrictionRule struct {
 	Action      AppTenantRestrictionActionEnum     `json:"action"`
 	Application *ApplicationRef                    `json:"application"`
@@ -2250,6 +2310,7 @@ func (this AppTenantRestrictionRule) GetIndex() int64                { return th
 func (this AppTenantRestrictionRule) GetName() string                { return this.Name }
 func (this AppTenantRestrictionRule) GetSection() *PolicySectionInfo { return this.Section }
 
+// Result of a App Tenant Restriction rule change, including the affected rule, revision context, status, and validation errors.
 type AppTenantRestrictionRuleMutationPayload struct {
 	Errors   []*PolicyMutationError           `json:"errors"`
 	Revision *PolicyRevision                  `json:"revision,omitempty"`
@@ -2273,6 +2334,7 @@ func (this AppTenantRestrictionRuleMutationPayload) GetStatus() PolicyMutationSt
 	return this.Status
 }
 
+// A App Tenant Restriction rule together with its audit data, metadata, and system properties.
 type AppTenantRestrictionRulePayload struct {
 	Audit      *PolicyElementAudit           `json:"audit"`
 	Metadata   *PolicyElementMetadata        `json:"metadata,omitempty"`
@@ -2312,7 +2374,7 @@ type AppTenantRestrictionSource struct {
 	UsersGroup        []*UsersGroupRef        `json:"usersGroup"`
 }
 
-// Input of the settings for Source of an App Tenant Restriction rule
+// Input form of returns the settings for Source of an App Tenant Restriction rule
 type AppTenantRestrictionSourceInput struct {
 	Country           []*CountryRefInput           `json:"country"`
 	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
@@ -2330,7 +2392,7 @@ type AppTenantRestrictionSourceInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
-// Input of the settings for Source of an App Tenant Restriction rule
+// Input form of returns the settings for Source of an App Tenant Restriction rule
 type AppTenantRestrictionSourceUpdateInput struct {
 	Country           []*CountryRefInput           `json:"country,omitempty"`
 	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
@@ -2348,6 +2410,7 @@ type AppTenantRestrictionSourceUpdateInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Update Rule Data Input.
 type AppTenantRestrictionUpdateRuleDataInput struct {
 	Action      *AppTenantRestrictionActionEnum         `json:"action,omitempty"`
 	Application *ApplicationRefInput                    `json:"application,omitempty"`
@@ -2360,6 +2423,7 @@ type AppTenantRestrictionUpdateRuleDataInput struct {
 	Source      *AppTenantRestrictionSourceUpdateInput  `json:"source,omitempty"`
 }
 
+// Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Update Rule Input.
 type AppTenantRestrictionUpdateRuleInput struct {
 	ID   string                                   `json:"id"`
 	Rule *AppTenantRestrictionUpdateRuleDataInput `json:"rule"`
@@ -2414,7 +2478,7 @@ type ApplicationControlAccessMethod struct {
 	ValueSet     *StringValueSetRef                 `json:"valueSet,omitempty"`
 }
 
-// Access method matching configuration
+// Input form of access method matching configuration
 type ApplicationControlAccessMethodInput struct {
 	AccessMethod ApplicationControlAccessMethodType `json:"accessMethod"`
 	Operator     ApplicationControlOperator         `json:"operator"`
@@ -2427,12 +2491,12 @@ type ApplicationControlActionConfig struct {
 	UserNotification []*UserNotificationTemplateRef `json:"userNotification"`
 }
 
-// Configuration for application control action
+// Input form of configuration for application control action
 type ApplicationControlActionConfigInput struct {
 	UserNotification []*UserNotificationTemplateRefInput `json:"userNotification"`
 }
 
-// Configuration for application control action
+// Input form of configuration for application control action
 type ApplicationControlActionConfigUpdateInput struct {
 	UserNotification []*UserNotificationTemplateRefInput `json:"userNotification,omitempty"`
 }
@@ -2460,7 +2524,7 @@ type ApplicationControlActivityFieldRefInput struct {
 	Input string      `json:"input"`
 }
 
-// Activity matching configuration
+// Input form of activity matching configuration
 type ApplicationControlActivityInput struct {
 	Activity *ApplicationControlActivityRefInput      `json:"activity"`
 	Field    *ApplicationControlActivityFieldRefInput `json:"field,omitempty"`
@@ -2483,6 +2547,7 @@ type ApplicationControlActivityRefInput struct {
 	Input string      `json:"input"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Add Rule Data Input.
 type ApplicationControlAddRuleDataInput struct {
 	ApplicationRule *ApplicationControlApplicationRuleInput `json:"applicationRule,omitempty"`
 	DataRule        *ApplicationControlDataRuleInput        `json:"dataRule,omitempty"`
@@ -2493,6 +2558,7 @@ type ApplicationControlAddRuleDataInput struct {
 	RuleType        ApplicationControlRuleType              `json:"ruleType"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Add Rule Input.
 type ApplicationControlAddRuleInput struct {
 	At   *PolicyRulePositionInput            `json:"at,omitempty"`
 	Rule *ApplicationControlAddRuleDataInput `json:"rule"`
@@ -2509,7 +2575,7 @@ type ApplicationControlApplication struct {
 	SanctionedAppsCategory *SanctionedAppsCategoryRef `json:"sanctionedAppsCategory,omitempty"`
 }
 
-// Application matching configuration. Only one of the following fields should be filled - the others must remain empty.
+// Input form of application matching configuration. Only one of the following fields should be filled - the others must remain empty.
 type ApplicationControlApplicationInput struct {
 	AppCategory            *ApplicationCategoryRefInput    `json:"appCategory,omitempty"`
 	Application            *ApplicationRefInput            `json:"application,omitempty"`
@@ -2538,7 +2604,7 @@ type ApplicationControlApplicationRule struct {
 	Tracking                   *PolicyTracking                   `json:"tracking"`
 }
 
-// Configuration for application-based control rules
+// Input form of configuration for application-based control rules
 type ApplicationControlApplicationRuleInput struct {
 	AccessMethod               []*ApplicationControlAccessMethodInput `json:"accessMethod"`
 	Action                     ApplicationControlAction               `json:"action"`
@@ -2556,7 +2622,7 @@ type ApplicationControlApplicationRuleInput struct {
 	Tracking                   *PolicyTrackingInput                   `json:"tracking"`
 }
 
-// Configuration for application-based control rules
+// Input form of configuration for application-based control rules
 type ApplicationControlApplicationRuleUpdateInput struct {
 	AccessMethod               []*ApplicationControlAccessMethodInput     `json:"accessMethod,omitempty"`
 	Action                     *ApplicationControlAction                  `json:"action,omitempty"`
@@ -2574,7 +2640,7 @@ type ApplicationControlApplicationRuleUpdateInput struct {
 	Tracking                   *PolicyTrackingUpdateInput                 `json:"tracking,omitempty"`
 }
 
-// Application matching configuration. Only one of the following fields should be filled - the others must remain empty.
+// Input form of application matching configuration. Only one of the following fields should be filled - the others must remain empty.
 type ApplicationControlApplicationUpdateInput struct {
 	AppCategory            *ApplicationCategoryRefInput    `json:"appCategory,omitempty"`
 	Application            *ApplicationRefInput            `json:"application,omitempty"`
@@ -2591,13 +2657,13 @@ type ApplicationControlAttributes struct {
 	SecurityAttributes   *ApplicationControlSecurityAttributes   `json:"securityAttributes"`
 }
 
-// Application attributes, such as compliance and security, see the app catalog for details
+// Input form of application attributes, such as compliance and security, see the app catalog for details
 type ApplicationControlAttributesInput struct {
 	ComplianceAttributes *ApplicationControlComplianceAttributesInput `json:"complianceAttributes"`
 	SecurityAttributes   *ApplicationControlSecurityAttributesInput   `json:"securityAttributes"`
 }
 
-// Application attributes, such as compliance and security, see the app catalog for details
+// Input form of application attributes, such as compliance and security, see the app catalog for details
 type ApplicationControlAttributesUpdateInput struct {
 	ComplianceAttributes *ApplicationControlComplianceAttributesUpdateInput `json:"complianceAttributes,omitempty"`
 	SecurityAttributes   *ApplicationControlSecurityAttributesUpdateInput   `json:"securityAttributes,omitempty"`
@@ -2615,7 +2681,7 @@ type ApplicationControlComplianceAttributes struct {
 	Sox      ApplicationControlAttributeValue `json:"sox"`
 }
 
-// Compliance attributes
+// Input form of compliance attributes
 type ApplicationControlComplianceAttributesInput struct {
 	Hippa    ApplicationControlAttributeValue `json:"hippa"`
 	Isae3402 ApplicationControlAttributeValue `json:"isae3402"`
@@ -2627,7 +2693,7 @@ type ApplicationControlComplianceAttributesInput struct {
 	Sox      ApplicationControlAttributeValue `json:"sox"`
 }
 
-// Compliance attributes
+// Input form of compliance attributes
 type ApplicationControlComplianceAttributesUpdateInput struct {
 	Hippa    *ApplicationControlAttributeValue `json:"hippa,omitempty"`
 	Isae3402 *ApplicationControlAttributeValue `json:"isae3402,omitempty"`
@@ -2644,6 +2710,7 @@ type ApplicationControlConfig struct {
 	DataControlEnabled PolicyToggleState `json:"dataControlEnabled"`
 }
 
+// Input form of additional attributes for application control
 type ApplicationControlConfigInput struct {
 	DataControlEnabled PolicyToggleState `json:"dataControlEnabled"`
 }
@@ -2676,14 +2743,17 @@ type ApplicationControlContentTypeRefInput struct {
 	Input string      `json:"input"`
 }
 
+// Application tenant and full-URL-path conditions used to narrow an Application Control rule.
 type ApplicationControlContext struct {
 	ApplicationTenant []*ApplicationControlTenant `json:"applicationTenant"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Context Input.
 type ApplicationControlContextInput struct {
 	ApplicationTenant []*ApplicationControlTenantInput `json:"applicationTenant"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Context Update Input.
 type ApplicationControlContextUpdateInput struct {
 	ApplicationTenant []*ApplicationControlTenantInput `json:"applicationTenant,omitempty"`
 }
@@ -2696,7 +2766,7 @@ type ApplicationControlCriteria struct {
 	Risk          []*ApplicationControlRiskCriteria `json:"risk"`
 }
 
-// Application criteria configuration
+// Input form of application criteria configuration
 type ApplicationControlCriteriaInput struct {
 	AiRisk        []ApplicationControlAiRisk             `json:"aiRisk"`
 	Attributes    *ApplicationControlAttributesInput     `json:"attributes"`
@@ -2704,7 +2774,7 @@ type ApplicationControlCriteriaInput struct {
 	Risk          []*ApplicationControlRiskCriteriaInput `json:"risk"`
 }
 
-// Application criteria configuration
+// Input form of application criteria configuration
 type ApplicationControlCriteriaUpdateInput struct {
 	AiRisk        []ApplicationControlAiRisk               `json:"aiRisk,omitempty"`
 	Attributes    *ApplicationControlAttributesUpdateInput `json:"attributes,omitempty"`
@@ -2742,7 +2812,7 @@ type ApplicationControlDataRule struct {
 	Tracking                   *PolicyTracking                    `json:"tracking"`
 }
 
-// Configuration for data-based control rules
+// Input form of configuration for data-based control rules
 type ApplicationControlDataRuleInput struct {
 	AccessMethod               []*ApplicationControlAccessMethodInput  `json:"accessMethod"`
 	Action                     ApplicationControlAction                `json:"action"`
@@ -2763,7 +2833,7 @@ type ApplicationControlDataRuleInput struct {
 	Tracking                   *PolicyTrackingInput                    `json:"tracking"`
 }
 
-// Configuration for data-based control rules
+// Input form of configuration for data-based control rules
 type ApplicationControlDataRuleUpdateInput struct {
 	AccessMethod               []*ApplicationControlAccessMethodInput     `json:"accessMethod,omitempty"`
 	Action                     *ApplicationControlAction                  `json:"action,omitempty"`
@@ -2790,13 +2860,13 @@ type ApplicationControlDlpProfile struct {
 	EdmProfile     []*DlpEdmProfileRef     `json:"edmProfile"`
 }
 
-// DLP profile configuration
+// Input form of dLP profile configuration
 type ApplicationControlDlpProfileInput struct {
 	ContentProfile []*DlpContentProfileRefInput `json:"contentProfile"`
 	EdmProfile     []*DlpEdmProfileRefInput     `json:"edmProfile"`
 }
 
-// DLP profile configuration
+// Input form of dLP profile configuration
 type ApplicationControlDlpProfileUpdateInput struct {
 	ContentProfile []*DlpContentProfileRefInput `json:"contentProfile,omitempty"`
 	EdmProfile     []*DlpEdmProfileRefInput     `json:"edmProfile,omitempty"`
@@ -2811,7 +2881,7 @@ type ApplicationControlFileAttribute struct {
 	Value                  *scalars.ApplicationRisk                 `json:"value,omitempty"`
 }
 
-// File attribute matching configuration
+// Input form of file attribute matching configuration
 type ApplicationControlFileAttributeInput struct {
 	ContentTypeGroupValues []*ApplicationControlContentTypeGroupRefInput `json:"contentTypeGroupValues"`
 	ContentTypeValues      []*ApplicationControlContentTypeRefInput      `json:"contentTypeValues"`
@@ -2840,7 +2910,7 @@ type ApplicationControlFileRule struct {
 	Tracking                   *PolicyTracking                    `json:"tracking"`
 }
 
-// Configuration for file-based control rules
+// Input form of configuration for file-based control rules
 type ApplicationControlFileRuleInput struct {
 	AccessMethod               []*ApplicationControlAccessMethodInput  `json:"accessMethod"`
 	Action                     ApplicationControlAction                `json:"action"`
@@ -2860,7 +2930,7 @@ type ApplicationControlFileRuleInput struct {
 	Tracking                   *PolicyTrackingInput                    `json:"tracking"`
 }
 
-// Configuration for file-based control rules
+// Input form of configuration for file-based control rules
 type ApplicationControlFileRuleUpdateInput struct {
 	AccessMethod               []*ApplicationControlAccessMethodInput     `json:"accessMethod,omitempty"`
 	Action                     *ApplicationControlAction                  `json:"action,omitempty"`
@@ -2880,6 +2950,7 @@ type ApplicationControlFileRuleUpdateInput struct {
 	Tracking                   *PolicyTrackingUpdateInput                 `json:"tracking,omitempty"`
 }
 
+// The ordered policy that controls application activities, data handling, and file transfers for traffic allowed by the firewall.
 type ApplicationControlPolicy struct {
 	AdditionalAttributes *ApplicationControlConfig        `json:"additionalAttributes,omitempty"`
 	Audit                *PolicyAudit                     `json:"audit,omitempty"`
@@ -2914,14 +2985,17 @@ func (this ApplicationControlPolicy) GetSections() []*PolicySectionPayload {
 	return interfaceSlice
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Policy Input.
 type ApplicationControlPolicyInput struct {
 	Revision *PolicyRevisionInput `json:"revision,omitempty"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Policy Mutation Input.
 type ApplicationControlPolicyMutationInput struct {
 	Revision *PolicyMutationRevisionInput `json:"revision,omitempty"`
 }
 
+// Result of a Application Control policy change, including the resulting policy, status, and validation errors.
 type ApplicationControlPolicyMutationPayload struct {
 	Errors []*PolicyMutationError    `json:"errors"`
 	Policy *ApplicationControlPolicy `json:"policy,omitempty"`
@@ -2944,6 +3018,7 @@ func (this ApplicationControlPolicyMutationPayload) GetStatus() PolicyMutationSt
 	return this.Status
 }
 
+// Mutation operations for changing rules, sections, revisions, and settings in the Application Control policy.
 type ApplicationControlPolicyMutations struct {
 	AddRule               *ApplicationControlRuleMutationPayload   `json:"addRule"`
 	AddSection            *PolicySectionMutationPayload            `json:"addSection"`
@@ -2959,16 +3034,19 @@ type ApplicationControlPolicyMutations struct {
 	UpdateSection         *PolicySectionMutationPayload            `json:"updateSection"`
 }
 
+// Query operations for reading the Application Control policy and its revisions.
 type ApplicationControlPolicyQueries struct {
 	Policy    *ApplicationControlPolicy `json:"policy"`
 	Revisions *PolicyRevisionsPayload   `json:"revisions,omitempty"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Policy Update Input.
 type ApplicationControlPolicyUpdateInput struct {
 	AdditionalAttributes *ApplicationControlConfigInput `json:"additionalAttributes,omitempty"`
 	State                *PolicyToggleState             `json:"state,omitempty"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Remove Rule Input.
 type ApplicationControlRemoveRuleInput struct {
 	ID string `json:"id"`
 }
@@ -2979,12 +3057,13 @@ type ApplicationControlRiskCriteria struct {
 	RiskOperator ApplicationControlOperator `json:"riskOperator"`
 }
 
-// Application risk
+// Input form of application risk
 type ApplicationControlRiskCriteriaInput struct {
 	Risk         scalars.ApplicationRisk    `json:"risk"`
 	RiskOperator ApplicationControlOperator `json:"riskOperator"`
 }
 
+// An Application Control rule whose rule type selects its application, data, or file-control configuration.
 type ApplicationControlRule struct {
 	ApplicationRule *ApplicationControlApplicationRule `json:"applicationRule,omitempty"`
 	DataRule        *ApplicationControlDataRule        `json:"dataRule,omitempty"`
@@ -3006,6 +3085,7 @@ func (this ApplicationControlRule) GetIndex() int64                { return this
 func (this ApplicationControlRule) GetName() string                { return this.Name }
 func (this ApplicationControlRule) GetSection() *PolicySectionInfo { return this.Section }
 
+// Result of a Application Control rule change, including the affected rule, revision context, status, and validation errors.
 type ApplicationControlRuleMutationPayload struct {
 	Errors   []*PolicyMutationError         `json:"errors"`
 	Revision *PolicyRevision                `json:"revision,omitempty"`
@@ -3029,6 +3109,7 @@ func (this ApplicationControlRuleMutationPayload) GetStatus() PolicyMutationStat
 	return this.Status
 }
 
+// A Application Control rule together with its audit data, metadata, and system properties.
 type ApplicationControlRulePayload struct {
 	Audit      *PolicyElementAudit           `json:"audit"`
 	Metadata   *PolicyElementMetadata        `json:"metadata,omitempty"`
@@ -3063,7 +3144,7 @@ type ApplicationControlSecurityAttributes struct {
 	TrustedCertificate  ApplicationControlAttributeValue `json:"trustedCertificate"`
 }
 
-// Security attributes
+// Input form of security attributes
 type ApplicationControlSecurityAttributesInput struct {
 	AuditTrail          ApplicationControlAttributeValue `json:"auditTrail"`
 	EncryptionAtRest    ApplicationControlAttributeValue `json:"encryptionAtRest"`
@@ -3076,7 +3157,7 @@ type ApplicationControlSecurityAttributesInput struct {
 	TrustedCertificate  ApplicationControlAttributeValue `json:"trustedCertificate"`
 }
 
-// Security attributes
+// Input form of security attributes
 type ApplicationControlSecurityAttributesUpdateInput struct {
 	AuditTrail          *ApplicationControlAttributeValue `json:"auditTrail,omitempty"`
 	EncryptionAtRest    *ApplicationControlAttributeValue `json:"encryptionAtRest,omitempty"`
@@ -3107,7 +3188,7 @@ type ApplicationControlSource struct {
 	UsersGroup        []*UsersGroupRef        `json:"usersGroup"`
 }
 
-// Source traffic matching configuration
+// Input form of source traffic matching configuration
 type ApplicationControlSourceInput struct {
 	Country           []*CountryRefInput           `json:"country"`
 	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
@@ -3125,7 +3206,7 @@ type ApplicationControlSourceInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
-// Source traffic matching configuration
+// Input form of source traffic matching configuration
 type ApplicationControlSourceUpdateInput struct {
 	Country           []*CountryRefInput           `json:"country,omitempty"`
 	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
@@ -3150,13 +3231,14 @@ type ApplicationControlTenant struct {
 	ValueSet *StringValueSetRef          `json:"valueSet,omitempty"`
 }
 
-// Tenant matching configuration
+// Input form of tenant matching configuration
 type ApplicationControlTenantInput struct {
 	Operator *ApplicationControlOperator `json:"operator,omitempty"`
 	Value    *string                     `json:"value,omitempty"`
 	ValueSet *StringValueSetRefInput     `json:"valueSet,omitempty"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Update Rule Data Input.
 type ApplicationControlUpdateRuleDataInput struct {
 	ApplicationRule *ApplicationControlApplicationRuleUpdateInput `json:"applicationRule,omitempty"`
 	DataRule        *ApplicationControlDataRuleUpdateInput        `json:"dataRule,omitempty"`
@@ -3167,6 +3249,7 @@ type ApplicationControlUpdateRuleDataInput struct {
 	RuleType        *ApplicationControlRuleType                   `json:"ruleType,omitempty"`
 }
 
+// Input values used to identify or change Application Control policy data for Application Control Update Rule Input.
 type ApplicationControlUpdateRuleInput struct {
 	ID   string                                 `json:"id"`
 	Rule *ApplicationControlUpdateRuleDataInput `json:"rule"`
@@ -3561,6 +3644,7 @@ type BgpTrackingInput struct {
 	SubscriptionID string                          `json:"subscriptionId"`
 }
 
+// Filter conditions for Boolean values.
 type BooleanFilterInput struct {
 	Eq  *bool `json:"eq,omitempty"`
 	Neq *bool `json:"neq,omitempty"`
@@ -4813,6 +4897,7 @@ func (CountryRef) IsObjectRef()         {}
 func (this CountryRef) GetID() string   { return this.ID }
 func (this CountryRef) GetName() string { return this.Name }
 
+// Filters by country reference.
 type CountryRefFilterInput struct {
 	Eq  *CountryRefInput   `json:"eq,omitempty"`
 	In  []*CountryRefInput `json:"in,omitempty"`
@@ -7278,11 +7363,17 @@ type HardwarePayload struct {
 	PageInfo *PageInfo   `json:"pageInfo,omitempty"`
 }
 
+// The shipping pricing catalog products available to the requested account.
+type HardwareProductsForShippingCalculatorPayload struct {
+	ProductNames []string `json:"productNames"`
+}
+
 type HardwareQueries struct {
-	CountHardwareByStatus *StatusCount              `json:"countHardwareByStatus,omitempty"`
-	EstimateShippingCost  *ShippingCostPayload      `json:"estimateShippingCost,omitempty"`
-	Hardware              *HardwarePayload          `json:"hardware,omitempty"`
-	ShippingSettings      *HardwareShippingSettings `json:"shippingSettings,omitempty"`
+	CountHardwareByStatus         *StatusCount                                  `json:"countHardwareByStatus,omitempty"`
+	EstimateShippingCost          *ShippingCostPayload                          `json:"estimateShippingCost,omitempty"`
+	Hardware                      *HardwarePayload                              `json:"hardware,omitempty"`
+	ProductsForShippingCalculator *HardwareProductsForShippingCalculatorPayload `json:"productsForShippingCalculator,omitempty"`
+	ShippingSettings              *HardwareShippingSettings                     `json:"shippingSettings,omitempty"`
 }
 
 type HardwareSearchInput struct {
@@ -7301,17 +7392,21 @@ type HardwareShipmentInput struct {
 
 type HardwareShippingSettings struct {
 	AllowEditing                   HardwareShippingEnablement `json:"allowEditing"`
+	AllowEditingAudience           HardwareShippingAudience   `json:"allowEditingAudience"`
 	IncotermRestrictionIncludeSelf bool                       `json:"incotermRestrictionIncludeSelf"`
 	ParentRestrictedIncoterm       []Incoterms                `json:"parentRestrictedIncoterm"`
 	RestrictedIncoterm             []Incoterms                `json:"restrictedIncoterm"`
 	ShippingCostVisibility         HardwareShippingEnablement `json:"shippingCostVisibility"`
+	ShippingCostVisibilityAudience HardwareShippingAudience   `json:"shippingCostVisibilityAudience"`
 }
 
 type HardwareShippingSettingsUpdateSettingsInput struct {
-	AllowEditing                   HardwareShippingEnablement `json:"allowEditing"`
-	IncotermRestrictionIncludeSelf bool                       `json:"incotermRestrictionIncludeSelf"`
-	RestrictedIncoterm             []Incoterms                `json:"restrictedIncoterm"`
-	ShippingCostVisibility         HardwareShippingEnablement `json:"shippingCostVisibility"`
+	AllowEditing                   *bool                     `json:"allowEditing,omitempty"`
+	AllowEditingAudience           *HardwareShippingAudience `json:"allowEditingAudience,omitempty"`
+	IncotermRestrictionIncludeSelf bool                      `json:"incotermRestrictionIncludeSelf"`
+	RestrictedIncoterm             []Incoterms               `json:"restrictedIncoterm"`
+	ShippingCostVisibility         *bool                     `json:"shippingCostVisibility,omitempty"`
+	ShippingCostVisibilityAudience *HardwareShippingAudience `json:"shippingCostVisibilityAudience,omitempty"`
 }
 
 type HardwareShippingSettingsUpdateSettingsPayload struct {
@@ -7398,6 +7493,7 @@ type IPSecInfo struct {
 	TunnelConfig []*TunnelConfig `json:"tunnelConfig"`
 }
 
+// Filter conditions for ID values.
 type IDFilterInput struct {
 	Eq  *string  `json:"eq,omitempty"`
 	In  []string `json:"in,omitempty"`
@@ -7705,6 +7801,7 @@ type InternetFirewallActionConfigUpdateInput struct {
 	UserNotification []*UserNotificationTemplateRefInput `json:"userNotification,omitempty"`
 }
 
+// Configuration supplied when working with internet firewall add rule data.
 type InternetFirewallAddRuleDataInput struct {
 	Action                InternetFirewallActionEnum            `json:"action"`
 	ActionConfig          *InternetFirewallActionConfigInput    `json:"actionConfig"`
@@ -7732,17 +7829,20 @@ type InternetFirewallAddRuleInput struct {
 	Rule *InternetFirewallAddRuleDataInput `json:"rule"`
 }
 
+// Configuration supplied when working with internet firewall add sub policy data.
 type InternetFirewallAddSubPolicyDataInput struct {
 	Description string `json:"description"`
 	Name        string `json:"name"`
 }
 
+// Configuration supplied when working with internet firewall add sub policy.
 type InternetFirewallAddSubPolicyInput struct {
 	At     *PolicyRulePositionInput               `json:"at"`
 	Policy *InternetFirewallAddSubPolicyDataInput `json:"policy,omitempty"`
 	Scope  *InternetFirewallAddRuleDataInput      `json:"scope"`
 }
 
+// Result of an internet firewall add sub policy mutation, including its status, errors, and affected entity.
 type InternetFirewallAddSubPolicyMutationPayload struct {
 	Errors []*PolicyMutationError  `json:"errors"`
 	Policy *InternetFirewallPolicy `json:"policy,omitempty"`
@@ -7879,6 +7979,7 @@ func (this InternetFirewallPolicy) GetSections() []*PolicySectionPayload {
 	return interfaceSlice
 }
 
+// Structured API data for internet firewall policy info.
 type InternetFirewallPolicyInfo struct {
 	Audit       *PolicyAudit    `json:"audit"`
 	Description string          `json:"description"`
@@ -7896,22 +7997,26 @@ func (this InternetFirewallPolicyInfo) GetID() string                   { return
 func (this InternetFirewallPolicyInfo) GetName() string                 { return this.Name }
 func (this InternetFirewallPolicyInfo) GetPolicyLevel() PolicyLevelEnum { return this.PolicyLevel }
 
+// Configuration supplied when working with internet firewall policy.
 type InternetFirewallPolicyInput struct {
 	Revision *PolicyRevisionInput `json:"revision,omitempty"`
 }
 
+// Configuration supplied when working with internet firewall policy list filter.
 type InternetFirewallPolicyListFilterInput struct {
 	ID          []*IDFilterInput              `json:"id,omitempty"`
 	Name        []*StringFilterInput          `json:"name,omitempty"`
 	PolicyLevel []*PolicyLevelEnumFilterInput `json:"policyLevel,omitempty"`
 }
 
+// Configuration supplied when working with internet firewall policy list.
 type InternetFirewallPolicyListInput struct {
 	Filter *InternetFirewallPolicyListFilterInput `json:"filter,omitempty"`
 	Paging *PagingInput                           `json:"paging"`
 	Sort   *InternetFirewallPolicyListSortInput   `json:"sort"`
 }
 
+// Page of internet firewall policy records and paging metadata.
 type InternetFirewallPolicyListPayload struct {
 	Items  []*InternetFirewallPolicyInfo `json:"items"`
 	Paging *PageInfo                     `json:"paging"`
@@ -7930,11 +8035,13 @@ func (this InternetFirewallPolicyListPayload) GetItems() []PolicyInfo {
 }
 func (this InternetFirewallPolicyListPayload) GetPaging() *PageInfo { return this.Paging }
 
+// Configuration supplied when working with internet firewall policy list sort.
 type InternetFirewallPolicyListSortInput struct {
 	Name        *SortOrderInput `json:"name,omitempty"`
 	PolicyLevel *SortOrderInput `json:"policyLevel,omitempty"`
 }
 
+// Selects the working policy revision targeted by Internet Firewall policy mutations.
 type InternetFirewallPolicyMutationInput struct {
 	Revision *PolicyMutationRevisionInput `json:"revision,omitempty"`
 }
@@ -7987,6 +8094,7 @@ type InternetFirewallPolicyQueries struct {
 	Revisions  *PolicyRevisionsPayload            `json:"revisions,omitempty"`
 }
 
+// Reference to an existing internet firewall policy in this account.
 type InternetFirewallPolicyRef struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
@@ -7998,11 +8106,13 @@ func (this InternetFirewallPolicyRef) GetName() string { return this.Name }
 
 func (InternetFirewallPolicyRef) IsPolicyRef() {}
 
+// Reference used to select an existing internet firewall policy in account-specific configuration.
 type InternetFirewallPolicyRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
 }
 
+// Configuration supplied when working with internet firewall policy update.
 type InternetFirewallPolicyUpdateInput struct {
 	State *PolicyToggleState `json:"state,omitempty"`
 }
@@ -8012,10 +8122,12 @@ type InternetFirewallRemoveRuleInput struct {
 	ID string `json:"id"`
 }
 
+// Configuration supplied when working with internet firewall remove sub policy.
 type InternetFirewallRemoveSubPolicyInput struct {
 	Ref *InternetFirewallPolicyRefInput `json:"ref"`
 }
 
+// Result of an internet firewall remove sub policy mutation, including its status, errors, and affected entity.
 type InternetFirewallRemoveSubPolicyMutationPayload struct {
 	Errors []*PolicyMutationError  `json:"errors"`
 	Policy *InternetFirewallPolicy `json:"policy,omitempty"`
@@ -8038,6 +8150,8 @@ func (this InternetFirewallRemoveSubPolicyMutationPayload) GetStatus() PolicyMut
 	return this.Status
 }
 
+// An Internet Firewall rule.
+// It controls access from the network to Internet destinations.
 type InternetFirewallRule struct {
 	Action                InternetFirewallActionEnum       `json:"action"`
 	ActionConfig          *InternetFirewallActionConfig    `json:"actionConfig"`
@@ -8214,6 +8328,7 @@ type InternetFirewallSourceUpdateInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
 }
 
+// Structured API data for internet firewall sub policy payload.
 type InternetFirewallSubPolicyPayload struct {
 	Access     *EntityAccess               `json:"access"`
 	Policy     *InternetFirewallPolicyInfo `json:"policy"`
@@ -8233,6 +8348,7 @@ func (this InternetFirewallSubPolicyPayload) GetProperties() []SubPolicyProperty
 	return interfaceSlice
 }
 
+// Configuration supplied when working with internet firewall update rule data.
 type InternetFirewallUpdateRuleDataInput struct {
 	Action                *InternetFirewallActionEnum              `json:"action,omitempty"`
 	ActionConfig          *InternetFirewallActionConfigUpdateInput `json:"actionConfig,omitempty"`
@@ -8254,6 +8370,7 @@ type InternetFirewallUpdateRuleDataInput struct {
 	Tracking              *PolicyTrackingUpdateInput               `json:"tracking,omitempty"`
 }
 
+// Configuration supplied when working with internet firewall update rule.
 type InternetFirewallUpdateRuleInput struct {
 	ID   string                               `json:"id"`
 	Rule *InternetFirewallUpdateRuleDataInput `json:"rule"`
@@ -8595,8 +8712,10 @@ type LastMileBwInput struct {
 type LicensingInfo struct {
 	Adsp                     []*AdspLicense                     `json:"adsp"`
 	AgenticThreatPrevention  []*AgenticThreatPreventionLicense  `json:"agenticThreatPrevention"`
+	AiSecurityAgents         []*AISecurityAgentsLicense         `json:"aiSecurityAgents"`
 	AiSecurityApplications   []*AISecurityApplicationsLicense   `json:"aiSecurityApplications"`
 	AiSecurityUsers          []*AISecurityUsersLicense          `json:"aiSecurityUsers"`
+	AiSecurityWorkforce      []*AISecurityWorkforceLicense      `json:"aiSecurityWorkforce"`
 	AssetsSecurity           []*AssetsSecurityLicense           `json:"assetsSecurity"`
 	Atp                      []*AtpLicense                      `json:"atp"`
 	Casb                     []*CasbLicense                     `json:"casb"`
@@ -11764,12 +11883,14 @@ type PopLocationAddAllocatedIPPayload struct {
 	AllocatedIP *PopLocationAllocatedIP `json:"allocatedIp"`
 }
 
+// Input for creating a BGP profile.
 type PopLocationAddBgpProfileInput struct {
 	Communities []*BgpCommunityInput `json:"communities"`
 	Description *string              `json:"description,omitempty"`
 	Name        string               `json:"name"`
 }
 
+// Result of the addBgpProfile mutation.
 type PopLocationAddBgpProfilePayload struct {
 	BgpProfile *PopLocationBgpProfile `json:"bgpProfile,omitempty"`
 }
@@ -11788,6 +11909,7 @@ type PopLocationAllocateIPPayload struct {
 	AllocatedIP *PopLocationAllocatedIP `json:"allocatedIp"`
 }
 
+// An IP address allocated to an account at a PoP location.
 type PopLocationAllocatedIP struct {
 	Account        *AccountRef                  `json:"account"`
 	AllocationType PopLocationAllocatedIPType   `json:"allocationType"`
@@ -11823,6 +11945,7 @@ type PopLocationAllocatedIPPayload struct {
 	Paging      *PageInfo                 `json:"paging"`
 }
 
+// Filters by allocated IP type.
 type PopLocationAllocatedIPTypeFilterInput struct {
 	Eq  *PopLocationAllocatedIPType  `json:"eq,omitempty"`
 	In  []PopLocationAllocatedIPType `json:"in,omitempty"`
@@ -11830,6 +11953,7 @@ type PopLocationAllocatedIPTypeFilterInput struct {
 	Nin []PopLocationAllocatedIPType `json:"nin,omitempty"`
 }
 
+// A named set of BGP communities owned by an account, which BYOIP subnets can reference.
 type PopLocationBgpProfile struct {
 	Communities   []*BgpCommunity `json:"communities"`
 	CreatedAt     string          `json:"createdAt"`
@@ -11839,6 +11963,7 @@ type PopLocationBgpProfile struct {
 	Name          string          `json:"name"`
 }
 
+// Result of the bgpProfileList query.
 type PopLocationBgpProfileListPayload struct {
 	Items []*PopLocationBgpProfile `json:"items"`
 }
@@ -11848,10 +11973,12 @@ type PopLocationCloudInterconnect struct {
 	TaggingMethod TaggingMethod `json:"taggingMethod"`
 }
 
+// Filters PoP locations by the cloud interconnect options they offer.
 type PopLocationCloudInterconnectFilterInput struct {
 	TaggingMethod *TaggingMethodFilterInput `json:"taggingMethod,omitempty"`
 }
 
+// Filter criteria for the popLocationList query.
 type PopLocationFilterInput struct {
 	Country             *CountryRefFilterInput                   `json:"country,omitempty"`
 	ID                  *IDFilterInput                           `json:"id,omitempty"`
@@ -11882,6 +12009,7 @@ type PopLocationMutations struct {
 	UpdateBgpProfile             *PopLocationUpdateBgpProfilePayload             `json:"updateBgpProfile,omitempty"`
 }
 
+// Result of the popLocationList query.
 type PopLocationPayload struct {
 	Items []*PopLocation `json:"items"`
 }
@@ -11903,6 +12031,7 @@ func (PopLocationRef) IsObjectRef()         {}
 func (this PopLocationRef) GetID() string   { return this.ID }
 func (this PopLocationRef) GetName() string { return this.Name }
 
+// Filters by PoP location reference.
 type PopLocationRefFilterInput struct {
 	Eq  *PopLocationRefInput   `json:"eq,omitempty"`
 	In  []*PopLocationRefInput `json:"in,omitempty"`
@@ -11923,6 +12052,7 @@ type PopLocationReleaseIPInput struct {
 	Type PopLocationAllocatedIPType `json:"type"`
 }
 
+// Result of the deprecated releaseIp mutation.
 type PopLocationReleaseIPPayload struct {
 	AllocatedIP *PopLocationAllocatedIP `json:"allocatedIp"`
 }
@@ -11933,10 +12063,12 @@ type PopLocationRemoveAllocatedIPInput struct {
 	Type PopLocationAllocatedIPType `json:"type"`
 }
 
+// Result of the removeAllocatedIp mutation.
 type PopLocationRemoveAllocatedIPPayload struct {
 	AllocatedIP *PopLocationAllocatedIP `json:"allocatedIp"`
 }
 
+// Result of the removeBgpProfile mutation.
 type PopLocationRemoveBgpProfilePayload struct {
 	BgpProfile *PopLocationBgpProfile `json:"bgpProfile,omitempty"`
 }
@@ -11956,10 +12088,12 @@ type PopLocationUpdateAllocatedIPDescriptionInput struct {
 	IP          string `json:"ip"`
 }
 
+// Result of the updateAllocatedIpDescription mutation.
 type PopLocationUpdateAllocatedIPDescriptionPayload struct {
 	AllocatedIP *PopLocationAllocatedIP `json:"allocatedIp"`
 }
 
+// Input for updating a BGP profile. Omitted fields keep their current values.
 type PopLocationUpdateBgpProfileInput struct {
 	Communities []*BgpCommunityInput `json:"communities,omitempty"`
 	Description *string              `json:"description,omitempty"`
@@ -11967,6 +12101,7 @@ type PopLocationUpdateBgpProfileInput struct {
 	Name        *string              `json:"name,omitempty"`
 }
 
+// Result of the updateBgpProfile mutation.
 type PopLocationUpdateBgpProfilePayload struct {
 	BgpProfile *PopLocationBgpProfile `json:"bgpProfile,omitempty"`
 }
@@ -12236,6 +12371,7 @@ type PostureCheckResultListFilterInput struct {
 	CategoryID          []*IDFilterInput                         `json:"categoryId,omitempty"`
 	CheckID             []*IDFilterInput                         `json:"checkId,omitempty"`
 	CheckType           []*AdvancedStringFilterInput             `json:"checkType,omitempty"`
+	CombinedStatus      []*PostureCombinedStatusFilterInput      `json:"combinedStatus,omitempty"`
 	ComplianceControl   []*AdvancedStringFilterInput             `json:"complianceControl,omitempty"`
 	ComplianceFramework []*AdvancedStringFilterInput             `json:"complianceFramework,omitempty"`
 	FindingName         []*AdvancedStringFilterInput             `json:"findingName,omitempty"`
@@ -12365,6 +12501,14 @@ type PostureCheckSummaryInput struct {
 // Response payload for the `checkSummary` query.
 type PostureCheckSummaryPayload struct {
 	Summary *PostureCheckSummary `json:"summary"`
+}
+
+// Comparison operators for filtering checks by combined status.
+type PostureCombinedStatusFilterInput struct {
+	Eq  *PostureCombinedStatus  `json:"eq,omitempty"`
+	In  []PostureCombinedStatus `json:"in,omitempty"`
+	Neq *PostureCombinedStatus  `json:"neq,omitempty"`
+	Nin []PostureCombinedStatus `json:"nin,omitempty"`
 }
 
 // A compliance control entry mapping a Posture Check to a specific control
@@ -13364,6 +13508,7 @@ type RecentConnection struct {
 	RemoteIPInfo  *IPInfo `json:"remoteIPInfo,omitempty"`
 }
 
+// Configuration supplied when working with remote port fwd add rule data.
 type RemotePortFwdAddRuleDataInput struct {
 	Description       string                        `json:"description"`
 	Enabled           bool                          `json:"enabled"`
@@ -13418,10 +13563,12 @@ func (this RemotePortFwdPolicy) GetSections() []*PolicySectionPayload {
 	return interfaceSlice
 }
 
+// Configuration supplied when working with remote port fwd policy.
 type RemotePortFwdPolicyInput struct {
 	Revision *PolicyRevisionInput `json:"revision,omitempty"`
 }
 
+// Selects the working policy revision targeted by Remote Port Forwarding policy mutations.
 type RemotePortFwdPolicyMutationInput struct {
 	Revision *PolicyMutationRevisionInput `json:"revision,omitempty"`
 }
@@ -13468,6 +13615,7 @@ type RemotePortFwdPolicyQueries struct {
 	Revisions *PolicyRevisionsPayload `json:"revisions,omitempty"`
 }
 
+// Configuration supplied when working with remote port fwd policy update.
 type RemotePortFwdPolicyUpdateInput struct {
 	State *PolicyToggleState `json:"state,omitempty"`
 }
@@ -13504,6 +13652,8 @@ type RemotePortFwdRemoveRuleInput struct {
 	ID string `json:"id"`
 }
 
+// A Remote Port Forwarding (RPF) rule.
+// It forwards inbound Internet traffic that arrives at a Cato-allocated IP address and port range to a host and port range on the internal network.
 type RemotePortFwdRule struct {
 	Description       string                       `json:"description"`
 	Enabled           bool                         `json:"enabled"`
@@ -13551,6 +13701,7 @@ func (this RemotePortFwdRuleMutationPayload) GetErrors() []*PolicyMutationError 
 func (this RemotePortFwdRuleMutationPayload) GetRule() IPolicyRulePayload     { return *this.Rule }
 func (this RemotePortFwdRuleMutationPayload) GetStatus() PolicyMutationStatus { return this.Status }
 
+// A remote port fwd rule together with its audit, access, and sub-policy context.
 type RemotePortFwdRulePayload struct {
 	Audit      *PolicyElementAudit           `json:"audit"`
 	Metadata   *PolicyElementMetadata        `json:"metadata,omitempty"`
@@ -13572,6 +13723,7 @@ func (this RemotePortFwdRulePayload) GetProperties() []PolicyElementPropertiesEn
 }
 func (this RemotePortFwdRulePayload) GetRule() IPolicyRule { return *this.Rule }
 
+// Configuration supplied when working with remote port fwd update rule data.
 type RemotePortFwdUpdateRuleDataInput struct {
 	Description       *string                             `json:"description,omitempty"`
 	Enabled           *bool                               `json:"enabled,omitempty"`
@@ -13586,6 +13738,7 @@ type RemotePortFwdUpdateRuleDataInput struct {
 	Tracking          *PolicyRuleTrackingAlertUpdateInput `json:"tracking,omitempty"`
 }
 
+// Configuration supplied when working with remote port fwd update rule.
 type RemotePortFwdUpdateRuleInput struct {
 	ID   string                            `json:"id"`
 	Rule *RemotePortFwdUpdateRuleDataInput `json:"rule"`
@@ -18042,6 +18195,7 @@ type TimeseriesKey struct {
 	MeasureFieldName string          `json:"measureFieldName"`
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Add Rule Data Input.
 type TLSInspectAddRuleDataInput struct {
 	Action                     TLSInspectAction                     `json:"action"`
 	Application                *TLSInspectApplicationInput          `json:"application"`
@@ -18057,6 +18211,7 @@ type TLSInspectAddRuleDataInput struct {
 	UntrustedCertificateAction TLSInspectUntrustedCertificateAction `json:"untrustedCertificateAction"`
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Add Rule Input.
 type TLSInspectAddRuleInput struct {
 	At   *PolicyRulePositionInput    `json:"at,omitempty"`
 	Rule *TLSInspectAddRuleDataInput `json:"rule"`
@@ -18074,6 +18229,7 @@ type TLSInspectApplication struct {
 	Domain             []string                   `json:"domain"`
 	Fqdn               []string                   `json:"fqdn"`
 	GlobalIPRange      []*GlobalIPRangeRef        `json:"globalIpRange"`
+	Group              []*GroupRef                `json:"group"`
 	IP                 []string                   `json:"ip"`
 	IPRange            []*IPAddressRange          `json:"ipRange"`
 	RemoteAsn          []scalars.Asn32            `json:"remoteAsn"`
@@ -18094,6 +18250,7 @@ type TLSInspectApplicationInput struct {
 	Domain             []string                       `json:"domain"`
 	Fqdn               []string                       `json:"fqdn"`
 	GlobalIPRange      []*GlobalIPRangeRefInput       `json:"globalIpRange"`
+	Group              []*GroupRefInput               `json:"group"`
 	IP                 []string                       `json:"ip"`
 	IPRange            []*IPAddressRangeInput         `json:"ipRange"`
 	RemoteAsn          []scalars.Asn32                `json:"remoteAsn"`
@@ -18114,6 +18271,7 @@ type TLSInspectApplicationUpdateInput struct {
 	Domain             []string                       `json:"domain,omitempty"`
 	Fqdn               []string                       `json:"fqdn,omitempty"`
 	GlobalIPRange      []*GlobalIPRangeRefInput       `json:"globalIpRange,omitempty"`
+	Group              []*GroupRefInput               `json:"group,omitempty"`
 	IP                 []string                       `json:"ip,omitempty"`
 	IPRange            []*IPAddressRangeInput         `json:"ipRange,omitempty"`
 	RemoteAsn          []scalars.Asn32                `json:"remoteAsn,omitempty"`
@@ -18128,11 +18286,13 @@ type TLSInspectConfig struct {
 	DefaultRuleUntrustedCertificateAction TLSInspectUntrustedCertificateAction `json:"defaultRuleUntrustedCertificateAction"`
 }
 
+// Input form of default rule settings for the TLS Inspection policy
 type TLSInspectConfigInput struct {
 	DefaultRuleAction                     TLSInspectAction                     `json:"defaultRuleAction"`
 	DefaultRuleUntrustedCertificateAction TLSInspectUntrustedCertificateAction `json:"defaultRuleUntrustedCertificateAction"`
 }
 
+// The ordered policy that determines which encrypted traffic Cato inspects or bypasses and how certificate errors are handled.
 type TLSInspectPolicy struct {
 	AdditionalAttributes *TLSInspectConfig        `json:"additionalAttributes,omitempty"`
 	Audit                *PolicyAudit             `json:"audit,omitempty"`
@@ -18167,14 +18327,17 @@ func (this TLSInspectPolicy) GetSections() []*PolicySectionPayload {
 	return interfaceSlice
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Policy Input.
 type TLSInspectPolicyInput struct {
 	Revision *PolicyRevisionInput `json:"revision,omitempty"`
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Policy Mutation Input.
 type TLSInspectPolicyMutationInput struct {
 	Revision *PolicyMutationRevisionInput `json:"revision,omitempty"`
 }
 
+// Result of a TLS Inspection policy change, including the resulting policy, status, and validation errors.
 type TLSInspectPolicyMutationPayload struct {
 	Errors []*PolicyMutationError `json:"errors"`
 	Policy *TLSInspectPolicy      `json:"policy,omitempty"`
@@ -18195,6 +18358,7 @@ func (this TLSInspectPolicyMutationPayload) GetErrors() []*PolicyMutationError {
 func (this TLSInspectPolicyMutationPayload) GetPolicy() IPolicy              { return *this.Policy }
 func (this TLSInspectPolicyMutationPayload) GetStatus() PolicyMutationStatus { return this.Status }
 
+// Mutation operations for changing rules, sections, revisions, and settings in the TLS Inspection policy.
 type TLSInspectPolicyMutations struct {
 	AddRule               *TLSInspectRuleMutationPayload   `json:"addRule"`
 	AddSection            *PolicySectionMutationPayload    `json:"addSection"`
@@ -18210,6 +18374,7 @@ type TLSInspectPolicyMutations struct {
 	UpdateSection         *PolicySectionMutationPayload    `json:"updateSection"`
 }
 
+// Query operations for reading the TLS Inspection policy and its revisions.
 type TLSInspectPolicyQueries struct {
 	Policy    *TLSInspectPolicy       `json:"policy"`
 	Revisions *PolicyRevisionsPayload `json:"revisions,omitempty"`
@@ -18226,15 +18391,18 @@ func (this TLSInspectPolicyRef) GetName() string { return this.Name }
 
 func (TLSInspectPolicyRef) IsPolicyRef() {}
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Policy Update Input.
 type TLSInspectPolicyUpdateInput struct {
 	AdditionalAttributes *TLSInspectConfigInput `json:"additionalAttributes,omitempty"`
 	State                *PolicyToggleState     `json:"state,omitempty"`
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Remove Rule Input.
 type TLSInspectRemoveRuleInput struct {
 	ID string `json:"id"`
 }
 
+// A TLS Inspection rule that selects traffic and applies inspection, bypass, certificate, TLS-version, and cipher settings.
 type TLSInspectRule struct {
 	Action                     TLSInspectAction                     `json:"action"`
 	Application                *TLSInspectApplication               `json:"application"`
@@ -18261,6 +18429,7 @@ func (this TLSInspectRule) GetIndex() int64                { return this.Index }
 func (this TLSInspectRule) GetName() string                { return this.Name }
 func (this TLSInspectRule) GetSection() *PolicySectionInfo { return this.Section }
 
+// Result of a TLS Inspection rule change, including the affected rule, revision context, status, and validation errors.
 type TLSInspectRuleMutationPayload struct {
 	Errors   []*PolicyMutationError `json:"errors"`
 	Revision *PolicyRevision        `json:"revision,omitempty"`
@@ -18282,6 +18451,7 @@ func (this TLSInspectRuleMutationPayload) GetErrors() []*PolicyMutationError {
 func (this TLSInspectRuleMutationPayload) GetRule() IPolicyRulePayload     { return *this.Rule }
 func (this TLSInspectRuleMutationPayload) GetStatus() PolicyMutationStatus { return this.Status }
 
+// A TLS Inspection rule together with its audit data, metadata, and system properties.
 type TLSInspectRulePayload struct {
 	Audit      *PolicyElementAudit           `json:"audit"`
 	Metadata   *PolicyElementMetadata        `json:"metadata,omitempty"`
@@ -18320,7 +18490,7 @@ type TLSInspectSource struct {
 	UsersGroup        []*UsersGroupRef        `json:"usersGroup"`
 }
 
-// Input of the settings for Source of an TLS inspection rule
+// Input form of returns the settings for Source of an TLS inspection rule
 type TLSInspectSourceInput struct {
 	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
 	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
@@ -18337,7 +18507,7 @@ type TLSInspectSourceInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
-// Input of the settings for Source of an TLS inspection rule
+// Input form of returns the settings for Source of an TLS inspection rule
 type TLSInspectSourceUpdateInput struct {
 	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
 	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
@@ -18354,6 +18524,7 @@ type TLSInspectSourceUpdateInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Update Rule Data Input.
 type TLSInspectUpdateRuleDataInput struct {
 	Action                     *TLSInspectAction                     `json:"action,omitempty"`
 	Application                *TLSInspectApplicationUpdateInput     `json:"application,omitempty"`
@@ -18369,6 +18540,7 @@ type TLSInspectUpdateRuleDataInput struct {
 	UntrustedCertificateAction *TLSInspectUntrustedCertificateAction `json:"untrustedCertificateAction,omitempty"`
 }
 
+// Input values used to identify or change TLS Inspection policy data for Tls Inspect Update Rule Input.
 type TLSInspectUpdateRuleInput struct {
 	ID   string                         `json:"id"`
 	Rule *TLSInspectUpdateRuleDataInput `json:"rule"`
@@ -19562,6 +19734,7 @@ type WanFirewallActionConfigUpdateInput struct {
 	UserNotification []*UserNotificationTemplateRefInput `json:"userNotification,omitempty"`
 }
 
+// Configuration supplied when working with wan firewall add rule data.
 type WanFirewallAddRuleDataInput struct {
 	Action                WanFirewallActionEnum            `json:"action"`
 	ActionConfig          *WanFirewallActionConfigInput    `json:"actionConfig"`
@@ -19591,17 +19764,20 @@ type WanFirewallAddRuleInput struct {
 	Rule *WanFirewallAddRuleDataInput `json:"rule"`
 }
 
+// Configuration supplied when working with wan firewall add sub policy data.
 type WanFirewallAddSubPolicyDataInput struct {
 	Description string `json:"description"`
 	Name        string `json:"name"`
 }
 
+// Configuration supplied when working with wan firewall add sub policy.
 type WanFirewallAddSubPolicyInput struct {
 	At     *PolicyRulePositionInput          `json:"at"`
 	Policy *WanFirewallAddSubPolicyDataInput `json:"policy,omitempty"`
 	Scope  *WanFirewallAddRuleDataInput      `json:"scope"`
 }
 
+// Result of a wan firewall add sub policy mutation, including its status, errors, and affected entity.
 type WanFirewallAddSubPolicyMutationPayload struct {
 	Errors []*PolicyMutationError `json:"errors"`
 	Policy *WanFirewallPolicy     `json:"policy,omitempty"`
@@ -19633,6 +19809,7 @@ type WanFirewallApplication struct {
 	Domain                 []string                     `json:"domain"`
 	Fqdn                   []string                     `json:"fqdn"`
 	GlobalIPRange          []*GlobalIPRangeRef          `json:"globalIpRange"`
+	Group                  []*GroupRef                  `json:"group"`
 	IP                     []string                     `json:"ip"`
 	IPRange                []*IPAddressRange            `json:"ipRange"`
 	SanctionedAppsCategory []*SanctionedAppsCategoryRef `json:"sanctionedAppsCategory"`
@@ -19648,6 +19825,7 @@ type WanFirewallApplicationInput struct {
 	Domain                 []string                          `json:"domain"`
 	Fqdn                   []string                          `json:"fqdn"`
 	GlobalIPRange          []*GlobalIPRangeRefInput          `json:"globalIpRange"`
+	Group                  []*GroupRefInput                  `json:"group"`
 	IP                     []string                          `json:"ip"`
 	IPRange                []*IPAddressRangeInput            `json:"ipRange"`
 	SanctionedAppsCategory []*SanctionedAppsCategoryRefInput `json:"sanctionedAppsCategory"`
@@ -19663,6 +19841,7 @@ type WanFirewallApplicationUpdateInput struct {
 	Domain                 []string                          `json:"domain,omitempty"`
 	Fqdn                   []string                          `json:"fqdn,omitempty"`
 	GlobalIPRange          []*GlobalIPRangeRefInput          `json:"globalIpRange,omitempty"`
+	Group                  []*GroupRefInput                  `json:"group,omitempty"`
 	IP                     []string                          `json:"ip,omitempty"`
 	IPRange                []*IPAddressRangeInput            `json:"ipRange,omitempty"`
 	SanctionedAppsCategory []*SanctionedAppsCategoryRefInput `json:"sanctionedAppsCategory,omitempty"`
@@ -19759,6 +19938,7 @@ func (this WanFirewallPolicy) GetSections() []*PolicySectionPayload {
 	return interfaceSlice
 }
 
+// Structured API data for wan firewall policy info.
 type WanFirewallPolicyInfo struct {
 	Audit       *PolicyAudit    `json:"audit"`
 	Description string          `json:"description"`
@@ -19776,22 +19956,26 @@ func (this WanFirewallPolicyInfo) GetID() string                   { return this
 func (this WanFirewallPolicyInfo) GetName() string                 { return this.Name }
 func (this WanFirewallPolicyInfo) GetPolicyLevel() PolicyLevelEnum { return this.PolicyLevel }
 
+// Configuration supplied when working with wan firewall policy.
 type WanFirewallPolicyInput struct {
 	Revision *PolicyRevisionInput `json:"revision,omitempty"`
 }
 
+// Configuration supplied when working with wan firewall policy list filter.
 type WanFirewallPolicyListFilterInput struct {
 	ID          []*IDFilterInput              `json:"id,omitempty"`
 	Name        []*StringFilterInput          `json:"name,omitempty"`
 	PolicyLevel []*PolicyLevelEnumFilterInput `json:"policyLevel,omitempty"`
 }
 
+// Configuration supplied when working with wan firewall policy list.
 type WanFirewallPolicyListInput struct {
 	Filter *WanFirewallPolicyListFilterInput `json:"filter,omitempty"`
 	Paging *PagingInput                      `json:"paging"`
 	Sort   *WanFirewallPolicyListSortInput   `json:"sort"`
 }
 
+// Page of wan firewall policy records and paging metadata.
 type WanFirewallPolicyListPayload struct {
 	Items  []*WanFirewallPolicyInfo `json:"items"`
 	Paging *PageInfo                `json:"paging"`
@@ -19810,11 +19994,13 @@ func (this WanFirewallPolicyListPayload) GetItems() []PolicyInfo {
 }
 func (this WanFirewallPolicyListPayload) GetPaging() *PageInfo { return this.Paging }
 
+// Configuration supplied when working with wan firewall policy list sort.
 type WanFirewallPolicyListSortInput struct {
 	Name        *SortOrderInput `json:"name,omitempty"`
 	PolicyLevel *SortOrderInput `json:"policyLevel,omitempty"`
 }
 
+// Selects the working policy revision targeted by WAN Firewall policy mutations.
 type WanFirewallPolicyMutationInput struct {
 	Revision *PolicyMutationRevisionInput `json:"revision,omitempty"`
 }
@@ -19865,6 +20051,7 @@ type WanFirewallPolicyQueries struct {
 	Revisions  *PolicyRevisionsPayload       `json:"revisions,omitempty"`
 }
 
+// Reference to an existing wan firewall policy in this account.
 type WanFirewallPolicyRef struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
@@ -19876,11 +20063,13 @@ func (this WanFirewallPolicyRef) GetName() string { return this.Name }
 
 func (WanFirewallPolicyRef) IsPolicyRef() {}
 
+// Reference used to select an existing wan firewall policy in account-specific configuration.
 type WanFirewallPolicyRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
 }
 
+// Configuration supplied when working with wan firewall policy update.
 type WanFirewallPolicyUpdateInput struct {
 	State *PolicyToggleState `json:"state,omitempty"`
 }
@@ -19890,10 +20079,12 @@ type WanFirewallRemoveRuleInput struct {
 	ID string `json:"id"`
 }
 
+// Configuration supplied when working with wan firewall remove sub policy.
 type WanFirewallRemoveSubPolicyInput struct {
 	Ref *WanFirewallPolicyRefInput `json:"ref"`
 }
 
+// Result of a wan firewall remove sub policy mutation, including its status, errors, and affected entity.
 type WanFirewallRemoveSubPolicyMutationPayload struct {
 	Errors []*PolicyMutationError `json:"errors"`
 	Policy *WanFirewallPolicy     `json:"policy,omitempty"`
@@ -19916,6 +20107,8 @@ func (this WanFirewallRemoveSubPolicyMutationPayload) GetStatus() PolicyMutation
 	return this.Status
 }
 
+// A WAN Firewall rule.
+// It controls access between resources on the Cato network.
 type WanFirewallRule struct {
 	Action                WanFirewallActionEnum       `json:"action"`
 	ActionConfig          *WanFirewallActionConfig    `json:"actionConfig"`
@@ -20098,6 +20291,7 @@ type WanFirewallSourceUpdateInput struct {
 	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
 }
 
+// Structured API data for wan firewall sub policy payload.
 type WanFirewallSubPolicyPayload struct {
 	Access     *EntityAccess          `json:"access"`
 	Policy     *WanFirewallPolicyInfo `json:"policy"`
@@ -20117,6 +20311,7 @@ func (this WanFirewallSubPolicyPayload) GetProperties() []SubPolicyProperty {
 	return interfaceSlice
 }
 
+// Configuration supplied when working with wan firewall update rule data.
 type WanFirewallUpdateRuleDataInput struct {
 	Action                *WanFirewallActionEnum              `json:"action,omitempty"`
 	ActionConfig          *WanFirewallActionConfigUpdateInput `json:"actionConfig,omitempty"`
@@ -20140,6 +20335,7 @@ type WanFirewallUpdateRuleDataInput struct {
 	Tracking              *PolicyTrackingUpdateInput          `json:"tracking,omitempty"`
 }
 
+// Configuration supplied when working with wan firewall update rule.
 type WanFirewallUpdateRuleInput struct {
 	ID   string                          `json:"id"`
 	Rule *WanFirewallUpdateRuleDataInput `json:"rule"`
@@ -27637,6 +27833,10 @@ const (
 	EventFieldNameAffectedEntities EventFieldName = "affected_entities"
 	//  The estimated risk level of the AI threat. CMA Name: Ai App Risk Level
 	EventFieldNameAiAppRiskLevel EventFieldName = "ai_app_risk_level"
+	//  A unique identifier for the AI Gateway API key associated with the event. CMA Name: AI Gateway Key ID
+	EventFieldNameAiGatewayKeyID EventFieldName = "ai_gateway_key_id"
+	//  The name of the AI Gateway API key associated with the event. CMA Name: AI Gateway Key Name
+	EventFieldNameAiGatewayKeyName EventFieldName = "ai_gateway_key_name"
 	//  AI Proxy rule name. CMA Name: AI Proxy Rule Name
 	EventFieldNameAiProxyRuleName EventFieldName = "ai_proxy_rule_name"
 	//  AI Findings reason text from the feed. CMA Name: AI Reason
@@ -27962,6 +28162,10 @@ const (
 	EventFieldNameGuestUser EventFieldName = "guest_user"
 	//  Identifies the agent environment or client generating the interaction. CMA Name: Harness
 	EventFieldNameHarness EventFieldName = "harness"
+	//  A unique identifier for the homegrown AI agent associated with the event. CMA Name: Homegrown Agent ID
+	EventFieldNameHomegrownAgentID EventFieldName = "homegrown_agent_id"
+	//  The name of the homegrown AI agent associated with the event. CMA Name: Homegrown Agent Name
+	EventFieldNameHomegrownAgentName EventFieldName = "homegrown_agent_name"
 	//  IP address of host related to event. CMA Name: Host IP
 	EventFieldNameHostIP EventFieldName = "host_ip"
 	//  MAC address of host related to event. CMA Name: Host MAC Address
@@ -28188,6 +28392,8 @@ const (
 	EventFieldNameSessionID EventFieldName = "session_id"
 	//  Severity defined for the rule. CMA Name: Severity
 	EventFieldNameSeverity EventFieldName = "severity"
+	//  The type of audience a file or item is shared with. CMA Name: Sharing Audience
+	EventFieldNameSharingAudience EventFieldName = "sharing_audience"
 	//  Sharing Options for the file (such as SharePoint). CMA Name: Sharing Scope
 	EventFieldNameSharingScope EventFieldName = "sharing_scope"
 	//  Sign In Types. CMA Name: Sign In Types
@@ -28266,6 +28472,10 @@ const (
 	// Possible values: Open, Pending Analysis, Pending more info, Closed, Reopened, Monitoring.
 	// CMA Name: Status
 	EventFieldNameStatus EventFieldName = "status"
+	//  Story entities on the source and destination sides, with their parent-child relations. Only available for native data integration created in the CMA and eventsFeed API. Not available in the events or eventsTimeSeries API.
+	EventFieldNameStoryEntities EventFieldName = "story_entities"
+	//  Links between source and destination story entities. Only available for native data integration created in the CMA and eventsFeed API. Not available in the events or eventsTimeSeries API.
+	EventFieldNameStoryEntityLinks EventFieldName = "story_entity_links"
 	//  Story Id. CMA Name: Story ID
 	EventFieldNameStoryID EventFieldName = "story_id"
 	//  Name of subnet as defined in Cato Management Application. CMA Name: Subnet Name
@@ -28457,6 +28667,8 @@ var AllEventFieldName = []EventFieldName{
 	EventFieldNameAdminID,
 	EventFieldNameAffectedEntities,
 	EventFieldNameAiAppRiskLevel,
+	EventFieldNameAiGatewayKeyID,
+	EventFieldNameAiGatewayKeyName,
 	EventFieldNameAiProxyRuleName,
 	EventFieldNameAiReason,
 	EventFieldNameAlertID,
@@ -28616,6 +28828,8 @@ var AllEventFieldName = []EventFieldName{
 	EventFieldNameGuardType,
 	EventFieldNameGuestUser,
 	EventFieldNameHarness,
+	EventFieldNameHomegrownAgentID,
+	EventFieldNameHomegrownAgentName,
 	EventFieldNameHostIP,
 	EventFieldNameHostMac,
 	EventFieldNameHTTPRequestMethod,
@@ -28729,6 +28943,7 @@ var AllEventFieldName = []EventFieldName{
 	EventFieldNameServiceName,
 	EventFieldNameSessionID,
 	EventFieldNameSeverity,
+	EventFieldNameSharingAudience,
 	EventFieldNameSharingScope,
 	EventFieldNameSignInEventTypes,
 	EventFieldNameSignalSource,
@@ -28767,6 +28982,8 @@ var AllEventFieldName = []EventFieldName{
 	EventFieldNameSrcSiteName,
 	EventFieldNameStaticHost,
 	EventFieldNameStatus,
+	EventFieldNameStoryEntities,
+	EventFieldNameStoryEntityLinks,
 	EventFieldNameStoryID,
 	EventFieldNameSubnetName,
 	EventFieldNameSubscriptionName,
@@ -28856,7 +29073,7 @@ var AllEventFieldName = []EventFieldName{
 
 func (e EventFieldName) IsValid() bool {
 	switch e {
-	case EventFieldNameIspName, EventFieldNameAccessMethod, EventFieldNameAccessPointID, EventFieldNameAccessPointName, EventFieldNameAccountID, EventFieldNameAction, EventFieldNameActionsTaken, EventFieldNameActiveAuthBrowser, EventFieldNameActivityResourceID, EventFieldNameActorType, EventFieldNameAdName, EventFieldNameAdminID, EventFieldNameAffectedEntities, EventFieldNameAiAppRiskLevel, EventFieldNameAiProxyRuleName, EventFieldNameAiReason, EventFieldNameAlertID, EventFieldNameAlertName, EventFieldNameAlerts, EventFieldNameAlwaysOnConfiguration, EventFieldNameAnalystVerdict, EventFieldNameAntiTamperBypassDurationSec, EventFieldNameAntiTamperBypassMethod, EventFieldNameAntiTamperBypassResult, EventFieldNameAPIKeyID, EventFieldNameAPIName, EventFieldNameAPIType, EventFieldNameAppActivity, EventFieldNameAppActivityCategory, EventFieldNameAppActivityType, EventFieldNameAppStack, EventFieldNameApplicationID, EventFieldNameApplicationName, EventFieldNameApplicationRisk, EventFieldNameApplicationType, EventFieldNameAtpFeedReasons, EventFieldNameAuditID, EventFieldNameAuthBrowserFallbackReason, EventFieldNameAuthMethod, EventFieldNameAuthenticationType, EventFieldNameBaselineAverage, EventFieldNameBaselineStd, EventFieldNameBgpCatoAsn, EventFieldNameBgpCatoIP, EventFieldNameBgpErrorCode, EventFieldNameBgpPeerAsn, EventFieldNameBgpPeerIP, EventFieldNameBgpPeerName, EventFieldNameBgpRouteCidr, EventFieldNameBgpSuberrorCode, EventFieldNameBrowserType, EventFieldNameBrowserVersion, EventFieldNameBypassDurationSec, EventFieldNameBypassMethod, EventFieldNameBypassReason, EventFieldNameCategories, EventFieldNameCatoApp, EventFieldNameChanges, EventFieldNameClassification, EventFieldNameClientCertExpires, EventFieldNameClientCertName, EventFieldNameClientClass, EventFieldNameClientConnectionMode, EventFieldNameClientIP, EventFieldNameClientKeyExchangeAlgorithm, EventFieldNameClientVersion, EventFieldNameCollaboratorName, EventFieldNameCollaboratorOrigin, EventFieldNameCollaboratorTenant, EventFieldNameCollaborators, EventFieldNameConfidenceLevel, EventFieldNameConfiguredAuthBrowser, EventFieldNameConfiguredHostName, EventFieldNameCongestionAlgorithm, EventFieldNameConnectOnBoot, EventFieldNameConnectionOrigin, EventFieldNameConnectorID, EventFieldNameConnectorName, EventFieldNameConnectorStatus, EventFieldNameConnectorType, EventFieldNameContainerName, EventFieldNameCorrelationID, EventFieldNameCPUCoreID, EventFieldNameCreatedAt, EventFieldNameCriticality, EventFieldNameCustomCategoryID, EventFieldNameCustomCategoryName, EventFieldNameDataCategories, EventFieldNameDataClassifiers, EventFieldNameDepartment, EventFieldNameDestCountry, EventFieldNameDestCountryCode, EventFieldNameDestDomain, EventFieldNameDestEndpointType, EventFieldNameDestGroupID, EventFieldNameDestGroupName, EventFieldNameDestIP, EventFieldNameDestIsSiteOrVpn, EventFieldNameDestPid, EventFieldNameDestPort, EventFieldNameDestProcessCmdline, EventFieldNameDestProcessParentPath, EventFieldNameDestProcessParentPid, EventFieldNameDestProcessPath, EventFieldNameDestSiteID, EventFieldNameDestSiteName, EventFieldNameDetectionName, EventFieldNameDetectionStage, EventFieldNameDetectors, EventFieldNameDeviceCategories, EventFieldNameDeviceCertificate, EventFieldNameDeviceComplianceState, EventFieldNameDeviceCrowdstrikeRiskScoreLabel, EventFieldNameDeviceID, EventFieldNameDeviceManufacturer, EventFieldNameDeviceModel, EventFieldNameDeviceName, EventFieldNameDeviceOsType, EventFieldNameDevicePostureProfile, EventFieldNameDeviceType, EventFieldNameDirectoryHostName, EventFieldNameDirectoryIP, EventFieldNameDirectorySyncResult, EventFieldNameDirectorySyncType, EventFieldNameDisinfectResult, EventFieldNameDisplayName, EventFieldNameDlpFailMode, EventFieldNameDlpProfiles, EventFieldNameDlpScanTypes, EventFieldNameDNSAnswer, EventFieldNameDNSProtectionCategory, EventFieldNameDNSQuery, EventFieldNameDNSRecordType, EventFieldNameDNSReplyCode, EventFieldNameDomainName, EventFieldNameDurationMs, EventFieldNameDynamicControlIds, EventFieldNameDynamicControlNames, EventFieldNameDynamicControlScope, EventFieldNameDynamicControlThreatCategories, EventFieldNameEgressPopName, EventFieldNameEgressSiteName, EventFieldNameEmailSubject, EventFieldNameEndpointID, EventFieldNameEngagementOutcomeAction, EventFieldNameEngineType, EventFieldNameEppEngineType, EventFieldNameEppProfile, EventFieldNameEventCount, EventFieldNameEventID, EventFieldNameEventMessage, EventFieldNameEventSubType, EventFieldNameEventType, EventFieldNameEvidence, EventFieldNameFailureReason, EventFieldNameFileHash, EventFieldNameFileName, EventFieldNameFileOperation, EventFieldNameFilePath, EventFieldNameFileSize, EventFieldNameFileTopic, EventFieldNameFileTopicCategory, EventFieldNameFileType, EventFieldNameFinalObjectStatus, EventFieldNameFlowID, EventFieldNameFlows, EventFieldNameFlowsCardinality, EventFieldNameFullPathURL, EventFieldNameGuardID, EventFieldNameGuardName, EventFieldNameGuardType, EventFieldNameGuestUser, EventFieldNameHarness, EventFieldNameHostIP, EventFieldNameHostMac, EventFieldNameHTTPRequestMethod, EventFieldNameHTTPResponseCode, EventFieldNameIncidentAggregation, EventFieldNameIncidentID, EventFieldNameIndication, EventFieldNameIndicator, EventFieldNameInitialObjectStatus, EventFieldNameInitiatedBy, EventFieldNameInspectionMode, EventFieldNameInteractionID, EventFieldNameInteractionIntent, EventFieldNameInteractionSubTopic, EventFieldNameInteractionTopic, EventFieldNameInternalID, EventFieldNameInvestigationTimeWindow, EventFieldNameInvocationID, EventFieldNameIPProtocol, EventFieldNameIsAcknowledged, EventFieldNameIsAdmin, EventFieldNameIsAdminActivity, EventFieldNameIsCloudApp, EventFieldNameIsCompliant, EventFieldNameIsEncrypted, EventFieldNameIsManaged, EventFieldNameIsMuted, EventFieldNameIsPublic, EventFieldNameIsSanctionedApp, EventFieldNameIsSinkhole, EventFieldNameJobTitle, EventFieldNameKeyName, EventFieldNameLabels, EventFieldNameLastModifiedAt, EventFieldNameLastSeenAt, EventFieldNameLastTurnRole, EventFieldNameLinkHealthIsCongested, EventFieldNameLinkHealthJitter, EventFieldNameLinkHealthLatency, EventFieldNameLinkHealthPktLoss, EventFieldNameLinkType, EventFieldNameLocalIP, EventFieldNameLoggedInUser, EventFieldNameLoginType, EventFieldNameMachineReadablePosture, EventFieldNameMatchedCount, EventFieldNameMatchedCounts, EventFieldNameMatchedDataTypes, EventFieldNameMd5, EventFieldNameMessageID, EventFieldNameMetric, EventFieldNameMetricUnits, EventFieldNameMetricValue, EventFieldNameMitreAttackSubtechniques, EventFieldNameMitreAttackTactics, EventFieldNameMitreAttackTechniques, EventFieldNameNatError, EventFieldNameNetworkAccess, EventFieldNameNetworkRule, EventFieldNameNotificationAPIError, EventFieldNameNotificationDescription, EventFieldNameObjectID, EventFieldNameObjectModule, EventFieldNameObjectName, EventFieldNameObjectType, EventFieldNameOfficeMode, EventFieldNameOsType, EventFieldNameOsVersion, EventFieldNameOutOfBandAccess, EventFieldNameOutpostEnvironmentName, EventFieldNameOwner, EventFieldNamePacFile, EventFieldNameParentConnectorName, EventFieldNamePopName, EventFieldNamePrecedence, EventFieldNameProcessesCount, EventFieldNameProducer, EventFieldNameProjects, EventFieldNamePromptAction, EventFieldNameProtocolVersion, EventFieldNameProviderName, EventFieldNameProxyErrorCode, EventFieldNamePublicIP, EventFieldNameQosPriority, EventFieldNameQosReportedTime, EventFieldNameQuarantineFolderPath, EventFieldNameQuarantineUUID, EventFieldNameRawData, EventFieldNameRbiProfile, EventFieldNameRecommendedActions, EventFieldNameReferenceURL, EventFieldNameRefererURL, EventFieldNameRegionName, EventFieldNameRegistrationCode, EventFieldNameRelatedChecks, EventFieldNameRequestSize, EventFieldNameResourceID, EventFieldNameResourceName, EventFieldNameResourceType, EventFieldNameResponseSize, EventFieldNameRetentionLabel, EventFieldNameRiskLevel, EventFieldNameRole, EventFieldNameRuleExpirationTime, EventFieldNameRuleID, EventFieldNameRuleName, EventFieldNameSecondarySocketSerial, EventFieldNameSensitivityDisplayName, EventFieldNameServerIP, EventFieldNameServerKeyExchangeAlgorithm, EventFieldNameServiceName, EventFieldNameSessionID, EventFieldNameSeverity, EventFieldNameSharingScope, EventFieldNameSignInEventTypes, EventFieldNameSignalSource, EventFieldNameSignatureID, EventFieldNameSiteWebProxyID, EventFieldNameSiteWebProxyName, EventFieldNameSiteWebProxyRuleAction, EventFieldNameSiteWebProxyRuleID, EventFieldNameSiteWebProxyRuleName, EventFieldNameSocketDescription, EventFieldNameSocketInterface, EventFieldNameSocketInterfaceID, EventFieldNameSocketMacAddress, EventFieldNameSocketNewVersion, EventFieldNameSocketOldVersion, EventFieldNameSocketReset, EventFieldNameSocketRole, EventFieldNameSocketSerial, EventFieldNameSocketVersion, EventFieldNameSplitTunnelConfiguration, EventFieldNameSrcCity, EventFieldNameSrcCountry, EventFieldNameSrcCountryCode, EventFieldNameSrcEndpointType, EventFieldNameSrcIP, EventFieldNameSrcIsSiteOrVpn, EventFieldNameSrcIspIP, EventFieldNameSrcPid, EventFieldNameSrcPort, EventFieldNameSrcProcessCmdline, EventFieldNameSrcProcessParentPath, EventFieldNameSrcProcessParentPid, EventFieldNameSrcProcessPath, EventFieldNameSrcSiteConnectionType, EventFieldNameSrcSiteID, EventFieldNameSrcSiteName, EventFieldNameStaticHost, EventFieldNameStatus, EventFieldNameStoryID, EventFieldNameSubnetName, EventFieldNameSubscriptionName, EventFieldNameTargetsCardinality, EventFieldNameTCPAcceleration, EventFieldNameTenantID, EventFieldNameTenantName, EventFieldNameTenantRestrictionRuleName, EventFieldNameThreatConfidence, EventFieldNameThreatName, EventFieldNameThreatReference, EventFieldNameThreatScore, EventFieldNameThreatType, EventFieldNameThreatVerdict, EventFieldNameTicket, EventFieldNameTime, EventFieldNameTimeStr, EventFieldNameTitle, EventFieldNameTLSCertificateError, EventFieldNameTLSErrorDescription, EventFieldNameTLSErrorType, EventFieldNameTLSInspection, EventFieldNameTLSRuleName, EventFieldNameTLSVersion, EventFieldNameTotalTokens, EventFieldNameTrafficDirection, EventFieldNameTransactionSize, EventFieldNameTranslatedClientIP, EventFieldNameTranslatedServerIP, EventFieldNameTrigger, EventFieldNameTrustType, EventFieldNameTrustedNetworks, EventFieldNameTunnelIPProtocol, EventFieldNameTunnelProtocol, EventFieldNameUpgradeEndTime, EventFieldNameUpgradeInitiatedBy, EventFieldNameUpgradeStartTime, EventFieldNameURL, EventFieldNameUserAgent, EventFieldNameUserAwarenessMethod, EventFieldNameUserID, EventFieldNameUserJustification, EventFieldNameUserName, EventFieldNameUserOrigin, EventFieldNameUserReferenceID, EventFieldNameUserRiskLevel, EventFieldNameUserStatus, EventFieldNameVendor, EventFieldNameVendorActorAppID, EventFieldNameVendorActorAppName, EventFieldNameVendorActorType, EventFieldNameVendorCollaboratorID, EventFieldNameVendorDeviceID, EventFieldNameVendorDeviceName, EventFieldNameVendorEventID, EventFieldNameVendorLocation, EventFieldNameVendorOrgID, EventFieldNameVendorPolicyDescription, EventFieldNameVendorPolicyID, EventFieldNameVendorPolicyName, EventFieldNameVendorSiteID, EventFieldNameVendorStartTime, EventFieldNameVendorUserID, EventFieldNameVendorVersion, EventFieldNameVerdictAuthor, EventFieldNameVerdictElaboration, EventFieldNameVisibleDeviceID, EventFieldNameVpnLanAccess, EventFieldNameVpnUserEmail, EventFieldNameWifiAuthenticationType, EventFieldNameWifiBssid, EventFieldNameWifiChannel, EventFieldNameWifiDescription, EventFieldNameWifiEventReasonCode, EventFieldNameWifiEventType, EventFieldNameWifiEventTypeCode, EventFieldNameWifiEventVendorName, EventFieldNameWifiProtocol, EventFieldNameWifiRadioBand, EventFieldNameWifiSecurity, EventFieldNameWifiSignalStrength, EventFieldNameWifiSsid, EventFieldNameWifiTimeSinceAssocMs, EventFieldNameWindowsDomainName, EventFieldNameXff:
+	case EventFieldNameIspName, EventFieldNameAccessMethod, EventFieldNameAccessPointID, EventFieldNameAccessPointName, EventFieldNameAccountID, EventFieldNameAction, EventFieldNameActionsTaken, EventFieldNameActiveAuthBrowser, EventFieldNameActivityResourceID, EventFieldNameActorType, EventFieldNameAdName, EventFieldNameAdminID, EventFieldNameAffectedEntities, EventFieldNameAiAppRiskLevel, EventFieldNameAiGatewayKeyID, EventFieldNameAiGatewayKeyName, EventFieldNameAiProxyRuleName, EventFieldNameAiReason, EventFieldNameAlertID, EventFieldNameAlertName, EventFieldNameAlerts, EventFieldNameAlwaysOnConfiguration, EventFieldNameAnalystVerdict, EventFieldNameAntiTamperBypassDurationSec, EventFieldNameAntiTamperBypassMethod, EventFieldNameAntiTamperBypassResult, EventFieldNameAPIKeyID, EventFieldNameAPIName, EventFieldNameAPIType, EventFieldNameAppActivity, EventFieldNameAppActivityCategory, EventFieldNameAppActivityType, EventFieldNameAppStack, EventFieldNameApplicationID, EventFieldNameApplicationName, EventFieldNameApplicationRisk, EventFieldNameApplicationType, EventFieldNameAtpFeedReasons, EventFieldNameAuditID, EventFieldNameAuthBrowserFallbackReason, EventFieldNameAuthMethod, EventFieldNameAuthenticationType, EventFieldNameBaselineAverage, EventFieldNameBaselineStd, EventFieldNameBgpCatoAsn, EventFieldNameBgpCatoIP, EventFieldNameBgpErrorCode, EventFieldNameBgpPeerAsn, EventFieldNameBgpPeerIP, EventFieldNameBgpPeerName, EventFieldNameBgpRouteCidr, EventFieldNameBgpSuberrorCode, EventFieldNameBrowserType, EventFieldNameBrowserVersion, EventFieldNameBypassDurationSec, EventFieldNameBypassMethod, EventFieldNameBypassReason, EventFieldNameCategories, EventFieldNameCatoApp, EventFieldNameChanges, EventFieldNameClassification, EventFieldNameClientCertExpires, EventFieldNameClientCertName, EventFieldNameClientClass, EventFieldNameClientConnectionMode, EventFieldNameClientIP, EventFieldNameClientKeyExchangeAlgorithm, EventFieldNameClientVersion, EventFieldNameCollaboratorName, EventFieldNameCollaboratorOrigin, EventFieldNameCollaboratorTenant, EventFieldNameCollaborators, EventFieldNameConfidenceLevel, EventFieldNameConfiguredAuthBrowser, EventFieldNameConfiguredHostName, EventFieldNameCongestionAlgorithm, EventFieldNameConnectOnBoot, EventFieldNameConnectionOrigin, EventFieldNameConnectorID, EventFieldNameConnectorName, EventFieldNameConnectorStatus, EventFieldNameConnectorType, EventFieldNameContainerName, EventFieldNameCorrelationID, EventFieldNameCPUCoreID, EventFieldNameCreatedAt, EventFieldNameCriticality, EventFieldNameCustomCategoryID, EventFieldNameCustomCategoryName, EventFieldNameDataCategories, EventFieldNameDataClassifiers, EventFieldNameDepartment, EventFieldNameDestCountry, EventFieldNameDestCountryCode, EventFieldNameDestDomain, EventFieldNameDestEndpointType, EventFieldNameDestGroupID, EventFieldNameDestGroupName, EventFieldNameDestIP, EventFieldNameDestIsSiteOrVpn, EventFieldNameDestPid, EventFieldNameDestPort, EventFieldNameDestProcessCmdline, EventFieldNameDestProcessParentPath, EventFieldNameDestProcessParentPid, EventFieldNameDestProcessPath, EventFieldNameDestSiteID, EventFieldNameDestSiteName, EventFieldNameDetectionName, EventFieldNameDetectionStage, EventFieldNameDetectors, EventFieldNameDeviceCategories, EventFieldNameDeviceCertificate, EventFieldNameDeviceComplianceState, EventFieldNameDeviceCrowdstrikeRiskScoreLabel, EventFieldNameDeviceID, EventFieldNameDeviceManufacturer, EventFieldNameDeviceModel, EventFieldNameDeviceName, EventFieldNameDeviceOsType, EventFieldNameDevicePostureProfile, EventFieldNameDeviceType, EventFieldNameDirectoryHostName, EventFieldNameDirectoryIP, EventFieldNameDirectorySyncResult, EventFieldNameDirectorySyncType, EventFieldNameDisinfectResult, EventFieldNameDisplayName, EventFieldNameDlpFailMode, EventFieldNameDlpProfiles, EventFieldNameDlpScanTypes, EventFieldNameDNSAnswer, EventFieldNameDNSProtectionCategory, EventFieldNameDNSQuery, EventFieldNameDNSRecordType, EventFieldNameDNSReplyCode, EventFieldNameDomainName, EventFieldNameDurationMs, EventFieldNameDynamicControlIds, EventFieldNameDynamicControlNames, EventFieldNameDynamicControlScope, EventFieldNameDynamicControlThreatCategories, EventFieldNameEgressPopName, EventFieldNameEgressSiteName, EventFieldNameEmailSubject, EventFieldNameEndpointID, EventFieldNameEngagementOutcomeAction, EventFieldNameEngineType, EventFieldNameEppEngineType, EventFieldNameEppProfile, EventFieldNameEventCount, EventFieldNameEventID, EventFieldNameEventMessage, EventFieldNameEventSubType, EventFieldNameEventType, EventFieldNameEvidence, EventFieldNameFailureReason, EventFieldNameFileHash, EventFieldNameFileName, EventFieldNameFileOperation, EventFieldNameFilePath, EventFieldNameFileSize, EventFieldNameFileTopic, EventFieldNameFileTopicCategory, EventFieldNameFileType, EventFieldNameFinalObjectStatus, EventFieldNameFlowID, EventFieldNameFlows, EventFieldNameFlowsCardinality, EventFieldNameFullPathURL, EventFieldNameGuardID, EventFieldNameGuardName, EventFieldNameGuardType, EventFieldNameGuestUser, EventFieldNameHarness, EventFieldNameHomegrownAgentID, EventFieldNameHomegrownAgentName, EventFieldNameHostIP, EventFieldNameHostMac, EventFieldNameHTTPRequestMethod, EventFieldNameHTTPResponseCode, EventFieldNameIncidentAggregation, EventFieldNameIncidentID, EventFieldNameIndication, EventFieldNameIndicator, EventFieldNameInitialObjectStatus, EventFieldNameInitiatedBy, EventFieldNameInspectionMode, EventFieldNameInteractionID, EventFieldNameInteractionIntent, EventFieldNameInteractionSubTopic, EventFieldNameInteractionTopic, EventFieldNameInternalID, EventFieldNameInvestigationTimeWindow, EventFieldNameInvocationID, EventFieldNameIPProtocol, EventFieldNameIsAcknowledged, EventFieldNameIsAdmin, EventFieldNameIsAdminActivity, EventFieldNameIsCloudApp, EventFieldNameIsCompliant, EventFieldNameIsEncrypted, EventFieldNameIsManaged, EventFieldNameIsMuted, EventFieldNameIsPublic, EventFieldNameIsSanctionedApp, EventFieldNameIsSinkhole, EventFieldNameJobTitle, EventFieldNameKeyName, EventFieldNameLabels, EventFieldNameLastModifiedAt, EventFieldNameLastSeenAt, EventFieldNameLastTurnRole, EventFieldNameLinkHealthIsCongested, EventFieldNameLinkHealthJitter, EventFieldNameLinkHealthLatency, EventFieldNameLinkHealthPktLoss, EventFieldNameLinkType, EventFieldNameLocalIP, EventFieldNameLoggedInUser, EventFieldNameLoginType, EventFieldNameMachineReadablePosture, EventFieldNameMatchedCount, EventFieldNameMatchedCounts, EventFieldNameMatchedDataTypes, EventFieldNameMd5, EventFieldNameMessageID, EventFieldNameMetric, EventFieldNameMetricUnits, EventFieldNameMetricValue, EventFieldNameMitreAttackSubtechniques, EventFieldNameMitreAttackTactics, EventFieldNameMitreAttackTechniques, EventFieldNameNatError, EventFieldNameNetworkAccess, EventFieldNameNetworkRule, EventFieldNameNotificationAPIError, EventFieldNameNotificationDescription, EventFieldNameObjectID, EventFieldNameObjectModule, EventFieldNameObjectName, EventFieldNameObjectType, EventFieldNameOfficeMode, EventFieldNameOsType, EventFieldNameOsVersion, EventFieldNameOutOfBandAccess, EventFieldNameOutpostEnvironmentName, EventFieldNameOwner, EventFieldNamePacFile, EventFieldNameParentConnectorName, EventFieldNamePopName, EventFieldNamePrecedence, EventFieldNameProcessesCount, EventFieldNameProducer, EventFieldNameProjects, EventFieldNamePromptAction, EventFieldNameProtocolVersion, EventFieldNameProviderName, EventFieldNameProxyErrorCode, EventFieldNamePublicIP, EventFieldNameQosPriority, EventFieldNameQosReportedTime, EventFieldNameQuarantineFolderPath, EventFieldNameQuarantineUUID, EventFieldNameRawData, EventFieldNameRbiProfile, EventFieldNameRecommendedActions, EventFieldNameReferenceURL, EventFieldNameRefererURL, EventFieldNameRegionName, EventFieldNameRegistrationCode, EventFieldNameRelatedChecks, EventFieldNameRequestSize, EventFieldNameResourceID, EventFieldNameResourceName, EventFieldNameResourceType, EventFieldNameResponseSize, EventFieldNameRetentionLabel, EventFieldNameRiskLevel, EventFieldNameRole, EventFieldNameRuleExpirationTime, EventFieldNameRuleID, EventFieldNameRuleName, EventFieldNameSecondarySocketSerial, EventFieldNameSensitivityDisplayName, EventFieldNameServerIP, EventFieldNameServerKeyExchangeAlgorithm, EventFieldNameServiceName, EventFieldNameSessionID, EventFieldNameSeverity, EventFieldNameSharingAudience, EventFieldNameSharingScope, EventFieldNameSignInEventTypes, EventFieldNameSignalSource, EventFieldNameSignatureID, EventFieldNameSiteWebProxyID, EventFieldNameSiteWebProxyName, EventFieldNameSiteWebProxyRuleAction, EventFieldNameSiteWebProxyRuleID, EventFieldNameSiteWebProxyRuleName, EventFieldNameSocketDescription, EventFieldNameSocketInterface, EventFieldNameSocketInterfaceID, EventFieldNameSocketMacAddress, EventFieldNameSocketNewVersion, EventFieldNameSocketOldVersion, EventFieldNameSocketReset, EventFieldNameSocketRole, EventFieldNameSocketSerial, EventFieldNameSocketVersion, EventFieldNameSplitTunnelConfiguration, EventFieldNameSrcCity, EventFieldNameSrcCountry, EventFieldNameSrcCountryCode, EventFieldNameSrcEndpointType, EventFieldNameSrcIP, EventFieldNameSrcIsSiteOrVpn, EventFieldNameSrcIspIP, EventFieldNameSrcPid, EventFieldNameSrcPort, EventFieldNameSrcProcessCmdline, EventFieldNameSrcProcessParentPath, EventFieldNameSrcProcessParentPid, EventFieldNameSrcProcessPath, EventFieldNameSrcSiteConnectionType, EventFieldNameSrcSiteID, EventFieldNameSrcSiteName, EventFieldNameStaticHost, EventFieldNameStatus, EventFieldNameStoryEntities, EventFieldNameStoryEntityLinks, EventFieldNameStoryID, EventFieldNameSubnetName, EventFieldNameSubscriptionName, EventFieldNameTargetsCardinality, EventFieldNameTCPAcceleration, EventFieldNameTenantID, EventFieldNameTenantName, EventFieldNameTenantRestrictionRuleName, EventFieldNameThreatConfidence, EventFieldNameThreatName, EventFieldNameThreatReference, EventFieldNameThreatScore, EventFieldNameThreatType, EventFieldNameThreatVerdict, EventFieldNameTicket, EventFieldNameTime, EventFieldNameTimeStr, EventFieldNameTitle, EventFieldNameTLSCertificateError, EventFieldNameTLSErrorDescription, EventFieldNameTLSErrorType, EventFieldNameTLSInspection, EventFieldNameTLSRuleName, EventFieldNameTLSVersion, EventFieldNameTotalTokens, EventFieldNameTrafficDirection, EventFieldNameTransactionSize, EventFieldNameTranslatedClientIP, EventFieldNameTranslatedServerIP, EventFieldNameTrigger, EventFieldNameTrustType, EventFieldNameTrustedNetworks, EventFieldNameTunnelIPProtocol, EventFieldNameTunnelProtocol, EventFieldNameUpgradeEndTime, EventFieldNameUpgradeInitiatedBy, EventFieldNameUpgradeStartTime, EventFieldNameURL, EventFieldNameUserAgent, EventFieldNameUserAwarenessMethod, EventFieldNameUserID, EventFieldNameUserJustification, EventFieldNameUserName, EventFieldNameUserOrigin, EventFieldNameUserReferenceID, EventFieldNameUserRiskLevel, EventFieldNameUserStatus, EventFieldNameVendor, EventFieldNameVendorActorAppID, EventFieldNameVendorActorAppName, EventFieldNameVendorActorType, EventFieldNameVendorCollaboratorID, EventFieldNameVendorDeviceID, EventFieldNameVendorDeviceName, EventFieldNameVendorEventID, EventFieldNameVendorLocation, EventFieldNameVendorOrgID, EventFieldNameVendorPolicyDescription, EventFieldNameVendorPolicyID, EventFieldNameVendorPolicyName, EventFieldNameVendorSiteID, EventFieldNameVendorStartTime, EventFieldNameVendorUserID, EventFieldNameVendorVersion, EventFieldNameVerdictAuthor, EventFieldNameVerdictElaboration, EventFieldNameVisibleDeviceID, EventFieldNameVpnLanAccess, EventFieldNameVpnUserEmail, EventFieldNameWifiAuthenticationType, EventFieldNameWifiBssid, EventFieldNameWifiChannel, EventFieldNameWifiDescription, EventFieldNameWifiEventReasonCode, EventFieldNameWifiEventType, EventFieldNameWifiEventTypeCode, EventFieldNameWifiEventVendorName, EventFieldNameWifiProtocol, EventFieldNameWifiRadioBand, EventFieldNameWifiSecurity, EventFieldNameWifiSignalStrength, EventFieldNameWifiSsid, EventFieldNameWifiTimeSinceAssocMs, EventFieldNameWindowsDomainName, EventFieldNameXff:
 		return true
 	}
 	return false
@@ -29230,22 +29447,34 @@ func (e GraphType) MarshalJSON() ([]byte, error) {
 type GroupMemberRefType string
 
 const (
-	GroupMemberRefTypeDevice            GroupMemberRefType = "DEVICE"
-	GroupMemberRefTypeFloatingSubnet    GroupMemberRefType = "FLOATING_SUBNET"
-	GroupMemberRefTypeGlobalIPRange     GroupMemberRefType = "GLOBAL_IP_RANGE"
-	GroupMemberRefTypeHost              GroupMemberRefType = "HOST"
-	GroupMemberRefTypeNetworkInterface  GroupMemberRefType = "NETWORK_INTERFACE"
-	GroupMemberRefTypeSite              GroupMemberRefType = "SITE"
-	GroupMemberRefTypeSiteNetworkSubnet GroupMemberRefType = "SITE_NETWORK_SUBNET"
-	GroupMemberRefTypeVlan              GroupMemberRefType = "VLAN"
+	GroupMemberRefTypeApplication         GroupMemberRefType = "APPLICATION"
+	GroupMemberRefTypeApplicationCategory GroupMemberRefType = "APPLICATION_CATEGORY"
+	GroupMemberRefTypeCustomApplication   GroupMemberRefType = "CUSTOM_APPLICATION"
+	GroupMemberRefTypeDevice              GroupMemberRefType = "DEVICE"
+	GroupMemberRefTypeDomain              GroupMemberRefType = "DOMAIN"
+	GroupMemberRefTypeFloatingSubnet      GroupMemberRefType = "FLOATING_SUBNET"
+	GroupMemberRefTypeFqdn                GroupMemberRefType = "FQDN"
+	GroupMemberRefTypeGlobalIPRange       GroupMemberRefType = "GLOBAL_IP_RANGE"
+	GroupMemberRefTypeHost                GroupMemberRefType = "HOST"
+	GroupMemberRefTypeNetworkInterface    GroupMemberRefType = "NETWORK_INTERFACE"
+	GroupMemberRefTypeService             GroupMemberRefType = "SERVICE"
+	GroupMemberRefTypeSite                GroupMemberRefType = "SITE"
+	GroupMemberRefTypeSiteNetworkSubnet   GroupMemberRefType = "SITE_NETWORK_SUBNET"
+	GroupMemberRefTypeVlan                GroupMemberRefType = "VLAN"
 )
 
 var AllGroupMemberRefType = []GroupMemberRefType{
+	GroupMemberRefTypeApplication,
+	GroupMemberRefTypeApplicationCategory,
+	GroupMemberRefTypeCustomApplication,
 	GroupMemberRefTypeDevice,
+	GroupMemberRefTypeDomain,
 	GroupMemberRefTypeFloatingSubnet,
+	GroupMemberRefTypeFqdn,
 	GroupMemberRefTypeGlobalIPRange,
 	GroupMemberRefTypeHost,
 	GroupMemberRefTypeNetworkInterface,
+	GroupMemberRefTypeService,
 	GroupMemberRefTypeSite,
 	GroupMemberRefTypeSiteNetworkSubnet,
 	GroupMemberRefTypeVlan,
@@ -29253,7 +29482,7 @@ var AllGroupMemberRefType = []GroupMemberRefType{
 
 func (e GroupMemberRefType) IsValid() bool {
 	switch e {
-	case GroupMemberRefTypeDevice, GroupMemberRefTypeFloatingSubnet, GroupMemberRefTypeGlobalIPRange, GroupMemberRefTypeHost, GroupMemberRefTypeNetworkInterface, GroupMemberRefTypeSite, GroupMemberRefTypeSiteNetworkSubnet, GroupMemberRefTypeVlan:
+	case GroupMemberRefTypeApplication, GroupMemberRefTypeApplicationCategory, GroupMemberRefTypeCustomApplication, GroupMemberRefTypeDevice, GroupMemberRefTypeDomain, GroupMemberRefTypeFloatingSubnet, GroupMemberRefTypeFqdn, GroupMemberRefTypeGlobalIPRange, GroupMemberRefTypeHost, GroupMemberRefTypeNetworkInterface, GroupMemberRefTypeService, GroupMemberRefTypeSite, GroupMemberRefTypeSiteNetworkSubnet, GroupMemberRefTypeVlan:
 		return true
 	}
 	return false
@@ -29447,27 +29676,85 @@ func (e HaSubStatus) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// Whether this account overrides an inherited shipping setting.
+// Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.
+type HardwareShippingAudience string
+
+const (
+	//  This account and all its descendants.
+	HardwareShippingAudienceAll HardwareShippingAudience = "ALL"
+	//  This account and its partner descendants.
+	HardwareShippingAudienceSelfAndPartners HardwareShippingAudience = "SELF_AND_PARTNERS"
+	//  This account only.
+	HardwareShippingAudienceSelfOnly HardwareShippingAudience = "SELF_ONLY"
+)
+
+var AllHardwareShippingAudience = []HardwareShippingAudience{
+	HardwareShippingAudienceAll,
+	HardwareShippingAudienceSelfAndPartners,
+	HardwareShippingAudienceSelfOnly,
+}
+
+func (e HardwareShippingAudience) IsValid() bool {
+	switch e {
+	case HardwareShippingAudienceAll, HardwareShippingAudienceSelfAndPartners, HardwareShippingAudienceSelfOnly:
+		return true
+	}
+	return false
+}
+
+func (e HardwareShippingAudience) String() string {
+	return string(e)
+}
+
+func (e *HardwareShippingAudience) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = HardwareShippingAudience(str)
+	return nil
+}
+
+func (e HardwareShippingAudience) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *HardwareShippingAudience) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e HardwareShippingAudience) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+// The effective state of a shipping setting for this account.
 type HardwareShippingEnablement string
 
 const (
-	//  Disable this setting for this account unless a child overrides it.
+	//  Legacy value retained for compatibility. Shipping audience settings only restrict descendants.
 	HardwareShippingEnablementDisabled HardwareShippingEnablement = "DISABLED"
-	//  Enable this setting for this account, overriding any ancestor setting.
+	//  The setting is available to this account under the inherited policy.
 	HardwareShippingEnablementEnabled HardwareShippingEnablement = "ENABLED"
-	//  Use the nearest ancestor's override, or enable the setting when none is configured.
-	HardwareShippingEnablementInherit HardwareShippingEnablement = "INHERIT"
+	//  An ancestor's shipping policy excludes this account.
+	HardwareShippingEnablementRestrictedByParent HardwareShippingEnablement = "RESTRICTED_BY_PARENT"
 )
 
 var AllHardwareShippingEnablement = []HardwareShippingEnablement{
 	HardwareShippingEnablementDisabled,
 	HardwareShippingEnablementEnabled,
-	HardwareShippingEnablementInherit,
+	HardwareShippingEnablementRestrictedByParent,
 }
 
 func (e HardwareShippingEnablement) IsValid() bool {
 	switch e {
-	case HardwareShippingEnablementDisabled, HardwareShippingEnablementEnabled, HardwareShippingEnablementInherit:
+	case HardwareShippingEnablementDisabled, HardwareShippingEnablementEnabled, HardwareShippingEnablementRestrictedByParent:
 		return true
 	}
 	return false
@@ -30290,6 +30577,8 @@ const (
 	LicenseSkuCatoAgtp LicenseSku = "CATO_AGTP"
 	//  Cato Agentic Threat Prevention (AGTP) quantity-based SKU
 	LicenseSkuCatoAgtpQ LicenseSku = "CATO_AGTP_Q"
+	//  Cato AI Security for Agents SKU, quantity in 1M-token units
+	LicenseSkuCatoAiSecAg LicenseSku = "CATO_AI_SEC_AG"
 	//  Cato AI Security Applications SKU
 	LicenseSkuCatoAiSecApp LicenseSku = "CATO_AI_SEC_APP"
 	//  Cato AI Security Applications Group SKU
@@ -30298,6 +30587,8 @@ const (
 	LicenseSkuCatoAiSecAppU LicenseSku = "CATO_AI_SEC_APP_U"
 	//  Cato AI Security Users SKU
 	LicenseSkuCatoAiSecU LicenseSku = "CATO_AI_SEC_U"
+	//  Cato AI Security for Workforce SASE
+	LicenseSkuCatoAiSecWf LicenseSku = "CATO_AI_SEC_WF"
 	//  Cato Anti Malware (legacy) service SKU
 	LicenseSkuCatoAntiMalware LicenseSku = "CATO_ANTI_MALWARE"
 	//  Cato Anti Malware Next Generation (legacy) service SKU
@@ -30492,10 +30783,12 @@ var AllLicenseSku = []LicenseSku{
 	LicenseSkuCatoAdspU,
 	LicenseSkuCatoAgtp,
 	LicenseSkuCatoAgtpQ,
+	LicenseSkuCatoAiSecAg,
 	LicenseSkuCatoAiSecApp,
 	LicenseSkuCatoAiSecAppGroup,
 	LicenseSkuCatoAiSecAppU,
 	LicenseSkuCatoAiSecU,
+	LicenseSkuCatoAiSecWf,
 	LicenseSkuCatoAntiMalware,
 	LicenseSkuCatoAntiMalwareNg,
 	LicenseSkuCatoAppConB,
@@ -30593,7 +30886,7 @@ var AllLicenseSku = []LicenseSku{
 
 func (e LicenseSku) IsValid() bool {
 	switch e {
-	case LicenseSkuCatoAdsp, LicenseSkuCatoAdspB, LicenseSkuCatoAdspQ, LicenseSkuCatoAdspU, LicenseSkuCatoAgtp, LicenseSkuCatoAgtpQ, LicenseSkuCatoAiSecApp, LicenseSkuCatoAiSecAppGroup, LicenseSkuCatoAiSecAppU, LicenseSkuCatoAiSecU, LicenseSkuCatoAntiMalware, LicenseSkuCatoAntiMalwareNg, LicenseSkuCatoAppConB, LicenseSkuCatoAppConU, LicenseSkuCatoAstsSec, LicenseSkuCatoAstsSec10k, LicenseSkuCatoAstsSec15k, LicenseSkuCatoAstsSec1_5k, LicenseSkuCatoAstsSec25k, LicenseSkuCatoAstsSec2_5k, LicenseSkuCatoAstsSec50k, LicenseSkuCatoAstsSecAbv50k, LicenseSkuCatoAtpB, LicenseSkuCatoAtpQ, LicenseSkuCatoAtpU, LicenseSkuCatoAtpUserSa, LicenseSkuCatoCasb, LicenseSkuCatoCasbB, LicenseSkuCatoCasbPbSa, LicenseSkuCatoCasbQ, LicenseSkuCatoCasbU, LicenseSkuCatoCasbUserSa, LicenseSkuCatoDatalake, LicenseSkuCatoDatalake12m, LicenseSkuCatoDatalake3m, LicenseSkuCatoDatalake6m, LicenseSkuCatoDem, LicenseSkuCatoDemU, LicenseSkuCatoDlp, LicenseSkuCatoDlpB, LicenseSkuCatoDlpPbSa, LicenseSkuCatoDlpQ, LicenseSkuCatoDlpU, LicenseSkuCatoDlpUserSa, LicenseSkuCatoEpp, LicenseSkuCatoEppU, LicenseSkuCatoHfm, LicenseSkuCatoHfmS, LicenseSkuCatoIlmm, LicenseSkuCatoIlmmS, LicenseSkuCatoIotOt, LicenseSkuCatoIPS, LicenseSkuCatoIPAdd, LicenseSkuCatoManagedXdr, LicenseSkuCatoMdr, LicenseSkuCatoMdrPbSa, LicenseSkuCatoMdrQ, LicenseSkuCatoMdrU, LicenseSkuCatoMdrUserSa, LicenseSkuCatoNocaasHf, LicenseSkuCatoNocaasHfS, LicenseSkuCatoPb, LicenseSkuCatoPbQ, LicenseSkuCatoPbSse, LicenseSkuCatoRbi, LicenseSkuCatoRbiB, LicenseSkuCatoRbiU, LicenseSkuCatoRemoteU, LicenseSkuCatoSaas, LicenseSkuCatoSaasSecurityAPI, LicenseSkuCatoSaasSecurityAPIAllApps, LicenseSkuCatoSaasSecurityAPIOneApp, LicenseSkuCatoSaasSecurityAPITwoApps, LicenseSkuCatoSiaB, LicenseSkuCatoSiaU, LicenseSkuCatoSite, LicenseSkuCatoSndbxB, LicenseSkuCatoSndbxU, LicenseSkuCatoSocketX1500R, LicenseSkuCatoSocketX1600_5gR, LicenseSkuCatoSocketX1600LteR, LicenseSkuCatoSocketX1600R, LicenseSkuCatoSocketX1600Wifi5gR, LicenseSkuCatoSocketX1600WifiR, LicenseSkuCatoSocketX1700R, LicenseSkuCatoSseSite, LicenseSkuCatoThreatPrevention, LicenseSkuCatoThreatPreventionAdv, LicenseSkuCatoThreatPreventionAdvPbSa, LicenseSkuCatoThreatPreventionPbSa, LicenseSkuCatoThreatPreventionUserSa, LicenseSkuCatoTpQ, LicenseSkuCatoWan, LicenseSkuCatoWanTpB, LicenseSkuCatoXdrPro, LicenseSkuCatoXops, LicenseSkuCatoXopsPbSa, LicenseSkuCatoXopsQ, LicenseSkuCatoXopsU, LicenseSkuCatoXopsUserSa, LicenseSkuCatoZtnaQ, LicenseSkuCatoZtnaUsers, LicenseSkuMobileUsers:
+	case LicenseSkuCatoAdsp, LicenseSkuCatoAdspB, LicenseSkuCatoAdspQ, LicenseSkuCatoAdspU, LicenseSkuCatoAgtp, LicenseSkuCatoAgtpQ, LicenseSkuCatoAiSecAg, LicenseSkuCatoAiSecApp, LicenseSkuCatoAiSecAppGroup, LicenseSkuCatoAiSecAppU, LicenseSkuCatoAiSecU, LicenseSkuCatoAiSecWf, LicenseSkuCatoAntiMalware, LicenseSkuCatoAntiMalwareNg, LicenseSkuCatoAppConB, LicenseSkuCatoAppConU, LicenseSkuCatoAstsSec, LicenseSkuCatoAstsSec10k, LicenseSkuCatoAstsSec15k, LicenseSkuCatoAstsSec1_5k, LicenseSkuCatoAstsSec25k, LicenseSkuCatoAstsSec2_5k, LicenseSkuCatoAstsSec50k, LicenseSkuCatoAstsSecAbv50k, LicenseSkuCatoAtpB, LicenseSkuCatoAtpQ, LicenseSkuCatoAtpU, LicenseSkuCatoAtpUserSa, LicenseSkuCatoCasb, LicenseSkuCatoCasbB, LicenseSkuCatoCasbPbSa, LicenseSkuCatoCasbQ, LicenseSkuCatoCasbU, LicenseSkuCatoCasbUserSa, LicenseSkuCatoDatalake, LicenseSkuCatoDatalake12m, LicenseSkuCatoDatalake3m, LicenseSkuCatoDatalake6m, LicenseSkuCatoDem, LicenseSkuCatoDemU, LicenseSkuCatoDlp, LicenseSkuCatoDlpB, LicenseSkuCatoDlpPbSa, LicenseSkuCatoDlpQ, LicenseSkuCatoDlpU, LicenseSkuCatoDlpUserSa, LicenseSkuCatoEpp, LicenseSkuCatoEppU, LicenseSkuCatoHfm, LicenseSkuCatoHfmS, LicenseSkuCatoIlmm, LicenseSkuCatoIlmmS, LicenseSkuCatoIotOt, LicenseSkuCatoIPS, LicenseSkuCatoIPAdd, LicenseSkuCatoManagedXdr, LicenseSkuCatoMdr, LicenseSkuCatoMdrPbSa, LicenseSkuCatoMdrQ, LicenseSkuCatoMdrU, LicenseSkuCatoMdrUserSa, LicenseSkuCatoNocaasHf, LicenseSkuCatoNocaasHfS, LicenseSkuCatoPb, LicenseSkuCatoPbQ, LicenseSkuCatoPbSse, LicenseSkuCatoRbi, LicenseSkuCatoRbiB, LicenseSkuCatoRbiU, LicenseSkuCatoRemoteU, LicenseSkuCatoSaas, LicenseSkuCatoSaasSecurityAPI, LicenseSkuCatoSaasSecurityAPIAllApps, LicenseSkuCatoSaasSecurityAPIOneApp, LicenseSkuCatoSaasSecurityAPITwoApps, LicenseSkuCatoSiaB, LicenseSkuCatoSiaU, LicenseSkuCatoSite, LicenseSkuCatoSndbxB, LicenseSkuCatoSndbxU, LicenseSkuCatoSocketX1500R, LicenseSkuCatoSocketX1600_5gR, LicenseSkuCatoSocketX1600LteR, LicenseSkuCatoSocketX1600R, LicenseSkuCatoSocketX1600Wifi5gR, LicenseSkuCatoSocketX1600WifiR, LicenseSkuCatoSocketX1700R, LicenseSkuCatoSseSite, LicenseSkuCatoThreatPrevention, LicenseSkuCatoThreatPreventionAdv, LicenseSkuCatoThreatPreventionAdvPbSa, LicenseSkuCatoThreatPreventionPbSa, LicenseSkuCatoThreatPreventionUserSa, LicenseSkuCatoTpQ, LicenseSkuCatoWan, LicenseSkuCatoWanTpB, LicenseSkuCatoXdrPro, LicenseSkuCatoXops, LicenseSkuCatoXopsPbSa, LicenseSkuCatoXopsQ, LicenseSkuCatoXopsU, LicenseSkuCatoXopsUserSa, LicenseSkuCatoZtnaQ, LicenseSkuCatoZtnaUsers, LicenseSkuMobileUsers:
 		return true
 	}
 	return false
@@ -32925,6 +33218,7 @@ func (e PolicyToggleState) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Source of an allocated IP address.
 type PopLocationAllocatedIPType string
 
 const (
@@ -32977,6 +33271,8 @@ func (e PopLocationAllocatedIPType) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Lifecycle state of a BYOIP subnet. PENDING_* and FAILED_* values mark an operation that is in
+// progress or that failed.
 type PopLocationByoipSubnetState string
 
 const (
@@ -33254,6 +33550,73 @@ func (e *PostureCheckEventType) UnmarshalJSON(b []byte) error {
 }
 
 func (e PostureCheckEventType) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+// The status of a Posture Check, with disabled taking precedence over muted, and muted taking precedence over the evaluation result.
+type PostureCombinedStatus string
+
+const (
+	//  The check is disabled (suppressed), regardless of its mute or evaluation status.
+	PostureCombinedStatusDisabled PostureCombinedStatus = "DISABLED"
+	//  The enabled, unmuted check failed and still requires attention.
+	PostureCombinedStatusFailed PostureCombinedStatus = "FAILED"
+	//  The check is enabled and muted, regardless of its evaluation result.
+	PostureCombinedStatusMuted PostureCombinedStatus = "MUTED"
+	//  The enabled, unmuted check does not apply to the account's current configuration.
+	PostureCombinedStatusNotApplicable PostureCombinedStatus = "NOT_APPLICABLE"
+	//  The enabled, unmuted check passed, or all associated findings are resolved or otherwise handled.
+	PostureCombinedStatusPassed PostureCombinedStatus = "PASSED"
+	//  The enabled, unmuted check was remediated and is awaiting confirmation by reevaluation.
+	PostureCombinedStatusPending PostureCombinedStatus = "PENDING"
+)
+
+var AllPostureCombinedStatus = []PostureCombinedStatus{
+	PostureCombinedStatusDisabled,
+	PostureCombinedStatusFailed,
+	PostureCombinedStatusMuted,
+	PostureCombinedStatusNotApplicable,
+	PostureCombinedStatusPassed,
+	PostureCombinedStatusPending,
+}
+
+func (e PostureCombinedStatus) IsValid() bool {
+	switch e {
+	case PostureCombinedStatusDisabled, PostureCombinedStatusFailed, PostureCombinedStatusMuted, PostureCombinedStatusNotApplicable, PostureCombinedStatusPassed, PostureCombinedStatusPending:
+		return true
+	}
+	return false
+}
+
+func (e PostureCombinedStatus) String() string {
+	return string(e)
+}
+
+func (e *PostureCombinedStatus) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostureCombinedStatus(str)
+	return nil
+}
+
+func (e PostureCombinedStatus) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostureCombinedStatus) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostureCombinedStatus) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil
@@ -38599,6 +38962,7 @@ func (e TimeseriesMetricType) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Supported selections for Tls Inspect Action.
 type TLSInspectAction string
 
 const (
@@ -38706,6 +39070,7 @@ func (e TLSInspectSystemCategory) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Supported selections for Tls Inspect Untrusted Certificate Action.
 type TLSInspectUntrustedCertificateAction string
 
 const (
