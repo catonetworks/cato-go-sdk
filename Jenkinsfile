@@ -1,5 +1,5 @@
 // Triggered manually or via GitHub webhook (Generic Webhook Trigger plugin).
-// Checks out a branch of cato-go-sdk, clones terraform-provider-cato
+// Checks out a revision of cato-go-sdk, clones terraform-provider-cato
 // at the requested branch, replaces its go.mod SDK dependency with the local
 // checkout, and runs acceptance tests against a real Cato API account.
 //
@@ -80,24 +80,36 @@ pipeline {
             }
         }
 
-        stage('Checkout SDK branch') {
+        stage('Checkout SDK revision') {
             steps {
-                // GIT_REF (from webhook) is refs/heads/<branch>; SDK_BRANCH (manual param)
-                // is just the bare name. Normalise to a bare branch name either way.
                 script {
-                    sh '''
-                        RAW="${GIT_REF:-${SDK_BRANCH}}"
-                        BRANCH="${RAW#refs/heads/}"
-                        if [ -z "$BRANCH" ]; then
-                            echo "SDK branch is empty" >&2
-                            exit 1
+                    env.COMMIT_SHA = sh(
+                        returnStdout: true,
+                        script: '''
+                        set -eu
+                        if [ -n "${GIT_REF:-}${GIT_SHA:-}" ]; then
+                            revision="${GIT_SHA:-}"
+                            case "$revision" in
+                                ''|*[!0-9a-fA-F]*|0000000000000000000000000000000000000000)
+                                    echo 'Webhook requires a full SDK commit SHA.' >&2
+                                    exit 1
+                                    ;;
+                            esac
+                            if [ "${#revision}" -ne 40 ]; then
+                                echo 'Webhook requires a full SDK commit SHA.' >&2
+                                exit 1
+                            fi
+                        else
+                            branch="${SDK_BRANCH:-}"
+                            revision="refs/heads/${branch#refs/heads/}"
+                            git check-ref-format "$revision"
                         fi
-                        git fetch origin
-                        git checkout -B "$BRANCH" "origin/$BRANCH"
-                    '''
-                    // Capture the actual commit SHA so we can post status back to GitHub.
-                    // For webhook builds GIT_SHA comes from $.after; for manual builds we read it from git after checkout.
-                    env.COMMIT_SHA = env.GIT_SHA?.trim() ?: sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
+
+                        git fetch --no-tags origin "$revision" >&2
+                        git checkout --detach FETCH_HEAD >&2
+                        git rev-parse --verify 'HEAD^{commit}'
+                        '''
+                    ).trim()
                 }
             }
         }

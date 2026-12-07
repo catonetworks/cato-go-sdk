@@ -324928,15 +324928,61 @@ func (t *NetworkConfigSnmpSiteSettingsList_NetworkConfig) GetSnmp() *NetworkConf
 	return &t.Snmp
 }
 
-type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus struct {
-	PasswordStatus cato_models.NetworkConfigSocketWebUIPasswordState "json:\"passwordStatus\" graphql:\"passwordStatus\""
+type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
 }
 
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket) GetID() string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket{}
+	}
+	return t.ID
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket) GetName() string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket{}
+	}
+	return t.Name
+}
+
+type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus struct {
+	ExpiresAt                *string                                                                   "json:\"expiresAt,omitempty\" graphql:\"expiresAt\""
+	LastUpdated              *string                                                                   "json:\"lastUpdated,omitempty\" graphql:\"lastUpdated\""
+	PasswordStatus           cato_models.NetworkConfigSocketWebUIPasswordState                         "json:\"passwordStatus\" graphql:\"passwordStatus\""
+	Socket                   SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket "json:\"socket\" graphql:\"socket\""
+	SocketConnectivityStatus *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus             "json:\"socketConnectivityStatus,omitempty\" graphql:\"socketConnectivityStatus\""
+}
+
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetExpiresAt() *string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return t.ExpiresAt
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetLastUpdated() *string {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return t.LastUpdated
+}
 func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetPasswordStatus() *cato_models.NetworkConfigSocketWebUIPasswordState {
 	if t == nil {
 		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
 	}
 	return &t.PasswordStatus
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetSocket() *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus_Socket {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return &t.Socket
+}
+func (t *SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus) GetSocketConnectivityStatus() *cato_models.NetworkConfigSocketWebUISocketConnectivityStatus {
+	if t == nil {
+		t = &SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI_PasswordStatus{}
+	}
+	return t.SocketConnectivityStatus
 }
 
 type SocketWebUiPasswordStatus_NetworkConfig_SocketWebUI struct {
@@ -466117,6 +466163,13 @@ const SocketWebUIPasswordStatusDocument = `query SocketWebUiPasswordStatus ($acc
 		socketWebUi {
 			passwordStatus(input: $input) {
 				passwordStatus
+				socket {
+					id
+					name
+				}
+				socketConnectivityStatus
+				lastUpdated
+				expiresAt
 			}
 		}
 	}

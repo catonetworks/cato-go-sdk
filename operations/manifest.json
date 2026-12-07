@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "cli_commit_sha": "c871b351f318b53c9f7d60dfc6b32c14b89ae1df",
+  "cli_commit_sha": "b2c5f66f83fc672450e2676a3927c52954eda1e1",
   "operations": [
     {
       "key": "mutation.access",
@@ -9602,7 +9602,7 @@
         "accountId",
         "input"
       ],
-      "document_sha256": "3038e7e2261a165b81fb105f368e6b21cf77353dc0b95497f2e616ff940f9b36",
+      "document_sha256": "d389c8aa616a997a444a774ac04455bc88914d015b4f950f9309999430adf362",
       "cli_file": "queryPayloads/query.networkConfig.socketWebUi.passwordStatus.txt",
       "cli_name": "networkConfigSocketWebUiPasswordStatus",
       "cli_sha256": "3b539e2fdb93b7aeff82e4404a6a8612f5d8e4af525255298a087a3e855bc2db",
