@@ -171,6 +171,10 @@ mutation policyWanFirewallAddRule ($wanFirewallAddRuleInput: WanFirewallAddRuleI
 								id
 								name
 							}
+							group {
+								id
+								name
+							}
 						}
 						service {
 							standard {
@@ -372,6 +376,10 @@ mutation policyWanFirewallAddRule ($wanFirewallAddRuleInput: WanFirewallAddRuleI
 									to
 								}
 								globalIpRange {
+									id
+									name
+								}
+								group {
 									id
 									name
 								}

@@ -110,6 +110,19 @@ type Mutation {
 }
 
 ##### Types ##########################
+""" AI Security for Agents service license details """
+type AISecurityAgentsLicense implements License & QuantifiableLicense {
+  description: String
+  expirationDate: DateTime!
+  id: ID
+  lastUpdated: DateTime
+  plan: LicensePlan!
+  sku: LicenseSku!
+  startDate: DateTime
+  status: LicenseStatus!
+  total: Int!
+}
+
 """ AI Security Applications service license details """
 type AISecurityApplicationsLicense implements License & QuantifiableLicense {
   description: String
@@ -134,6 +147,18 @@ type AISecurityUsersLicense implements License & QuantifiableLicense {
   startDate: DateTime
   status: LicenseStatus!
   total: Int!
+}
+
+""" Cato AI Security for Workforce SASE add-on license details """
+type AISecurityWorkforceLicense implements License {
+  description: String
+  expirationDate: DateTime!
+  id: ID
+  lastUpdated: DateTime
+  plan: LicensePlan!
+  sku: LicenseSku!
+  startDate: DateTime
+  status: LicenseStatus!
 }
 
 type AccessMutations {
@@ -922,6 +947,7 @@ type AppTenantRestrictionHeaderValue {
   value: HttpHeaderValue!
 }
 
+""" The ordered policy that restricts access to SaaS tenants by injecting application-specific HTTP headers. """
 type AppTenantRestrictionPolicy implements IPolicy {
   audit: PolicyAudit
   enabled: Boolean!
@@ -930,12 +956,14 @@ type AppTenantRestrictionPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Result of a App Tenant Restriction policy change, including the resulting policy, status, and validation errors. """
 type AppTenantRestrictionPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: AppTenantRestrictionPolicy
   status: PolicyMutationStatus!
 }
 
+""" Mutation operations for changing rules, sections, revisions, and settings in the App Tenant Restriction policy. """
 type AppTenantRestrictionPolicyMutations {
   addRule(input: AppTenantRestrictionAddRuleInput!): AppTenantRestrictionRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -951,11 +979,13 @@ type AppTenantRestrictionPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Query operations for reading the App Tenant Restriction policy and its revisions. """
 type AppTenantRestrictionPolicyQueries {
   policy(input: AppTenantRestrictionPolicyInput): AppTenantRestrictionPolicy! @beta
   revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" An App Tenant Restriction rule that selects an application, source, schedule, action, severity, and headers to inject. """
 type AppTenantRestrictionRule implements IPolicyRule {
   action: AppTenantRestrictionActionEnum!
   application: ApplicationRef!
@@ -971,6 +1001,7 @@ type AppTenantRestrictionRule implements IPolicyRule {
   source: AppTenantRestrictionSource!
 }
 
+""" Result of a App Tenant Restriction rule change, including the affected rule, revision context, status, and validation errors. """
 type AppTenantRestrictionRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -978,6 +1009,7 @@ type AppTenantRestrictionRuleMutationPayload implements IPolicyRuleMutationPaylo
   status: PolicyMutationStatus!
 }
 
+""" A App Tenant Restriction rule together with its audit data, metadata, and system properties. """
 type AppTenantRestrictionRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -1109,6 +1141,7 @@ type ApplicationControlContentTypeRef implements ObjectRef {
   name: String!
 }
 
+""" Application tenant and full-URL-path conditions used to narrow an Application Control rule. """
 type ApplicationControlContext {
   applicationTenant: [ApplicationControlTenant!]!
 }
@@ -1182,6 +1215,7 @@ type ApplicationControlFileRule {
   tracking: PolicyTracking!
 }
 
+""" The ordered policy that controls application activities, data handling, and file transfers for traffic allowed by the firewall. """
 type ApplicationControlPolicy implements IPolicy {
   additionalAttributes: ApplicationControlConfig
   audit: PolicyAudit
@@ -1191,12 +1225,14 @@ type ApplicationControlPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Result of a Application Control policy change, including the resulting policy, status, and validation errors. """
 type ApplicationControlPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: ApplicationControlPolicy
   status: PolicyMutationStatus!
 }
 
+""" Mutation operations for changing rules, sections, revisions, and settings in the Application Control policy. """
 type ApplicationControlPolicyMutations {
   addRule(input: ApplicationControlAddRuleInput!): ApplicationControlRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -1212,6 +1248,7 @@ type ApplicationControlPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Query operations for reading the Application Control policy and its revisions. """
 type ApplicationControlPolicyQueries {
   policy(input: ApplicationControlPolicyInput): ApplicationControlPolicy! @beta
   revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
@@ -1223,6 +1260,7 @@ type ApplicationControlRiskCriteria {
   riskOperator: ApplicationControlOperator!
 }
 
+""" An Application Control rule whose rule type selects its application, data, or file-control configuration. """
 type ApplicationControlRule implements IPolicyRule {
   applicationRule: ApplicationControlApplicationRule
   dataRule: ApplicationControlDataRule
@@ -1236,6 +1274,7 @@ type ApplicationControlRule implements IPolicyRule {
   section: PolicySectionInfo!
 }
 
+""" Result of a Application Control rule change, including the affected rule, revision context, status, and validation errors. """
 type ApplicationControlRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -1243,6 +1282,7 @@ type ApplicationControlRuleMutationPayload implements IPolicyRuleMutationPayload
   status: PolicyMutationStatus!
 }
 
+""" A Application Control rule together with its audit data, metadata, and system properties. """
 type ApplicationControlRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -3391,19 +3431,27 @@ type HardwarePayload {
   pageInfo: PageInfo
 }
 
+""" The shipping pricing catalog products available to the requested account. """
+type HardwareProductsForShippingCalculatorPayload {
+  productNames: [String!]!
+}
+
 type HardwareQueries {
   countHardwareByStatus: StatusCount @beta
   estimateShippingCost(input: HardwareEstimateShippingCostInput!): ShippingCostPayload @beta
   hardware(input: HardwareSearchInput): HardwarePayload @beta
+  productsForShippingCalculator: HardwareProductsForShippingCalculatorPayload @beta
   shippingSettings: HardwareShippingSettings @beta
 }
 
 type HardwareShippingSettings {
   allowEditing: HardwareShippingEnablement!
+  allowEditingAudience: HardwareShippingAudience!
   incotermRestrictionIncludeSelf: Boolean!
   parentRestrictedIncoterm: [Incoterms!]!
   restrictedIncoterm: [Incoterms!]!
   shippingCostVisibility: HardwareShippingEnablement!
+  shippingCostVisibilityAudience: HardwareShippingAudience!
 }
 
 type HardwareShippingSettingsUpdateSettingsPayload {
@@ -3676,6 +3724,7 @@ type InternetFirewallActionConfig {
   userNotification: [UserNotificationTemplateRef!]!
 }
 
+""" Result of an internet firewall add sub policy mutation, including its status, errors, and affected entity. """
 type InternetFirewallAddSubPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: InternetFirewallPolicy
@@ -3721,6 +3770,7 @@ type InternetFirewallPolicy implements IPolicy {
   subPolicies: [InternetFirewallSubPolicyPayload!]!
 }
 
+""" Structured API data for internet firewall policy info. """
 type InternetFirewallPolicyInfo implements PolicyInfo {
   audit: PolicyAudit!
   description: String!
@@ -3730,6 +3780,7 @@ type InternetFirewallPolicyInfo implements PolicyInfo {
   policyLevel: PolicyLevelEnum!
 }
 
+""" Page of internet firewall policy records and paging metadata. """
 type InternetFirewallPolicyListPayload implements PolicyListPayload {
   items: [InternetFirewallPolicyInfo!]!
   paging: PageInfo!
@@ -3767,17 +3818,23 @@ type InternetFirewallPolicyQueries {
   revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" Reference to an existing internet firewall policy in this account. """
 type InternetFirewallPolicyRef implements ObjectRef & PolicyRef {
   id: ID!
   name: String!
 }
 
+""" Result of an internet firewall remove sub policy mutation, including its status, errors, and affected entity. """
 type InternetFirewallRemoveSubPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: InternetFirewallPolicy
   status: PolicyMutationStatus!
 }
 
+"""
+An Internet Firewall rule.
+It controls access from the network to Internet destinations.
+"""
 type InternetFirewallRule implements IPolicyRule {
   action: InternetFirewallActionEnum!
   actionConfig: InternetFirewallActionConfig!
@@ -3858,6 +3915,7 @@ type InternetFirewallSource {
   usersGroup: [UsersGroupRef!]!
 }
 
+""" Structured API data for internet firewall sub policy payload. """
 type InternetFirewallSubPolicyPayload implements SubPolicyPayload {
   access: EntityAccess!
   policy: InternetFirewallPolicyInfo!
@@ -4031,8 +4089,10 @@ type IspLoaFile {
 type LicensingInfo {
   adsp: [AdspLicense!]!
   agenticThreatPrevention: [AgenticThreatPreventionLicense!]!
+  aiSecurityAgents: [AISecurityAgentsLicense!]!
   aiSecurityApplications: [AISecurityApplicationsLicense!]!
   aiSecurityUsers: [AISecurityUsersLicense!]!
+  aiSecurityWorkforce: [AISecurityWorkforceLicense!]!
   assetsSecurity: [AssetsSecurityLicense!]!
   atp: [AtpLicense!]!
   casb: [CasbLicense!]!
@@ -5553,6 +5613,7 @@ type PopLocationAddAllocatedIpPayload {
   allocatedIp: PopLocationAllocatedIp!
 }
 
+""" Result of the addBgpProfile mutation. """
 type PopLocationAddBgpProfilePayload {
   bgpProfile: PopLocationBgpProfile
 }
@@ -5566,6 +5627,7 @@ type PopLocationAllocateIpPayload {
   allocatedIp: PopLocationAllocatedIp!
 }
 
+""" An IP address allocated to an account at a PoP location. """
 type PopLocationAllocatedIp {
   account: AccountRef!
   allocationType: PopLocationAllocatedIpType!
@@ -5583,6 +5645,7 @@ type PopLocationAllocatedIpPayload {
   paging: PageInfo!
 }
 
+""" A named set of BGP communities owned by an account, which BYOIP subnets can reference. """
 type PopLocationBgpProfile {
   communities: [BgpCommunity!]!
   createdAt: DateTime!
@@ -5592,6 +5655,7 @@ type PopLocationBgpProfile {
   name: String!
 }
 
+""" Result of the bgpProfileList query. """
 type PopLocationBgpProfileListPayload {
   items: [PopLocationBgpProfile!]!
 }
@@ -5617,6 +5681,7 @@ type PopLocationMutations {
   updateBgpProfile(input: PopLocationUpdateBgpProfileInput!): PopLocationUpdateBgpProfilePayload @beta
 }
 
+""" Result of the popLocationList query. """
 type PopLocationPayload {
   items: [PopLocation!]!
 }
@@ -5634,14 +5699,17 @@ type PopLocationRef implements ObjectRef {
   name: String!
 }
 
+""" Result of the deprecated releaseIp mutation. """
 type PopLocationReleaseIpPayload {
   allocatedIp: PopLocationAllocatedIp!
 }
 
+""" Result of the removeAllocatedIp mutation. """
 type PopLocationRemoveAllocatedIpPayload {
   allocatedIp: PopLocationAllocatedIp!
 }
 
+""" Result of the removeBgpProfile mutation. """
 type PopLocationRemoveBgpProfilePayload {
   bgpProfile: PopLocationBgpProfile
 }
@@ -5651,10 +5719,12 @@ type PopLocationServiceUnitRef implements ObjectRef {
   name: String!
 }
 
+""" Result of the updateAllocatedIpDescription mutation. """
 type PopLocationUpdateAllocatedIpDescriptionPayload {
   allocatedIp: PopLocationAllocatedIp!
 }
 
+""" Result of the updateBgpProfile mutation. """
 type PopLocationUpdateBgpProfilePayload {
   bgpProfile: PopLocationBgpProfile
 }
@@ -6494,6 +6564,10 @@ type RemotePortFwdRemoteIps {
   subnet: [NetworkSubnet!]!
 }
 
+"""
+A Remote Port Forwarding (RPF) rule.
+It forwards inbound Internet traffic that arrives at a Cato-allocated IP address and port range to a host and port range on the internal network.
+"""
 type RemotePortFwdRule implements IPolicyRule {
   description: String!
   enabled: Boolean!
@@ -6519,6 +6593,7 @@ type RemotePortFwdRuleMutationPayload implements IPolicyRuleMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" A remote port fwd rule together with its audit, access, and sub-policy context. """
 type RemotePortFwdRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -8572,6 +8647,7 @@ type TlsInspectApplication {
   domain: [CustomDomain!]!
   fqdn: [Fqdn!]!
   globalIpRange: [GlobalIpRangeRef!]!
+  group: [GroupRef!]!
   ip: [IPAddress!]!
   ipRange: [IpAddressRange!]!
   remoteAsn: [Asn32!]!
@@ -8586,6 +8662,7 @@ type TlsInspectConfig {
   defaultRuleUntrustedCertificateAction: TlsInspectUntrustedCertificateAction!
 }
 
+""" The ordered policy that determines which encrypted traffic Cato inspects or bypasses and how certificate errors are handled. """
 type TlsInspectPolicy implements IPolicy {
   additionalAttributes: TlsInspectConfig
   audit: PolicyAudit
@@ -8595,12 +8672,14 @@ type TlsInspectPolicy implements IPolicy {
   sections: [PolicySectionPayload!]!
 }
 
+""" Result of a TLS Inspection policy change, including the resulting policy, status, and validation errors. """
 type TlsInspectPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: TlsInspectPolicy
   status: PolicyMutationStatus!
 }
 
+""" Mutation operations for changing rules, sections, revisions, and settings in the TLS Inspection policy. """
 type TlsInspectPolicyMutations {
   addRule(input: TlsInspectAddRuleInput!): TlsInspectRuleMutationPayload! @beta
   addSection(input: PolicyAddSectionInput!): PolicySectionMutationPayload! @beta
@@ -8616,6 +8695,7 @@ type TlsInspectPolicyMutations {
   updateSection(input: PolicyUpdateSectionInput!): PolicySectionMutationPayload! @beta
 }
 
+""" Query operations for reading the TLS Inspection policy and its revisions. """
 type TlsInspectPolicyQueries {
   policy(input: TlsInspectPolicyInput): TlsInspectPolicy! @beta
   revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
@@ -8626,6 +8706,7 @@ type TlsInspectPolicyRef implements ObjectRef & PolicyRef {
   name: String!
 }
 
+""" A TLS Inspection rule that selects traffic and applies inspection, bypass, certificate, TLS-version, and cipher settings. """
 type TlsInspectRule implements IPolicyRule {
   action: TlsInspectAction!
   application: TlsInspectApplication!
@@ -8644,6 +8725,7 @@ type TlsInspectRule implements IPolicyRule {
   untrustedCertificateAction: TlsInspectUntrustedCertificateAction!
 }
 
+""" Result of a TLS Inspection rule change, including the affected rule, revision context, status, and validation errors. """
 type TlsInspectRuleMutationPayload implements IPolicyRuleMutationPayload {
   errors: [PolicyMutationError!]!
   revision: PolicyRevision
@@ -8651,6 +8733,7 @@ type TlsInspectRuleMutationPayload implements IPolicyRuleMutationPayload {
   status: PolicyMutationStatus!
 }
 
+""" A TLS Inspection rule together with its audit data, metadata, and system properties. """
 type TlsInspectRulePayload implements IPolicyRulePayload {
   audit: PolicyElementAudit!
   metadata: PolicyElementMetadata
@@ -9088,6 +9171,7 @@ type WanFirewallActionConfig {
   userNotification: [UserNotificationTemplateRef!]!
 }
 
+""" Result of a wan firewall add sub policy mutation, including its status, errors, and affected entity. """
 type WanFirewallAddSubPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: WanFirewallPolicy
@@ -9103,6 +9187,7 @@ type WanFirewallApplication {
   domain: [CustomDomain!]!
   fqdn: [Fqdn!]!
   globalIpRange: [GlobalIpRangeRef!]!
+  group: [GroupRef!]!
   ip: [IPAddress!]!
   ipRange: [IpAddressRange!]!
   sanctionedAppsCategory: [SanctionedAppsCategoryRef!]!
@@ -9140,6 +9225,7 @@ type WanFirewallPolicy implements IPolicy {
   subPolicies: [WanFirewallSubPolicyPayload!]!
 }
 
+""" Structured API data for wan firewall policy info. """
 type WanFirewallPolicyInfo implements PolicyInfo {
   audit: PolicyAudit!
   description: String!
@@ -9149,6 +9235,7 @@ type WanFirewallPolicyInfo implements PolicyInfo {
   policyLevel: PolicyLevelEnum!
 }
 
+""" Page of wan firewall policy records and paging metadata. """
 type WanFirewallPolicyListPayload implements PolicyListPayload {
   items: [WanFirewallPolicyInfo!]!
   paging: PageInfo!
@@ -9186,17 +9273,23 @@ type WanFirewallPolicyQueries {
   revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
+""" Reference to an existing wan firewall policy in this account. """
 type WanFirewallPolicyRef implements ObjectRef & PolicyRef {
   id: ID!
   name: String!
 }
 
+""" Result of a wan firewall remove sub policy mutation, including its status, errors, and affected entity. """
 type WanFirewallRemoveSubPolicyMutationPayload implements IPolicyMutationPayload {
   errors: [PolicyMutationError!]!
   policy: WanFirewallPolicy
   status: PolicyMutationStatus!
 }
 
+"""
+A WAN Firewall rule.
+It controls access between resources on the Cato network.
+"""
 type WanFirewallRule implements IPolicyRule {
   action: WanFirewallActionEnum!
   actionConfig: WanFirewallActionConfig!
@@ -9281,6 +9374,7 @@ type WanFirewallSource {
   usersGroup: [UsersGroupRef!]!
 }
 
+""" Structured API data for wan firewall sub policy payload. """
 type WanFirewallSubPolicyPayload implements SubPolicyPayload {
   access: EntityAccess!
   policy: WanFirewallPolicyInfo!
@@ -10402,6 +10496,7 @@ input AppStatsSort {
   order: DirectionEnum!
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Add Rule Data Input. """
 input AppTenantRestrictionAddRuleDataInput {
   action: AppTenantRestrictionActionEnum! = INJECT_HEADERS
   application: ApplicationRefInput!
@@ -10414,34 +10509,39 @@ input AppTenantRestrictionAddRuleDataInput {
   source: AppTenantRestrictionSourceInput! = {ip:[],host:[],site:[],subnet:[],ipRange:[],globalIpRange:[],networkInterface:[],siteNetworkSubnet:[],floatingSubnet:[],user:[],usersGroup:[],group:[],systemGroup:[],country:[]}
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Add Rule Input. """
 input AppTenantRestrictionAddRuleInput {
   at: PolicyRulePositionInput
   rule: AppTenantRestrictionAddRuleDataInput!
 }
 
-""" pair of header name and value """
+""" Input form of pair of header name and value """
 input AppTenantRestrictionHeaderValueInput {
   name: HttpHeaderName!
   value: HttpHeaderValue!
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Policy Input. """
 input AppTenantRestrictionPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Policy Mutation Input. """
 input AppTenantRestrictionPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Policy Update Input. """
 input AppTenantRestrictionPolicyUpdateInput {
   state: PolicyToggleState
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Remove Rule Input. """
 input AppTenantRestrictionRemoveRuleInput {
   id: ID!
 }
 
-""" Input of the settings for Source of an App Tenant Restriction rule """
+""" Input form of returns the settings for Source of an App Tenant Restriction rule """
 input AppTenantRestrictionSourceInput {
   country: [CountryRefInput!]! = []
   floatingSubnet: [FloatingSubnetRefInput!]! = []
@@ -10459,7 +10559,7 @@ input AppTenantRestrictionSourceInput {
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
-""" Input of the settings for Source of an App Tenant Restriction rule """
+""" Input form of returns the settings for Source of an App Tenant Restriction rule """
 input AppTenantRestrictionSourceUpdateInput {
   country: [CountryRefInput!]
   floatingSubnet: [FloatingSubnetRefInput!]
@@ -10477,6 +10577,7 @@ input AppTenantRestrictionSourceUpdateInput {
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Update Rule Data Input. """
 input AppTenantRestrictionUpdateRuleDataInput {
   action: AppTenantRestrictionActionEnum
   application: ApplicationRefInput
@@ -10489,6 +10590,7 @@ input AppTenantRestrictionUpdateRuleDataInput {
   source: AppTenantRestrictionSourceUpdateInput
 }
 
+""" Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Update Rule Input. """
 input AppTenantRestrictionUpdateRuleInput {
   id: ID!
   rule: AppTenantRestrictionUpdateRuleDataInput!
@@ -10517,7 +10619,7 @@ input ApplicationConnectorCatalogEntityRefSortOrderInput {
   name: SortOrderInput
 }
 
-""" Access method matching configuration """
+""" Input form of access method matching configuration """
 input ApplicationControlAccessMethodInput {
   accessMethod: ApplicationControlAccessMethodType! = USER_AGENT
   operator: ApplicationControlOperator! = IS
@@ -10525,12 +10627,12 @@ input ApplicationControlAccessMethodInput {
   valueSet: StringValueSetRefInput
 }
 
-""" Configuration for application control action """
+""" Input form of configuration for application control action """
 input ApplicationControlActionConfigInput {
   userNotification: [UserNotificationTemplateRefInput!]! = []
 }
 
-""" Configuration for application control action """
+""" Input form of configuration for application control action """
 input ApplicationControlActionConfigUpdateInput {
   userNotification: [UserNotificationTemplateRefInput!]
 }
@@ -10540,7 +10642,7 @@ input ApplicationControlActivityFieldRefInput {
   input: String!
 }
 
-""" Activity matching configuration """
+""" Input form of activity matching configuration """
 input ApplicationControlActivityInput {
   activity: ApplicationControlActivityRefInput!
   field: ApplicationControlActivityFieldRefInput
@@ -10554,6 +10656,7 @@ input ApplicationControlActivityRefInput {
   input: String!
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Add Rule Data Input. """
 input ApplicationControlAddRuleDataInput {
   applicationRule: ApplicationControlApplicationRuleInput = {application:{applicationType:[]},applicationActivitySatisfy:ANY,applicationActivity:[],applicationContext:{applicationTenant:[]},accessMethod:[],source:{country:[],host:[],site:[],subnet:[],ip:[],ipRange:[],globalIpRange:[],networkInterface:[],siteNetworkSubnet:[],floatingSubnet:[],user:[],usersGroup:[],group:[],systemGroup:[]},device:[],action:BLOCK,tracking:{event:{enabled:false},alert:{enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}},schedule:{activeOn:ALWAYS},severity:HIGH,applicationCriteriaSatisfy:ANY,applicationCriteria:{attributes:{complianceAttributes:{iso27001:ANY,sox:ANY,hippa:ANY,soc1:ANY,soc2:ANY,soc3:ANY,isae3402:ANY,pciDss:ANY},securityAttributes:{mfa:ANY,encryptionAtRest:ANY,auditTrail:ANY,rbac:ANY,rememberPassword:ANY,sso:ANY,trustedCertificate:ANY,tlsEnforcement:ANY,httpSecurityHeaders:ANY}},originCountry:[],risk:[],aiRisk:[]},actionConfig:{userNotification:[]}}
   dataRule: ApplicationControlDataRuleInput = {application:{applicationType:[]},applicationContext:{applicationTenant:[]},applicationActivitySatisfy:ANY,applicationActivity:[],accessMethod:[],source:{country:[],host:[],site:[],subnet:[],ip:[],ipRange:[],globalIpRange:[],networkInterface:[],siteNetworkSubnet:[],floatingSubnet:[],user:[],usersGroup:[],group:[],systemGroup:[]},device:[],action:BLOCK,tracking:{event:{enabled:false},alert:{enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}},schedule:{activeOn:ALWAYS},severity:HIGH,fileAttributeSatisfy:ANY,fileAttribute:[],dlpProfile:{contentProfile:[],edmProfile:[]},applicationCriteriaSatisfy:ANY,applicationCriteria:{attributes:{complianceAttributes:{iso27001:ANY,sox:ANY,hippa:ANY,soc1:ANY,soc2:ANY,soc3:ANY,isae3402:ANY,pciDss:ANY},securityAttributes:{mfa:ANY,encryptionAtRest:ANY,auditTrail:ANY,rbac:ANY,rememberPassword:ANY,sso:ANY,trustedCertificate:ANY,tlsEnforcement:ANY,httpSecurityHeaders:ANY}},originCountry:[],risk:[],aiRisk:[]},actionConfig:{userNotification:[]}}
@@ -10564,12 +10667,13 @@ input ApplicationControlAddRuleDataInput {
   ruleType: ApplicationControlRuleType! = APPLICATION
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Add Rule Input. """
 input ApplicationControlAddRuleInput {
   at: PolicyRulePositionInput
   rule: ApplicationControlAddRuleDataInput!
 }
 
-""" Application matching configuration. Only one of the following fields should be filled - the others must remain empty. """
+""" Input form of application matching configuration. Only one of the following fields should be filled - the others must remain empty. """
 input ApplicationControlApplicationInput {
   appCategory: ApplicationCategoryRefInput
   application: ApplicationRefInput
@@ -10580,7 +10684,7 @@ input ApplicationControlApplicationInput {
   sanctionedAppsCategory: SanctionedAppsCategoryRefInput
 }
 
-""" Configuration for application-based control rules """
+""" Input form of configuration for application-based control rules """
 input ApplicationControlApplicationRuleInput {
   accessMethod: [ApplicationControlAccessMethodInput!]! = []
   action: ApplicationControlAction! = BLOCK
@@ -10598,7 +10702,7 @@ input ApplicationControlApplicationRuleInput {
   tracking: PolicyTrackingInput! = {event:{enabled:false},alert:{enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}}
 }
 
-""" Configuration for application-based control rules """
+""" Input form of configuration for application-based control rules """
 input ApplicationControlApplicationRuleUpdateInput {
   accessMethod: [ApplicationControlAccessMethodInput!]
   action: ApplicationControlAction
@@ -10616,7 +10720,7 @@ input ApplicationControlApplicationRuleUpdateInput {
   tracking: PolicyTrackingUpdateInput
 }
 
-""" Application matching configuration. Only one of the following fields should be filled - the others must remain empty. """
+""" Input form of application matching configuration. Only one of the following fields should be filled - the others must remain empty. """
 input ApplicationControlApplicationUpdateInput {
   appCategory: ApplicationCategoryRefInput
   application: ApplicationRefInput
@@ -10627,19 +10731,19 @@ input ApplicationControlApplicationUpdateInput {
   sanctionedAppsCategory: SanctionedAppsCategoryRefInput
 }
 
-""" Application attributes, such as compliance and security, see the app catalog for details """
+""" Input form of application attributes, such as compliance and security, see the app catalog for details """
 input ApplicationControlAttributesInput {
   complianceAttributes: ApplicationControlComplianceAttributesInput! = {iso27001:ANY,sox:ANY,hippa:ANY,soc1:ANY,soc2:ANY,soc3:ANY,isae3402:ANY,pciDss:ANY}
   securityAttributes: ApplicationControlSecurityAttributesInput! = {mfa:ANY,encryptionAtRest:ANY,auditTrail:ANY,rbac:ANY,rememberPassword:ANY,sso:ANY,trustedCertificate:ANY,tlsEnforcement:ANY,httpSecurityHeaders:ANY}
 }
 
-""" Application attributes, such as compliance and security, see the app catalog for details """
+""" Input form of application attributes, such as compliance and security, see the app catalog for details """
 input ApplicationControlAttributesUpdateInput {
   complianceAttributes: ApplicationControlComplianceAttributesUpdateInput
   securityAttributes: ApplicationControlSecurityAttributesUpdateInput
 }
 
-""" Compliance attributes """
+""" Input form of compliance attributes """
 input ApplicationControlComplianceAttributesInput {
   hippa: ApplicationControlAttributeValue! = ANY
   isae3402: ApplicationControlAttributeValue! = ANY
@@ -10651,7 +10755,7 @@ input ApplicationControlComplianceAttributesInput {
   sox: ApplicationControlAttributeValue! = ANY
 }
 
-""" Compliance attributes """
+""" Input form of compliance attributes """
 input ApplicationControlComplianceAttributesUpdateInput {
   hippa: ApplicationControlAttributeValue
   isae3402: ApplicationControlAttributeValue
@@ -10663,6 +10767,7 @@ input ApplicationControlComplianceAttributesUpdateInput {
   sox: ApplicationControlAttributeValue
 }
 
+""" Input form of additional attributes for application control """
 input ApplicationControlConfigInput {
   dataControlEnabled: PolicyToggleState! = ENABLED
 }
@@ -10677,15 +10782,17 @@ input ApplicationControlContentTypeRefInput {
   input: String!
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Context Input. """
 input ApplicationControlContextInput {
   applicationTenant: [ApplicationControlTenantInput!]! = []
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Context Update Input. """
 input ApplicationControlContextUpdateInput {
   applicationTenant: [ApplicationControlTenantInput!]
 }
 
-""" Application criteria configuration """
+""" Input form of application criteria configuration """
 input ApplicationControlCriteriaInput {
   aiRisk: [ApplicationControlAiRisk!]! = []
   attributes: ApplicationControlAttributesInput! = {complianceAttributes:{iso27001:ANY,sox:ANY,hippa:ANY,soc1:ANY,soc2:ANY,soc3:ANY,isae3402:ANY,pciDss:ANY},securityAttributes:{mfa:ANY,encryptionAtRest:ANY,auditTrail:ANY,rbac:ANY,rememberPassword:ANY,sso:ANY,trustedCertificate:ANY,tlsEnforcement:ANY,httpSecurityHeaders:ANY}}
@@ -10693,7 +10800,7 @@ input ApplicationControlCriteriaInput {
   risk: [ApplicationControlRiskCriteriaInput!]! = []
 }
 
-""" Application criteria configuration """
+""" Input form of application criteria configuration """
 input ApplicationControlCriteriaUpdateInput {
   aiRisk: [ApplicationControlAiRisk!]
   attributes: ApplicationControlAttributesUpdateInput
@@ -10701,7 +10808,7 @@ input ApplicationControlCriteriaUpdateInput {
   risk: [ApplicationControlRiskCriteriaInput!]
 }
 
-""" Configuration for data-based control rules """
+""" Input form of configuration for data-based control rules """
 input ApplicationControlDataRuleInput {
   accessMethod: [ApplicationControlAccessMethodInput!]! = []
   action: ApplicationControlAction! = BLOCK
@@ -10722,7 +10829,7 @@ input ApplicationControlDataRuleInput {
   tracking: PolicyTrackingInput! = {event:{enabled:false},alert:{enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}}
 }
 
-""" Configuration for data-based control rules """
+""" Input form of configuration for data-based control rules """
 input ApplicationControlDataRuleUpdateInput {
   accessMethod: [ApplicationControlAccessMethodInput!]
   action: ApplicationControlAction
@@ -10743,19 +10850,19 @@ input ApplicationControlDataRuleUpdateInput {
   tracking: PolicyTrackingUpdateInput
 }
 
-""" DLP profile configuration """
+""" Input form of dLP profile configuration """
 input ApplicationControlDlpProfileInput {
   contentProfile: [DlpContentProfileRefInput!]! = []
   edmProfile: [DlpEdmProfileRefInput!]! = []
 }
 
-""" DLP profile configuration """
+""" Input form of dLP profile configuration """
 input ApplicationControlDlpProfileUpdateInput {
   contentProfile: [DlpContentProfileRefInput!]
   edmProfile: [DlpEdmProfileRefInput!]
 }
 
-""" File attribute matching configuration """
+""" Input form of file attribute matching configuration """
 input ApplicationControlFileAttributeInput {
   contentTypeGroupValues: [ApplicationControlContentTypeGroupRefInput!]! = []
   contentTypeValues: [ApplicationControlContentTypeRefInput!]! = []
@@ -10764,7 +10871,7 @@ input ApplicationControlFileAttributeInput {
   value: String
 }
 
-""" Configuration for file-based control rules """
+""" Input form of configuration for file-based control rules """
 input ApplicationControlFileRuleInput {
   accessMethod: [ApplicationControlAccessMethodInput!]! = []
   action: ApplicationControlAction! = BLOCK
@@ -10784,7 +10891,7 @@ input ApplicationControlFileRuleInput {
   tracking: PolicyTrackingInput! = {event:{enabled:false},alert:{enabled:false,frequency:HOURLY,subscriptionGroup:[],webhook:[],mailingList:[]}}
 }
 
-""" Configuration for file-based control rules """
+""" Input form of configuration for file-based control rules """
 input ApplicationControlFileRuleUpdateInput {
   accessMethod: [ApplicationControlAccessMethodInput!]
   action: ApplicationControlAction
@@ -10804,30 +10911,34 @@ input ApplicationControlFileRuleUpdateInput {
   tracking: PolicyTrackingUpdateInput
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Policy Input. """
 input ApplicationControlPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Policy Mutation Input. """
 input ApplicationControlPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Policy Update Input. """
 input ApplicationControlPolicyUpdateInput {
   additionalAttributes: ApplicationControlConfigInput
   state: PolicyToggleState
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Remove Rule Input. """
 input ApplicationControlRemoveRuleInput {
   id: ID!
 }
 
-""" Application risk """
+""" Input form of application risk """
 input ApplicationControlRiskCriteriaInput {
   risk: ApplicationRisk!
   riskOperator: ApplicationControlOperator! = IS
 }
 
-""" Security attributes """
+""" Input form of security attributes """
 input ApplicationControlSecurityAttributesInput {
   auditTrail: ApplicationControlAttributeValue! = ANY
   encryptionAtRest: ApplicationControlAttributeValue! = ANY
@@ -10840,7 +10951,7 @@ input ApplicationControlSecurityAttributesInput {
   trustedCertificate: ApplicationControlAttributeValue! = ANY
 }
 
-""" Security attributes """
+""" Input form of security attributes """
 input ApplicationControlSecurityAttributesUpdateInput {
   auditTrail: ApplicationControlAttributeValue
   encryptionAtRest: ApplicationControlAttributeValue
@@ -10853,7 +10964,7 @@ input ApplicationControlSecurityAttributesUpdateInput {
   trustedCertificate: ApplicationControlAttributeValue
 }
 
-""" Source traffic matching configuration """
+""" Input form of source traffic matching configuration """
 input ApplicationControlSourceInput {
   country: [CountryRefInput!]! = []
   floatingSubnet: [FloatingSubnetRefInput!]! = []
@@ -10871,7 +10982,7 @@ input ApplicationControlSourceInput {
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
-""" Source traffic matching configuration """
+""" Input form of source traffic matching configuration """
 input ApplicationControlSourceUpdateInput {
   country: [CountryRefInput!]
   floatingSubnet: [FloatingSubnetRefInput!]
@@ -10889,13 +11000,14 @@ input ApplicationControlSourceUpdateInput {
   usersGroup: [UsersGroupRefInput!]
 }
 
-""" Tenant matching configuration """
+""" Input form of tenant matching configuration """
 input ApplicationControlTenantInput {
   operator: ApplicationControlOperator = IS
   value: String
   valueSet: StringValueSetRefInput
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Update Rule Data Input. """
 input ApplicationControlUpdateRuleDataInput {
   applicationRule: ApplicationControlApplicationRuleUpdateInput
   dataRule: ApplicationControlDataRuleUpdateInput
@@ -10906,6 +11018,7 @@ input ApplicationControlUpdateRuleDataInput {
   ruleType: ApplicationControlRuleType
 }
 
+""" Input values used to identify or change Application Control policy data for Application Control Update Rule Input. """
 input ApplicationControlUpdateRuleInput {
   id: ID!
   rule: ApplicationControlUpdateRuleDataInput!
@@ -11034,6 +11147,7 @@ input BgpTrackingInput {
   subscriptionId: ID!
 }
 
+""" Filter conditions for Boolean values. """
 input BooleanFilterInput {
   eq: Boolean
   neq: Boolean
@@ -11394,6 +11508,7 @@ input CopilotUpdateAiAgentModeInput {
   enabled: Boolean!
 }
 
+""" Filters by country reference. """
 input CountryRefFilterInput {
   eq: CountryRefInput
   in: [CountryRefInput!]
@@ -12382,10 +12497,12 @@ input HardwareShipmentInput {
 }
 
 input HardwareShippingSettingsUpdateSettingsInput {
-  allowEditing: HardwareShippingEnablement! = INHERIT
+  allowEditing: Boolean
+  allowEditingAudience: HardwareShippingAudience
   incotermRestrictionIncludeSelf: Boolean!
   restrictedIncoterm: [Incoterms!]!
-  shippingCostVisibility: HardwareShippingEnablement! = INHERIT
+  shippingCostVisibility: Boolean
+  shippingCostVisibilityAudience: HardwareShippingAudience
 }
 
 input HardwareSortInput {
@@ -12426,6 +12543,7 @@ input IPAddressFilterInput {
   within: NetworkSubnet
 }
 
+""" Filter conditions for ID values. """
 input IdFilterInput {
   eq: ID
   in: [ID!]
@@ -12487,6 +12605,7 @@ input InternetFirewallActionConfigUpdateInput {
   userNotification: [UserNotificationTemplateRefInput!]
 }
 
+""" Configuration supplied when working with internet firewall add rule data. """
 input InternetFirewallAddRuleDataInput {
   action: InternetFirewallActionEnum! = BLOCK
   actionConfig: InternetFirewallActionConfigInput! = {userNotification:[],rbiProfile:[]}
@@ -12514,11 +12633,13 @@ input InternetFirewallAddRuleInput {
   rule: InternetFirewallAddRuleDataInput!
 }
 
+""" Configuration supplied when working with internet firewall add sub policy data. """
 input InternetFirewallAddSubPolicyDataInput {
   description: String!
   name: String!
 }
 
+""" Configuration supplied when working with internet firewall add sub policy. """
 input InternetFirewallAddSubPolicyInput {
   at: PolicyRulePositionInput!
   policy: InternetFirewallAddSubPolicyDataInput
@@ -12575,36 +12696,43 @@ input InternetFirewallDestinationUpdateInput {
   subnet: [NetworkSubnet!]
 }
 
+""" Configuration supplied when working with internet firewall policy. """
 input InternetFirewallPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Configuration supplied when working with internet firewall policy list filter. """
 input InternetFirewallPolicyListFilterInput {
   id: [IdFilterInput!]
   name: [StringFilterInput!]
   policyLevel: [PolicyLevelEnumFilterInput!]
 }
 
+""" Configuration supplied when working with internet firewall policy list. """
 input InternetFirewallPolicyListInput {
   filter: InternetFirewallPolicyListFilterInput
   paging: PagingInput! = {limit:100,from:0}
   sort: InternetFirewallPolicyListSortInput! = {name:{direction:ASC,priority:1},policyLevel:{direction:ASC,priority:2}}
 }
 
+""" Configuration supplied when working with internet firewall policy list sort. """
 input InternetFirewallPolicyListSortInput {
   name: SortOrderInput
   policyLevel: SortOrderInput
 }
 
+""" Selects the working policy revision targeted by Internet Firewall policy mutations. """
 input InternetFirewallPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Reference used to select an existing internet firewall policy in account-specific configuration. """
 input InternetFirewallPolicyRefInput {
   by: ObjectRefBy!
   input: String!
 }
 
+""" Configuration supplied when working with internet firewall policy update. """
 input InternetFirewallPolicyUpdateInput {
   state: PolicyToggleState
 }
@@ -12614,6 +12742,7 @@ input InternetFirewallRemoveRuleInput {
   id: ID!
 }
 
+""" Configuration supplied when working with internet firewall remove sub policy. """
 input InternetFirewallRemoveSubPolicyInput {
   ref: InternetFirewallPolicyRefInput!
 }
@@ -12678,6 +12807,7 @@ input InternetFirewallSourceUpdateInput {
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Configuration supplied when working with internet firewall update rule data. """
 input InternetFirewallUpdateRuleDataInput {
   action: InternetFirewallActionEnum
   actionConfig: InternetFirewallActionConfigUpdateInput
@@ -12699,6 +12829,7 @@ input InternetFirewallUpdateRuleDataInput {
   tracking: PolicyTrackingUpdateInput
 }
 
+""" Configuration supplied when working with internet firewall update rule. """
 input InternetFirewallUpdateRuleInput {
   id: ID!
   rule: InternetFirewallUpdateRuleDataInput!
@@ -13865,6 +13996,7 @@ input PopLocationAddAllocatedIpInput {
   type: PopLocationAllocatedIpType! = BYOIP
 }
 
+""" Input for creating a BGP profile. """
 input PopLocationAddBgpProfileInput {
   communities: [BgpCommunityInput!]!
   description: String
@@ -13898,6 +14030,7 @@ input PopLocationAllocatedIpInput {
   filter: PopLocationAllocatedIpFilterInput
 }
 
+""" Filters by allocated IP type. """
 input PopLocationAllocatedIpTypeFilterInput {
   eq: PopLocationAllocatedIpType
   in: [PopLocationAllocatedIpType!]
@@ -13905,10 +14038,12 @@ input PopLocationAllocatedIpTypeFilterInput {
   nin: [PopLocationAllocatedIpType!]
 }
 
+""" Filters PoP locations by the cloud interconnect options they offer. """
 input PopLocationCloudInterconnectFilterInput {
   taggingMethod: TaggingMethodFilterInput
 }
 
+""" Filter criteria for the popLocationList query. """
 input PopLocationFilterInput {
   country: CountryRefFilterInput
   id: IdFilterInput
@@ -13919,6 +14054,7 @@ input PopLocationFilterInput {
   siteLicenseRegion: StringFilterInput
 }
 
+""" Filters by PoP location reference. """
 input PopLocationRefFilterInput {
   eq: PopLocationRefInput
   in: [PopLocationRefInput!]
@@ -13953,6 +14089,7 @@ input PopLocationUpdateAllocatedIpDescriptionInput {
   ip: IPAddress!
 }
 
+""" Input for updating a BGP profile. Omitted fields keep their current values. """
 input PopLocationUpdateBgpProfileInput {
   communities: [BgpCommunityInput!]
   description: String
@@ -14009,6 +14146,7 @@ input PostureCheckResultListFilterInput {
   categoryId: [IdFilterInput!]
   checkId: [IdFilterInput!]
   checkType: [AdvancedStringFilterInput!]
+  combinedStatus: [PostureCombinedStatusFilterInput!]
   complianceControl: [AdvancedStringFilterInput!]
   complianceFramework: [AdvancedStringFilterInput!]
   findingName: [AdvancedStringFilterInput!]
@@ -14060,6 +14198,14 @@ input PostureCheckResultSortInput {
 input PostureCheckSummaryInput {
   filter: PostureCheckResultListFilterInput
   newCheckDaysThreshold: Int
+}
+
+""" Comparison operators for filtering checks by combined status. """
+input PostureCombinedStatusFilterInput {
+  eq: PostureCombinedStatus
+  in: [PostureCombinedStatus!]
+  neq: PostureCombinedStatus
+  nin: [PostureCombinedStatus!]
 }
 
 """ Filter for the daily Posture summary list query. """
@@ -14402,6 +14548,7 @@ input RbiProfileRefInput {
   input: String!
 }
 
+""" Configuration supplied when working with remote port fwd add rule data. """
 input RemotePortFwdAddRuleDataInput {
   description: String! = ""
   enabled: Boolean!
@@ -14422,14 +14569,17 @@ input RemotePortFwdAddRuleInput {
   rule: RemotePortFwdAddRuleDataInput!
 }
 
+""" Configuration supplied when working with remote port fwd policy. """
 input RemotePortFwdPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Selects the working policy revision targeted by Remote Port Forwarding policy mutations. """
 input RemotePortFwdPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Configuration supplied when working with remote port fwd policy update. """
 input RemotePortFwdPolicyUpdateInput {
   state: PolicyToggleState
 }
@@ -14461,6 +14611,7 @@ input RemotePortFwdRemoveRuleInput {
   id: ID!
 }
 
+""" Configuration supplied when working with remote port fwd update rule data. """
 input RemotePortFwdUpdateRuleDataInput {
   description: String
   enabled: Boolean
@@ -14475,6 +14626,7 @@ input RemotePortFwdUpdateRuleDataInput {
   tracking: PolicyRuleTrackingAlertUpdateInput
 }
 
+""" Configuration supplied when working with remote port fwd update rule. """
 input RemotePortFwdUpdateRuleInput {
   id: ID!
   rule: RemotePortFwdUpdateRuleDataInput!
@@ -16079,9 +16231,10 @@ input TimeFramePredicate {
   timeFrameModifier: TimeFrameModifier
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Add Rule Data Input. """
 input TlsInspectAddRuleDataInput {
   action: TlsInspectAction! = INSPECT
-  application: TlsInspectApplicationInput! = {application:[],appCategory:[],country:[],customApp:[],customCategory:[],customServiceIp:[],domain:[],fqdn:[],subnet:[],ip:[],ipRange:[],globalIpRange:[],customService:[],remoteAsn:[],service:[],tlsInspectCategory:[]}
+  application: TlsInspectApplicationInput! = {application:[],appCategory:[],country:[],customApp:[],customCategory:[],customServiceIp:[],domain:[],fqdn:[],subnet:[],ip:[],ipRange:[],globalIpRange:[],customService:[],remoteAsn:[],service:[],tlsInspectCategory:[],group:[]}
   connectionOrigin: ConnectionOriginEnum! = ANY@deprecated(reason: "use connectionsOriginList instead. Planned end-of-life (EoL) date: January 31, 2027.")
   connectionsOriginList: [ConnectionOriginsEnum!]! = []
   country: [CountryRefInput!]! = []
@@ -16094,6 +16247,7 @@ input TlsInspectAddRuleDataInput {
   untrustedCertificateAction: TlsInspectUntrustedCertificateAction! = ALLOW
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Add Rule Input. """
 input TlsInspectAddRuleInput {
   at: PolicyRulePositionInput
   rule: TlsInspectAddRuleDataInput!
@@ -16111,6 +16265,7 @@ input TlsInspectApplicationInput {
   domain: [CustomDomain!]! = []
   fqdn: [Fqdn!]! = []
   globalIpRange: [GlobalIpRangeRefInput!]! = []
+  group: [GroupRefInput!]! = []
   ip: [IPAddress!]! = []
   ipRange: [IpAddressRangeInput!]! = []
   remoteAsn: [Asn32!]! = []
@@ -16131,6 +16286,7 @@ input TlsInspectApplicationUpdateInput {
   domain: [CustomDomain!]
   fqdn: [Fqdn!]
   globalIpRange: [GlobalIpRangeRefInput!]
+  group: [GroupRefInput!]
   ip: [IPAddress!]
   ipRange: [IpAddressRangeInput!]
   remoteAsn: [Asn32!]
@@ -16139,29 +16295,34 @@ input TlsInspectApplicationUpdateInput {
   tlsInspectCategory: [TlsInspectSystemCategory!]
 }
 
+""" Input form of default rule settings for the TLS Inspection policy """
 input TlsInspectConfigInput {
   defaultRuleAction: TlsInspectAction! = INSPECT
   defaultRuleUntrustedCertificateAction: TlsInspectUntrustedCertificateAction! = ALLOW
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Policy Input. """
 input TlsInspectPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Policy Mutation Input. """
 input TlsInspectPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Policy Update Input. """
 input TlsInspectPolicyUpdateInput {
   additionalAttributes: TlsInspectConfigInput
   state: PolicyToggleState
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Remove Rule Input. """
 input TlsInspectRemoveRuleInput {
   id: ID!
 }
 
-""" Input of the settings for Source of an TLS inspection rule """
+""" Input form of returns the settings for Source of an TLS inspection rule """
 input TlsInspectSourceInput {
   floatingSubnet: [FloatingSubnetRefInput!]! = []
   globalIpRange: [GlobalIpRangeRefInput!]! = []
@@ -16178,7 +16339,7 @@ input TlsInspectSourceInput {
   usersGroup: [UsersGroupRefInput!]! = []
 }
 
-""" Input of the settings for Source of an TLS inspection rule """
+""" Input form of returns the settings for Source of an TLS inspection rule """
 input TlsInspectSourceUpdateInput {
   floatingSubnet: [FloatingSubnetRefInput!]
   globalIpRange: [GlobalIpRangeRefInput!]
@@ -16195,6 +16356,7 @@ input TlsInspectSourceUpdateInput {
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Update Rule Data Input. """
 input TlsInspectUpdateRuleDataInput {
   action: TlsInspectAction
   application: TlsInspectApplicationUpdateInput
@@ -16210,6 +16372,7 @@ input TlsInspectUpdateRuleDataInput {
   untrustedCertificateAction: TlsInspectUntrustedCertificateAction
 }
 
+""" Input values used to identify or change TLS Inspection policy data for Tls Inspect Update Rule Input. """
 input TlsInspectUpdateRuleInput {
   id: ID!
   rule: TlsInspectUpdateRuleDataInput!
@@ -16976,11 +17139,12 @@ input WanFirewallActionConfigUpdateInput {
   userNotification: [UserNotificationTemplateRefInput!]
 }
 
+""" Configuration supplied when working with wan firewall add rule data. """
 input WanFirewallAddRuleDataInput {
   action: WanFirewallActionEnum! = BLOCK
   actionConfig: WanFirewallActionConfigInput! = {userNotification:[]}
   activePeriod: PolicyRuleActivePeriodInput! = {useEffectiveFrom:false,useExpiresAt:false}
-  application: WanFirewallApplicationInput! = {application:[],appCategory:[],customApp:[],customCategory:[],sanctionedAppsCategory:[],domain:[],fqdn:[],ip:[],subnet:[],ipRange:[],globalIpRange:[]}
+  application: WanFirewallApplicationInput! = {application:[],appCategory:[],customApp:[],customCategory:[],sanctionedAppsCategory:[],domain:[],fqdn:[],ip:[],subnet:[],ipRange:[],globalIpRange:[],group:[]}
   connectionOrigin: ConnectionOriginEnum! = ANY@deprecated(reason: "use connectionsOriginList instead. Planned end-of-life (EoL) date: November 13, 2026.")
   connectionsOriginList: [ConnectionOriginsEnum!]! = []
   country: [CountryRefInput!]! = []
@@ -17005,11 +17169,13 @@ input WanFirewallAddRuleInput {
   rule: WanFirewallAddRuleDataInput!
 }
 
+""" Configuration supplied when working with wan firewall add sub policy data. """
 input WanFirewallAddSubPolicyDataInput {
   description: String!
   name: String!
 }
 
+""" Configuration supplied when working with wan firewall add sub policy. """
 input WanFirewallAddSubPolicyInput {
   at: PolicyRulePositionInput!
   policy: WanFirewallAddSubPolicyDataInput
@@ -17025,6 +17191,7 @@ input WanFirewallApplicationInput {
   domain: [CustomDomain!]! = []
   fqdn: [Fqdn!]! = []
   globalIpRange: [GlobalIpRangeRefInput!]! = []
+  group: [GroupRefInput!]! = []
   ip: [IPAddress!]! = []
   ipRange: [IpAddressRangeInput!]! = []
   sanctionedAppsCategory: [SanctionedAppsCategoryRefInput!]! = []
@@ -17040,6 +17207,7 @@ input WanFirewallApplicationUpdateInput {
   domain: [CustomDomain!]
   fqdn: [Fqdn!]
   globalIpRange: [GlobalIpRangeRefInput!]
+  group: [GroupRefInput!]
   ip: [IPAddress!]
   ipRange: [IpAddressRangeInput!]
   sanctionedAppsCategory: [SanctionedAppsCategoryRefInput!]
@@ -17080,36 +17248,43 @@ input WanFirewallDestinationUpdateInput {
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Configuration supplied when working with wan firewall policy. """
 input WanFirewallPolicyInput {
   revision: PolicyRevisionInput
 }
 
+""" Configuration supplied when working with wan firewall policy list filter. """
 input WanFirewallPolicyListFilterInput {
   id: [IdFilterInput!]
   name: [StringFilterInput!]
   policyLevel: [PolicyLevelEnumFilterInput!]
 }
 
+""" Configuration supplied when working with wan firewall policy list. """
 input WanFirewallPolicyListInput {
   filter: WanFirewallPolicyListFilterInput
   paging: PagingInput! = {limit:100,from:0}
   sort: WanFirewallPolicyListSortInput! = {name:{direction:ASC,priority:1},policyLevel:{direction:ASC,priority:2}}
 }
 
+""" Configuration supplied when working with wan firewall policy list sort. """
 input WanFirewallPolicyListSortInput {
   name: SortOrderInput
   policyLevel: SortOrderInput
 }
 
+""" Selects the working policy revision targeted by WAN Firewall policy mutations. """
 input WanFirewallPolicyMutationInput {
   revision: PolicyMutationRevisionInput
 }
 
+""" Reference used to select an existing wan firewall policy in account-specific configuration. """
 input WanFirewallPolicyRefInput {
   by: ObjectRefBy!
   input: String!
 }
 
+""" Configuration supplied when working with wan firewall policy update. """
 input WanFirewallPolicyUpdateInput {
   state: PolicyToggleState
 }
@@ -17119,13 +17294,14 @@ input WanFirewallRemoveRuleInput {
   id: ID!
 }
 
+""" Configuration supplied when working with wan firewall remove sub policy. """
 input WanFirewallRemoveSubPolicyInput {
   ref: WanFirewallPolicyRefInput!
 }
 
 """ Exceptions define when a rule is ignored, and the firewall policy evaluation continues with the lower priority rules. """
 input WanFirewallRuleExceptionInput {
-  application: WanFirewallApplicationInput! = {application:[],appCategory:[],customApp:[],customCategory:[],sanctionedAppsCategory:[],domain:[],fqdn:[],ip:[],subnet:[],ipRange:[],globalIpRange:[]}
+  application: WanFirewallApplicationInput! = {application:[],appCategory:[],customApp:[],customCategory:[],sanctionedAppsCategory:[],domain:[],fqdn:[],ip:[],subnet:[],ipRange:[],globalIpRange:[],group:[]}
   connectionOrigin: ConnectionOriginEnum! = ANY@deprecated(reason: "use connectionsOriginList instead. Planned end-of-life (EoL) date: November 13, 2026.")
   connectionsOriginList: [ConnectionOriginsEnum!]! = []
   country: [CountryRefInput!]! = []
@@ -17185,6 +17361,7 @@ input WanFirewallSourceUpdateInput {
   usersGroup: [UsersGroupRefInput!]
 }
 
+""" Configuration supplied when working with wan firewall update rule data. """
 input WanFirewallUpdateRuleDataInput {
   action: WanFirewallActionEnum
   actionConfig: WanFirewallActionConfigUpdateInput
@@ -17208,6 +17385,7 @@ input WanFirewallUpdateRuleDataInput {
   tracking: PolicyTrackingUpdateInput
 }
 
+""" Configuration supplied when working with wan firewall update rule. """
 input WanFirewallUpdateRuleInput {
   id: ID!
   rule: WanFirewallUpdateRuleDataInput!
@@ -19053,6 +19231,10 @@ enum EventFieldName {
   affected_entities
   """ The estimated risk level of the AI threat. CMA Name: Ai App Risk Level """
   ai_app_risk_level
+  """ A unique identifier for the AI Gateway API key associated with the event. CMA Name: AI Gateway Key ID """
+  ai_gateway_key_id
+  """ The name of the AI Gateway API key associated with the event. CMA Name: AI Gateway Key Name """
+  ai_gateway_key_name
   """ AI Proxy rule name. CMA Name: AI Proxy Rule Name """
   ai_proxy_rule_name
   """ AI Findings reason text from the feed. CMA Name: AI Reason """
@@ -19382,6 +19564,10 @@ enum EventFieldName {
   guest_user
   """ Identifies the agent environment or client generating the interaction. CMA Name: Harness """
   harness
+  """ A unique identifier for the homegrown AI agent associated with the event. CMA Name: Homegrown Agent ID """
+  homegrown_agent_id
+  """ The name of the homegrown AI agent associated with the event. CMA Name: Homegrown Agent Name """
+  homegrown_agent_name
   """ IP address of host related to event. CMA Name: Host IP """
   host_ip
   """ MAC address of host related to event. CMA Name: Host MAC Address """
@@ -19608,6 +19794,8 @@ enum EventFieldName {
   session_id
   """ Severity defined for the rule. CMA Name: Severity """
   severity
+  """ The type of audience a file or item is shared with. CMA Name: Sharing Audience """
+  sharing_audience
   """ Sharing Options for the file (such as SharePoint). CMA Name: Sharing Scope """
   sharing_scope
   """ Sign In Types. CMA Name: Sign In Types """
@@ -19688,6 +19876,10 @@ enum EventFieldName {
   CMA Name: Status
   """
   status
+  """ Story entities on the source and destination sides, with their parent-child relations. Only available for native data integration created in the CMA and eventsFeed API. Not available in the events or eventsTimeSeries API. """
+  story_entities
+  """ Links between source and destination story entities. Only available for native data integration created in the CMA and eventsFeed API. Not available in the events or eventsTimeSeries API. """
+  story_entity_links
   """ Story Id. CMA Name: Story ID """
   story_id
   """ Name of subnet as defined in Cato Management Application. CMA Name: Subnet Name """
@@ -19939,11 +20131,17 @@ enum GraphType {
 
 """ Member types that can be referenced in a group. """
 enum GroupMemberRefType {
+  APPLICATION
+  APPLICATION_CATEGORY
+  CUSTOM_APPLICATION
   DEVICE
+  DOMAIN
   FLOATING_SUBNET
+  FQDN
   GLOBAL_IP_RANGE
   HOST
   NETWORK_INTERFACE
+  SERVICE
   SITE
   SITE_NETWORK_SUBNET
   VLAN
@@ -19964,14 +20162,24 @@ enum HaSubStatus {
   ok
 }
 
-""" Whether this account overrides an inherited shipping setting. """
+""" Accounts that may use a shipping capability, subject to restrictions inherited from ancestors. """
+enum HardwareShippingAudience {
+  """ This account and all its descendants. """
+  ALL
+  """ This account and its partner descendants. """
+  SELF_AND_PARTNERS
+  """ This account only. """
+  SELF_ONLY
+}
+
+""" The effective state of a shipping setting for this account. """
 enum HardwareShippingEnablement {
-  """ Disable this setting for this account unless a child overrides it. """
+  """ Legacy value retained for compatibility. Shipping audience settings only restrict descendants. """
   DISABLED
-  """ Enable this setting for this account, overriding any ancestor setting. """
+  """ The setting is available to this account under the inherited policy. """
   ENABLED
-  """ Use the nearest ancestor's override, or enable the setting when none is configured. """
-  INHERIT
+  """ An ancestor's shipping policy excludes this account. """
+  RESTRICTED_BY_PARENT
 }
 
 enum IPSecV2InterfaceId {
@@ -20106,6 +20314,8 @@ enum LicenseSku {
   CATO_AGTP
   """ Cato Agentic Threat Prevention (AGTP) quantity-based SKU """
   CATO_AGTP_Q
+  """ Cato AI Security for Agents SKU, quantity in 1M-token units """
+  CATO_AI_SEC_AG
   """ Cato AI Security Applications SKU """
   CATO_AI_SEC_APP
   """ Cato AI Security Applications Group SKU """
@@ -20114,6 +20324,8 @@ enum LicenseSku {
   CATO_AI_SEC_APP_U
   """ Cato AI Security Users SKU """
   CATO_AI_SEC_U
+  """ Cato AI Security for Workforce SASE """
+  CATO_AI_SEC_WF
   """ Cato Anti Malware (legacy) service SKU """
   CATO_ANTI_MALWARE
   """ Cato Anti Malware Next Generation (legacy) service SKU """
@@ -20723,11 +20935,16 @@ enum PolicyToggleState {
   ENABLED
 }
 
+""" Source of an allocated IP address. """
 enum PopLocationAllocatedIpType {
   BYOIP
   SYSTEM
 }
 
+"""
+Lifecycle state of a BYOIP subnet. PENDING_* and FAILED_* values mark an operation that is in
+progress or that failed.
+"""
 enum PopLocationByoipSubnetState {
   ADVERTISED
   DEPROVISIONED
@@ -20795,6 +21012,22 @@ enum PostureCheckEventType {
   STATUS_CHANGED
   """ A check was enabled or disabled. """
   SUPPRESSED_STATUS_CHANGED
+}
+
+""" The status of a Posture Check, with disabled taking precedence over muted, and muted taking precedence over the evaluation result. """
+enum PostureCombinedStatus {
+  """ The check is disabled (suppressed), regardless of its mute or evaluation status. """
+  DISABLED
+  """ The enabled, unmuted check failed and still requires attention. """
+  FAILED
+  """ The check is enabled and muted, regardless of its evaluation result. """
+  MUTED
+  """ The enabled, unmuted check does not apply to the account's current configuration. """
+  NOT_APPLICABLE
+  """ The enabled, unmuted check passed, or all associated findings are resolved or otherwise handled. """
+  PASSED
+  """ The enabled, unmuted check was remediated and is awaiting confirmation by reevaluation. """
+  PENDING
 }
 
 """ Dimensions available for peer-group Posture score comparisons. """
@@ -21790,6 +22023,7 @@ enum TimeseriesMetricType {
   tunnelAge
 }
 
+""" Supported selections for Tls Inspect Action. """
 enum TlsInspectAction {
   BYPASS
   INSPECT
@@ -21803,6 +22037,7 @@ enum TlsInspectSystemCategory {
   SAFE_TO_INSPECT_DOMAINS
 }
 
+""" Supported selections for Tls Inspect Untrusted Certificate Action. """
 enum TlsInspectUntrustedCertificateAction {
   ALLOW
   BLOCK

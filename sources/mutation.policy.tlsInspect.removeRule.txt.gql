@@ -138,6 +138,10 @@ mutation policyTlsInspectRemoveRule ($tlsInspectRemoveRuleInput: TlsInspectRemov
 								name
 							}
 							tlsInspectCategory
+							group {
+								id
+								name
+							}
 						}
 						action
 						untrustedCertificateAction

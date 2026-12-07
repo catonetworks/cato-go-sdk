@@ -90,6 +90,9 @@ mutation updateSiteBwLicense ($accountId: ID!, $input: UpdateSiteBwLicenseInput!
 				... on AISecurityApplicationsLicense {
 					total
 				}
+				... on AISecurityAgentsLicense {
+					total
+				}
 				... on MspCasbUsersLicense {
 					total
 				}
