@@ -86,6 +86,7 @@ const PolicyDocumentInternetFirewallRulesIndex = `query policy ( $accountId:ID! 
 						index
 						description
 						section  {
+							subPolicyId
 							id
 							name
 						}
@@ -125,6 +126,7 @@ const PolicyDocumentInternetFirewallSectionsIndex = `query policy ( $accountId:I
 						updatedBy 
 					}
 					section {
+						subPolicyId
 						id 
 						name 
 					}
@@ -185,6 +187,7 @@ const PolicyDocumentInternetFirewall = `query policy ($internetFirewallPolicyInp
 						description
 						index
 						section {
+							subPolicyId
 							id
 							name
 						}
@@ -474,6 +477,7 @@ const PolicyDocumentInternetFirewall = `query policy ($internetFirewallPolicyInp
 						updatedBy
 					}
 					section {
+						subPolicyId
 						id
 						name
 					}

@@ -41,7 +41,8 @@ Unknown GraphQL enum strings are preserved for forward-compatible response decod
 			{{- with .Description }}
 				{{.|prefixLines "// "}}
 			{{- end}}
-			{{ $field.GoName }} {{$field.Type | ref}} `{{$field.Tag}}`
+            {{- $sourceParts := strSplit $model.Name "SourceUpdateInput" }}
+            {{ $field.GoName }} {{$field.Type | ref}} {{if and (eq (len $sourceParts) 2) (eq (index $sourceParts 1) "")}}`json:"{{$field.Name}},omitzero"`{{else}}`{{$field.Tag}}`{{end}}
 		{{- end }}
 	}
 

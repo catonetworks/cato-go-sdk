@@ -33,6 +33,7 @@ query policy(
             description
             index
             section {
+              subPolicyId
               id
               name
             }
@@ -374,6 +375,7 @@ query policy(
             updatedBy
           }
           section {
+            subPolicyId
             id
             name
           }

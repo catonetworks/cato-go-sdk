@@ -272,4 +272,8 @@ make generate-check
 
 ### Examples
 
+`Hardware(ctx, accountID, searchInput)` retains its inventory-query signature.
+Use `HardwareEstimateShippingCost(ctx, accountID, input)` when requesting a
+shipping estimate; ordinary inventory reads do not require shipment inputs.
+
 Additional examples can be found in the [examples](examples/) folder.

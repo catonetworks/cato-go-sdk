@@ -1,0 +1,16 @@
+query hardwareEstimateShippingCost($accountId: ID!, $input: HardwareEstimateShippingCostInput!) {
+  hardware(accountId: $accountId) {
+    estimateShippingCost(input: $input) {
+      cost
+      items {
+        productName
+        quantity
+        country
+        incoterm
+        price
+      }
+      numberOfCountries
+      hasUncalculatedCosts
+    }
+  }
+}

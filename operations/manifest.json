@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "cli_commit_sha": "b2c5f66f83fc672450e2676a3927c52954eda1e1",
+  "cli_commit_sha": "0c7948e0b19f8d7162695f9d3d8ee2f4fe606194",
   "operations": [
     {
       "key": "mutation.access",
@@ -9301,14 +9301,25 @@
       "sdk_name": "hardware",
       "variables": [
         "accountId",
-        "hardwareSearchInput",
-        "hardwareEstimateShippingCostInput"
+        "hardwareSearchInput"
       ],
-      "document_sha256": "d153e32881f1298c91098d2eeb805addc9167a1e91ca617d2e95ad78a359dd8f",
+      "document_sha256": "ce0611cd5a8f8ae1e3ffb7438128112af584e593dd86b498357d6bcbe1844865",
       "cli_file": "queryPayloads/query.hardware.txt",
       "cli_name": "hardware",
       "cli_sha256": "f1e893183634c3bf0980b920c0354def51ece353364f586c99ee748856eed31d",
       "status": "imported"
+    },
+    {
+      "key": "query.hardware.estimateShippingCost",
+      "kind": "query",
+      "sdk_file": "sources/query.hardware.estimateShippingCost.gql",
+      "sdk_name": "hardwareEstimateShippingCost",
+      "variables": [
+        "accountId",
+        "input"
+      ],
+      "document_sha256": "df55c95fa8f1b8ae8f5dc6e0ba5a252071223601e778363103f1eb89d1d902ed",
+      "status": "sdk_only"
     },
     {
       "key": "query.hardwareManagement",
@@ -9821,7 +9832,7 @@
         "wanFirewallPolicyInput",
         "accountId"
       ],
-      "document_sha256": "410dce5b1df0390aed6d29df27205f75027ccf37f8d560619f2f98aa162ff26d",
+      "document_sha256": "8e6250e3ca506de69ccde6e2243e2e02bfafa7d4f5261d892b1d37eb53e836ac",
       "status": "sdk_only"
     },
     {
@@ -9983,10 +9994,10 @@
         "accountId",
         "internetFirewallPolicyInput"
       ],
-      "document_sha256": "4c87dddb3e5ca9486b7c037b5c17c838d8dacaf2f4d2e41473bf04035e5800c6",
+      "document_sha256": "bc127365a3e82834299a8d26f9c1981cbe997a91c8a80d12d37c9447df9fa705",
       "cli_file": "queryPayloads/query.policy.internetFirewall.policy.txt",
       "cli_name": "policyInternetFirewallPolicy",
-      "cli_sha256": "525ef866bae4a2c893a80b77d984d0b0ecb7facefc04b898d3c4fe0bd5c2d0cc",
+      "cli_sha256": "b020fc4637774b380d15436c7e8241057d011ac705c1e8b584195500defb0c60",
       "status": "mapped"
     },
     {
