@@ -337323,8 +337323,9 @@ func (t *Policy_Policy_InternetFirewall_Policy_Rules_Audit) GetUpdatedTime() str
 }
 
 type Policy_Policy_InternetFirewall_Policy_Rules_Rule_Section struct {
-	ID   string "json:\"id\" graphql:\"id\""
-	Name string "json:\"name\" graphql:\"name\""
+	ID          string  "json:\"id\" graphql:\"id\""
+	Name        string  "json:\"name\" graphql:\"name\""
+	SubPolicyID *string "json:\"subPolicyId,omitempty\" graphql:\"subPolicyId\""
 }
 
 func (t *Policy_Policy_InternetFirewall_Policy_Rules_Rule_Section) GetID() string {
@@ -337338,6 +337339,12 @@ func (t *Policy_Policy_InternetFirewall_Policy_Rules_Rule_Section) GetName() str
 		t = &Policy_Policy_InternetFirewall_Policy_Rules_Rule_Section{}
 	}
 	return t.Name
+}
+func (t *Policy_Policy_InternetFirewall_Policy_Rules_Rule_Section) GetSubPolicyID() *string {
+	if t == nil {
+		t = &Policy_Policy_InternetFirewall_Policy_Rules_Rule_Section{}
+	}
+	return t.SubPolicyID
 }
 
 type Policy_Policy_InternetFirewall_Policy_Rules_Rule_Source_Host struct {
@@ -339279,8 +339286,9 @@ func (t *Policy_Policy_InternetFirewall_Policy_Sections_Audit) GetUpdatedTime() 
 }
 
 type Policy_Policy_InternetFirewall_Policy_Sections_Section struct {
-	ID   string "json:\"id\" graphql:\"id\""
-	Name string "json:\"name\" graphql:\"name\""
+	ID          string  "json:\"id\" graphql:\"id\""
+	Name        string  "json:\"name\" graphql:\"name\""
+	SubPolicyID *string "json:\"subPolicyId,omitempty\" graphql:\"subPolicyId\""
 }
 
 func (t *Policy_Policy_InternetFirewall_Policy_Sections_Section) GetID() string {
@@ -339294,6 +339302,12 @@ func (t *Policy_Policy_InternetFirewall_Policy_Sections_Section) GetName() strin
 		t = &Policy_Policy_InternetFirewall_Policy_Sections_Section{}
 	}
 	return t.Name
+}
+func (t *Policy_Policy_InternetFirewall_Policy_Sections_Section) GetSubPolicyID() *string {
+	if t == nil {
+		t = &Policy_Policy_InternetFirewall_Policy_Sections_Section{}
+	}
+	return t.SubPolicyID
 }
 
 type Policy_Policy_InternetFirewall_Policy_Sections struct {
@@ -342337,8 +342351,9 @@ func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Metadata) G
 }
 
 type InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Section struct {
-	ID   string "json:\"id\" graphql:\"id\""
-	Name string "json:\"name\" graphql:\"name\""
+	ID          string  "json:\"id\" graphql:\"id\""
+	Name        string  "json:\"name\" graphql:\"name\""
+	SubPolicyID *string "json:\"subPolicyId,omitempty\" graphql:\"subPolicyId\""
 }
 
 func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Section) GetID() string {
@@ -342352,6 +342367,12 @@ func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Sectio
 		t = &InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Section{}
 	}
 	return t.Name
+}
+func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Section) GetSubPolicyID() *string {
+	if t == nil {
+		t = &InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Section{}
+	}
+	return t.SubPolicyID
 }
 
 type InternetFirewallPolicy_Policy_InternetFirewall_Policy_Rules_Rule_Source_Host struct {
@@ -344550,8 +344571,9 @@ func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Metadata
 }
 
 type InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Section struct {
-	ID   string "json:\"id\" graphql:\"id\""
-	Name string "json:\"name\" graphql:\"name\""
+	ID          string  "json:\"id\" graphql:\"id\""
+	Name        string  "json:\"name\" graphql:\"name\""
+	SubPolicyID *string "json:\"subPolicyId,omitempty\" graphql:\"subPolicyId\""
 }
 
 func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Section) GetID() string {
@@ -344565,6 +344587,12 @@ func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Section)
 		t = &InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Section{}
 	}
 	return t.Name
+}
+func (t *InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Section) GetSubPolicyID() *string {
+	if t == nil {
+		t = &InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections_Section{}
+	}
+	return t.SubPolicyID
 }
 
 type InternetFirewallPolicy_Policy_InternetFirewall_Policy_Sections struct {
@@ -468741,6 +468769,7 @@ const PolicyDocument = `query policy ($internetFirewallPolicyInput: InternetFire
 						description
 						index
 						section {
+							subPolicyId
 							id
 							name
 						}
@@ -469047,6 +469076,7 @@ const PolicyDocument = `query policy ($internetFirewallPolicyInput: InternetFire
 						updatedBy
 					}
 					section {
+						subPolicyId
 						id
 						name
 					}
@@ -469565,6 +469595,7 @@ const InternetFirewallPolicyDocument = `query internetFirewallPolicy ($accountId
 						description
 						index
 						section {
+							subPolicyId
 							id
 							name
 						}
@@ -469914,6 +469945,7 @@ const InternetFirewallPolicyDocument = `query internetFirewallPolicy ($accountId
 						}
 					}
 					section {
+						subPolicyId
 						id
 						name
 					}

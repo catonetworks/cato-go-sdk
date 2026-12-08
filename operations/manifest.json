@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "cli_commit_sha": "b2c5f66f83fc672450e2676a3927c52954eda1e1",
+  "cli_commit_sha": "0c7948e0b19f8d7162695f9d3d8ee2f4fe606194",
   "operations": [
     {
       "key": "mutation.access",
@@ -9821,7 +9821,7 @@
         "wanFirewallPolicyInput",
         "accountId"
       ],
-      "document_sha256": "410dce5b1df0390aed6d29df27205f75027ccf37f8d560619f2f98aa162ff26d",
+      "document_sha256": "8e6250e3ca506de69ccde6e2243e2e02bfafa7d4f5261d892b1d37eb53e836ac",
       "status": "sdk_only"
     },
     {
@@ -9983,10 +9983,10 @@
         "accountId",
         "internetFirewallPolicyInput"
       ],
-      "document_sha256": "4c87dddb3e5ca9486b7c037b5c17c838d8dacaf2f4d2e41473bf04035e5800c6",
+      "document_sha256": "bc127365a3e82834299a8d26f9c1981cbe997a91c8a80d12d37c9447df9fa705",
       "cli_file": "queryPayloads/query.policy.internetFirewall.policy.txt",
       "cli_name": "policyInternetFirewallPolicy",
-      "cli_sha256": "525ef866bae4a2c893a80b77d984d0b0ecb7facefc04b898d3c4fe0bd5c2d0cc",
+      "cli_sha256": "b020fc4637774b380d15436c7e8241057d011ac705c1e8b584195500defb0c60",
       "status": "mapped"
     },
     {

@@ -24,6 +24,7 @@ query internetFirewallPolicy ($accountId: ID!, $internetFirewallPolicyInput: Int
 						description
 						index
 						section {
+							subPolicyId
 							id
 							name
 						}
@@ -373,6 +374,7 @@ query internetFirewallPolicy ($accountId: ID!, $internetFirewallPolicyInput: Int
 						}
 					}
 					section {
+						subPolicyId
 						id
 						name
 					}
