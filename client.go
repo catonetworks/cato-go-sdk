@@ -614,7 +614,8 @@ type CatoClient interface {
 	GroupsMembers(ctx context.Context, groupRefInput cato_models.GroupRefInput, groupMembersListInput cato_models.GroupMembersListInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsMembers, error)
 	GroupsWhereUsed(ctx context.Context, groupRefInput cato_models.GroupRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsWhereUsed, error)
 	GroupsList(ctx context.Context, groupListInput *cato_models.GroupListInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsList, error)
-	Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, hardwareEstimateShippingCostInput cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error)
+	HardwareEstimateShippingCost(ctx context.Context, accountID string, input cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*HardwareEstimateShippingCost, error)
+	Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error)
 	HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, socketInventoryDistributionInput *cato_models.SocketInventoryDistributionInput, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error)
 	Licensing(ctx context.Context, accountID string, interceptors ...clientv2.RequestInterceptor) (*Licensing, error)
 	NetworkConfigDhcpOption(ctx context.Context, accountID string, networkConfigDhcpOptionRefInput cato_models.NetworkConfigDhcpOptionRefInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpOption, error)
@@ -319128,6 +319129,88 @@ func (t *GroupsList_Groups) GetGroupList() *GroupsList_Groups_GroupList {
 	return t.GroupList
 }
 
+type HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items struct {
+	Country     string  "json:\"country\" graphql:\"country\""
+	Incoterm    string  "json:\"incoterm\" graphql:\"incoterm\""
+	Price       float64 "json:\"price\" graphql:\"price\""
+	ProductName string  "json:\"productName\" graphql:\"productName\""
+	Quantity    int64   "json:\"quantity\" graphql:\"quantity\""
+}
+
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items) GetCountry() string {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Country
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items) GetIncoterm() string {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Incoterm
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items) GetPrice() float64 {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Price
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items) GetProductName() string {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.ProductName
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items) GetQuantity() int64 {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items{}
+	}
+	return t.Quantity
+}
+
+type HardwareEstimateShippingCost_Hardware_EstimateShippingCost struct {
+	Cost                 *float64                                                            "json:\"cost,omitempty\" graphql:\"cost\""
+	HasUncalculatedCosts bool                                                                "json:\"hasUncalculatedCosts\" graphql:\"hasUncalculatedCosts\""
+	Items                []*HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items "json:\"items\" graphql:\"items\""
+	NumberOfCountries    int64                                                               "json:\"numberOfCountries\" graphql:\"numberOfCountries\""
+}
+
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost) GetCost() *float64 {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost{}
+	}
+	return t.Cost
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost) GetHasUncalculatedCosts() bool {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost{}
+	}
+	return t.HasUncalculatedCosts
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost) GetItems() []*HardwareEstimateShippingCost_Hardware_EstimateShippingCost_Items {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost{}
+	}
+	return t.Items
+}
+func (t *HardwareEstimateShippingCost_Hardware_EstimateShippingCost) GetNumberOfCountries() int64 {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware_EstimateShippingCost{}
+	}
+	return t.NumberOfCountries
+}
+
+type HardwareEstimateShippingCost_Hardware struct {
+	EstimateShippingCost *HardwareEstimateShippingCost_Hardware_EstimateShippingCost "json:\"estimateShippingCost,omitempty\" graphql:\"estimateShippingCost\""
+}
+
+func (t *HardwareEstimateShippingCost_Hardware) GetEstimateShippingCost() *HardwareEstimateShippingCost_Hardware_EstimateShippingCost {
+	if t == nil {
+		t = &HardwareEstimateShippingCost_Hardware{}
+	}
+	return t.EstimateShippingCost
+}
+
 type Hardware_Hardware_Hardware_Items_Account struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
@@ -319514,77 +319597,6 @@ func (t *Hardware_Hardware_CountHardwareByStatus) GetPendingInfo() *int64 {
 	return t.PendingInfo
 }
 
-type Hardware_Hardware_EstimateShippingCost_Items struct {
-	Country     string  "json:\"country\" graphql:\"country\""
-	Incoterm    string  "json:\"incoterm\" graphql:\"incoterm\""
-	Price       float64 "json:\"price\" graphql:\"price\""
-	ProductName string  "json:\"productName\" graphql:\"productName\""
-	Quantity    int64   "json:\"quantity\" graphql:\"quantity\""
-}
-
-func (t *Hardware_Hardware_EstimateShippingCost_Items) GetCountry() string {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost_Items{}
-	}
-	return t.Country
-}
-func (t *Hardware_Hardware_EstimateShippingCost_Items) GetIncoterm() string {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost_Items{}
-	}
-	return t.Incoterm
-}
-func (t *Hardware_Hardware_EstimateShippingCost_Items) GetPrice() float64 {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost_Items{}
-	}
-	return t.Price
-}
-func (t *Hardware_Hardware_EstimateShippingCost_Items) GetProductName() string {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost_Items{}
-	}
-	return t.ProductName
-}
-func (t *Hardware_Hardware_EstimateShippingCost_Items) GetQuantity() int64 {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost_Items{}
-	}
-	return t.Quantity
-}
-
-type Hardware_Hardware_EstimateShippingCost struct {
-	Cost                 *float64                                        "json:\"cost,omitempty\" graphql:\"cost\""
-	HasUncalculatedCosts bool                                            "json:\"hasUncalculatedCosts\" graphql:\"hasUncalculatedCosts\""
-	Items                []*Hardware_Hardware_EstimateShippingCost_Items "json:\"items\" graphql:\"items\""
-	NumberOfCountries    int64                                           "json:\"numberOfCountries\" graphql:\"numberOfCountries\""
-}
-
-func (t *Hardware_Hardware_EstimateShippingCost) GetCost() *float64 {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost{}
-	}
-	return t.Cost
-}
-func (t *Hardware_Hardware_EstimateShippingCost) GetHasUncalculatedCosts() bool {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost{}
-	}
-	return t.HasUncalculatedCosts
-}
-func (t *Hardware_Hardware_EstimateShippingCost) GetItems() []*Hardware_Hardware_EstimateShippingCost_Items {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost{}
-	}
-	return t.Items
-}
-func (t *Hardware_Hardware_EstimateShippingCost) GetNumberOfCountries() int64 {
-	if t == nil {
-		t = &Hardware_Hardware_EstimateShippingCost{}
-	}
-	return t.NumberOfCountries
-}
-
 type Hardware_Hardware_ProductsForShippingCalculator struct {
 	ProductNames []string "json:\"productNames\" graphql:\"productNames\""
 }
@@ -319598,7 +319610,6 @@ func (t *Hardware_Hardware_ProductsForShippingCalculator) GetProductNames() []st
 
 type Hardware_Hardware struct {
 	CountHardwareByStatus         *Hardware_Hardware_CountHardwareByStatus         "json:\"countHardwareByStatus,omitempty\" graphql:\"countHardwareByStatus\""
-	EstimateShippingCost          *Hardware_Hardware_EstimateShippingCost          "json:\"estimateShippingCost,omitempty\" graphql:\"estimateShippingCost\""
 	Hardware                      *Hardware_Hardware_Hardware                      "json:\"hardware,omitempty\" graphql:\"hardware\""
 	ProductsForShippingCalculator *Hardware_Hardware_ProductsForShippingCalculator "json:\"productsForShippingCalculator,omitempty\" graphql:\"productsForShippingCalculator\""
 }
@@ -319608,12 +319619,6 @@ func (t *Hardware_Hardware) GetCountHardwareByStatus() *Hardware_Hardware_CountH
 		t = &Hardware_Hardware{}
 	}
 	return t.CountHardwareByStatus
-}
-func (t *Hardware_Hardware) GetEstimateShippingCost() *Hardware_Hardware_EstimateShippingCost {
-	if t == nil {
-		t = &Hardware_Hardware{}
-	}
-	return t.EstimateShippingCost
 }
 func (t *Hardware_Hardware) GetHardware() *Hardware_Hardware_Hardware {
 	if t == nil {
@@ -398122,6 +398127,17 @@ func (t *GroupsList) GetGroups() *GroupsList_Groups {
 	return t.Groups
 }
 
+type HardwareEstimateShippingCost struct {
+	Hardware *HardwareEstimateShippingCost_Hardware "json:\"hardware,omitempty\" graphql:\"hardware\""
+}
+
+func (t *HardwareEstimateShippingCost) GetHardware() *HardwareEstimateShippingCost_Hardware {
+	if t == nil {
+		t = &HardwareEstimateShippingCost{}
+	}
+	return t.Hardware
+}
+
 type Hardware struct {
 	Hardware *Hardware_Hardware "json:\"hardware,omitempty\" graphql:\"hardware\""
 }
@@ -464814,7 +464830,43 @@ func (c *Client) GroupsList(ctx context.Context, groupListInput *cato_models.Gro
 	return &res, nil
 }
 
-const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput: HardwareSearchInput, $hardwareEstimateShippingCostInput: HardwareEstimateShippingCostInput!) {
+const HardwareEstimateShippingCostDocument = `query hardwareEstimateShippingCost ($accountId: ID!, $input: HardwareEstimateShippingCostInput!) {
+	hardware(accountId: $accountId) {
+		estimateShippingCost(input: $input) {
+			cost
+			items {
+				productName
+				quantity
+				country
+				incoterm
+				price
+			}
+			numberOfCountries
+			hasUncalculatedCosts
+		}
+	}
+}
+`
+
+func (c *Client) HardwareEstimateShippingCost(ctx context.Context, accountID string, input cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*HardwareEstimateShippingCost, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"input":     input,
+	}
+
+	var res HardwareEstimateShippingCost
+	if err := c.Client.Post(ctx, "hardwareEstimateShippingCost", HardwareEstimateShippingCostDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput: HardwareSearchInput) {
 	hardware(accountId: $accountId) {
 		hardware(input: $hardwareSearchInput) {
 			items {
@@ -464877,18 +464929,6 @@ const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput:
 			IN_TRANSIT
 			DELIVERED
 		}
-		estimateShippingCost(input: $hardwareEstimateShippingCostInput) {
-			cost
-			items {
-				productName
-				quantity
-				country
-				incoterm
-				price
-			}
-			numberOfCountries
-			hasUncalculatedCosts
-		}
 		productsForShippingCalculator {
 			productNames
 		}
@@ -464896,11 +464936,10 @@ const HardwareDocument = `query hardware ($accountId: ID!, $hardwareSearchInput:
 }
 `
 
-func (c *Client) Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, hardwareEstimateShippingCostInput cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error) {
+func (c *Client) Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error) {
 	vars := map[string]any{
-		"accountId":                         accountID,
-		"hardwareSearchInput":               hardwareSearchInput,
-		"hardwareEstimateShippingCostInput": hardwareEstimateShippingCostInput,
+		"accountId":           accountID,
+		"hardwareSearchInput": hardwareSearchInput,
 	}
 
 	var res Hardware
@@ -480242,6 +480281,7 @@ var DocumentOperationNames = map[string]string{
 	GroupsMembersDocument:                                        "groupsMembers",
 	GroupsWhereUsedDocument:                                      "groupsWhereUsed",
 	GroupsListDocument:                                           "groupsList",
+	HardwareEstimateShippingCostDocument:                         "hardwareEstimateShippingCost",
 	HardwareDocument:                                             "hardware",
 	HardwareManagementDocument:                                   "hardwareManagement",
 	LicensingDocument:                                            "licensing",

@@ -9301,14 +9301,25 @@
       "sdk_name": "hardware",
       "variables": [
         "accountId",
-        "hardwareSearchInput",
-        "hardwareEstimateShippingCostInput"
+        "hardwareSearchInput"
       ],
-      "document_sha256": "d153e32881f1298c91098d2eeb805addc9167a1e91ca617d2e95ad78a359dd8f",
+      "document_sha256": "ce0611cd5a8f8ae1e3ffb7438128112af584e593dd86b498357d6bcbe1844865",
       "cli_file": "queryPayloads/query.hardware.txt",
       "cli_name": "hardware",
       "cli_sha256": "f1e893183634c3bf0980b920c0354def51ece353364f586c99ee748856eed31d",
       "status": "imported"
+    },
+    {
+      "key": "query.hardware.estimateShippingCost",
+      "kind": "query",
+      "sdk_file": "sources/query.hardware.estimateShippingCost.gql",
+      "sdk_name": "hardwareEstimateShippingCost",
+      "variables": [
+        "accountId",
+        "input"
+      ],
+      "document_sha256": "df55c95fa8f1b8ae8f5dc6e0ba5a252071223601e778363103f1eb89d1d902ed",
+      "status": "sdk_only"
     },
     {
       "key": "query.hardwareManagement",

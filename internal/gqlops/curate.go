@@ -48,9 +48,50 @@ func curateCLIContent(path string, content []byte) ([]byte, error) {
 		return addSocketLanSectionOwner(content, path)
 	case "query.networkConfig.socketWebUi.passwordStatus.txt":
 		return retainSocketPasswordStatusFields(content, path)
+	case "query.hardware.txt":
+		return retainHardwareQuerySignature(content, path)
 	default:
 		return content, nil
 	}
+}
+
+// Shipping estimates require an input that inventory callers never supplied.
+// Keep Hardware source-compatible; estimates have their own SDK operation.
+func retainHardwareQuerySignature(content []byte, path string) ([]byte, error) {
+	query, err := parseQueryDocument(path, content)
+	if err != nil {
+		return nil, err
+	}
+	operation := query.Operations[0]
+	changed := false
+	for _, selection := range operation.SelectionSet {
+		root, ok := selection.(*ast.Field)
+		if !ok || root.Name != "hardware" {
+			continue
+		}
+		kept := make(ast.SelectionSet, 0, len(root.SelectionSet))
+		for _, child := range root.SelectionSet {
+			if field, ok := child.(*ast.Field); ok && field.Name == "estimateShippingCost" {
+				changed = true
+				continue
+			}
+			kept = append(kept, child)
+		}
+		root.SelectionSet = kept
+	}
+	if !changed {
+		return content, nil
+	}
+	variables := make(ast.VariableDefinitionList, 0, len(operation.VariableDefinitions))
+	for _, variable := range operation.VariableDefinitions {
+		if variable.Variable != "hardwareEstimateShippingCostInput" {
+			variables = append(variables, variable)
+		}
+	}
+	operation.VariableDefinitions = variables
+	var output bytes.Buffer
+	formatter.NewFormatter(&output).FormatQueryDocument(query)
+	return output.Bytes(), nil
 }
 
 func retainSocketPasswordStatusFields(content []byte, path string) ([]byte, error) {
