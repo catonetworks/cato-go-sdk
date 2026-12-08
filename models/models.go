@@ -2394,20 +2394,20 @@ type AppTenantRestrictionSourceInput struct {
 
 // Input form of returns the settings for Source of an App Tenant Restriction rule
 type AppTenantRestrictionSourceUpdateInput struct {
-	Country           []*CountryRefInput           `json:"country,omitempty"`
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	User              []*UserRefInput              `json:"user,omitempty"`
-	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
+	Country           []*CountryRefInput           `json:"country"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	User              []*UserRefInput              `json:"user"`
+	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
 // Input values used to identify or change App Tenant Restriction policy data for App Tenant Restriction Update Rule Data Input.
@@ -3208,20 +3208,20 @@ type ApplicationControlSourceInput struct {
 
 // Input form of source traffic matching configuration
 type ApplicationControlSourceUpdateInput struct {
-	Country           []*CountryRefInput           `json:"country,omitempty"`
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	User              []*UserRefInput              `json:"user,omitempty"`
-	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
+	Country           []*CountryRefInput           `json:"country"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	User              []*UserRefInput              `json:"user"`
+	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
 // Tenant matching configuration
@@ -4679,8 +4679,8 @@ type ClientConnectivitySourceRangeInput struct {
 
 // Input of the settings for Source of an Client Connectivity rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...)
 type ClientConnectivitySourceUpdateInput struct {
-	User       []*UserRefInput       `json:"user,omitempty"`
-	UsersGroup []*UsersGroupRefInput `json:"usersGroup,omitempty"`
+	User       []*UserRefInput       `json:"user"`
+	UsersGroup []*UsersGroupRefInput `json:"usersGroup"`
 }
 
 // Updated settings for a Client Connectivity rule.
@@ -6357,8 +6357,8 @@ type DynamicIPAllocationSourceInput struct {
 
 // Input of the settings for Source of an Dynamic IP Allocation rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...)
 type DynamicIPAllocationSourceUpdateInput struct {
-	User       []*UserRefInput       `json:"user,omitempty"`
-	UsersGroup []*UsersGroupRefInput `json:"usersGroup,omitempty"`
+	User       []*UserRefInput       `json:"user"`
+	UsersGroup []*UsersGroupRefInput `json:"usersGroup"`
 }
 
 // Updated settings for a Dynamic IP Allocation rule.
@@ -8313,19 +8313,19 @@ type InternetFirewallSourceInput struct {
 
 // Input of the settings for Source of an Internet Firewall rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...)
 type InternetFirewallSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	User              []*UserRefInput              `json:"user,omitempty"`
-	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	User              []*UserRefInput              `json:"user"`
+	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
 // Structured API data for internet firewall sub policy payload.
@@ -13059,9 +13059,9 @@ type PrivateAccessPolicySourceInput struct {
 
 // Users, user groups, and system groups matched as sources by a Private Access rule.
 type PrivateAccessPolicySourceUpdateInput struct {
-	SystemGroup []*SystemGroupRefInput `json:"systemGroup,omitempty"`
-	User        []*UserRefInput        `json:"user,omitempty"`
-	UsersGroup  []*UsersGroupRefInput  `json:"usersGroup,omitempty"`
+	SystemGroup []*SystemGroupRefInput `json:"systemGroup"`
+	User        []*UserRefInput        `json:"user"`
+	UsersGroup  []*UsersGroupRefInput  `json:"usersGroup"`
 }
 
 // Updates the state of the Private Access policy.
@@ -15543,14 +15543,14 @@ type SiteWebProxySourceInput struct {
 
 // Source criteria matched by a web proxy traffic rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], site: [], etc...).
 type SiteWebProxySourceUpdateInput struct {
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
 }
 
 type SiteWebProxyTrafficAddRuleDataInput struct {
@@ -16005,16 +16005,16 @@ type SocketBypassSourceInput struct {
 
 // Defines sources for the Bypass policy.
 type SocketBypassSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	Vlan              []scalars.Vlan               `json:"vlan,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	Vlan              []scalars.Vlan               `json:"vlan"`
 }
 
 type SocketBypassUpdateRuleDataInput struct {
@@ -16546,19 +16546,19 @@ type SocketLanFirewallSourceInput struct {
 
 // Defines sources for the socket LAN firewall.
 type SocketLanFirewallSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	Mac               []string                     `json:"mac,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	Vlan              []scalars.Vlan               `json:"vlan,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	Mac               []string                     `json:"mac"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	Vlan              []scalars.Vlan               `json:"vlan"`
 }
 
 type SocketLanFirewallUpdateRuleDataInput struct {
@@ -16928,17 +16928,17 @@ type SocketLanSourceInput struct {
 
 // Defines sources for the socket LAN policy.
 type SocketLanSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	Vlan              []scalars.Vlan               `json:"vlan,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	Vlan              []scalars.Vlan               `json:"vlan"`
 }
 
 type SocketLanSubPolicyPayload struct {
@@ -17375,8 +17375,8 @@ type SplitTunnelSourceNetworkUpdateInput struct {
 
 // Input of the settings for Source of an Split Tunnel rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...)
 type SplitTunnelSourceUpdateInput struct {
-	User       []*UserRefInput       `json:"user,omitempty"`
-	UsersGroup []*UsersGroupRefInput `json:"usersGroup,omitempty"`
+	User       []*UserRefInput       `json:"user"`
+	UsersGroup []*UsersGroupRefInput `json:"usersGroup"`
 }
 
 // Updated settings for a Split Tunnel rule.
@@ -18509,19 +18509,19 @@ type TLSInspectSourceInput struct {
 
 // Input form of returns the settings for Source of an TLS inspection rule
 type TLSInspectSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	User              []*UserRefInput              `json:"user,omitempty"`
-	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	User              []*UserRefInput              `json:"user"`
+	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
 // Input values used to identify or change TLS Inspection policy data for Tls Inspect Update Rule Data Input.
@@ -20276,19 +20276,19 @@ type WanFirewallSourceInput struct {
 
 // Input of the settings for Source of an Wan Firewall rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...)
 type WanFirewallSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	User              []*UserRefInput              `json:"user,omitempty"`
-	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	User              []*UserRefInput              `json:"user"`
+	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
 // Structured API data for wan firewall sub policy payload.
@@ -20698,19 +20698,19 @@ type WanNetworkRuleSourceInput struct {
 }
 
 type WanNetworkRuleSourceUpdateInput struct {
-	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet,omitempty"`
-	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange,omitempty"`
-	Group             []*GroupRefInput             `json:"group,omitempty"`
-	Host              []*HostRefInput              `json:"host,omitempty"`
-	IP                []string                     `json:"ip,omitempty"`
-	IPRange           []*IPAddressRangeInput       `json:"ipRange,omitempty"`
-	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface,omitempty"`
-	Site              []*SiteRefInput              `json:"site,omitempty"`
-	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet,omitempty"`
-	Subnet            []string                     `json:"subnet,omitempty"`
-	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup,omitempty"`
-	User              []*UserRefInput              `json:"user,omitempty"`
-	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup,omitempty"`
+	FloatingSubnet    []*FloatingSubnetRefInput    `json:"floatingSubnet"`
+	GlobalIPRange     []*GlobalIPRangeRefInput     `json:"globalIpRange"`
+	Group             []*GroupRefInput             `json:"group"`
+	Host              []*HostRefInput              `json:"host"`
+	IP                []string                     `json:"ip"`
+	IPRange           []*IPAddressRangeInput       `json:"ipRange"`
+	NetworkInterface  []*NetworkInterfaceRefInput  `json:"networkInterface"`
+	Site              []*SiteRefInput              `json:"site"`
+	SiteNetworkSubnet []*SiteNetworkSubnetRefInput `json:"siteNetworkSubnet"`
+	Subnet            []string                     `json:"subnet"`
+	SystemGroup       []*SystemGroupRefInput       `json:"systemGroup"`
+	User              []*UserRefInput              `json:"user"`
+	UsersGroup        []*UsersGroupRefInput        `json:"usersGroup"`
 }
 
 type WanNetworkRuleTransport struct {
@@ -21200,8 +21200,8 @@ type ZtnaAlwaysOnSourceInput struct {
 
 // Input of the settings for Source of an Always On rule. To specify 'ANY' source, an empty list must be provided for each match criteria field (e.g. ip: [], group: [], etc...)
 type ZtnaAlwaysOnSourceUpdateInput struct {
-	User       []*UserRefInput       `json:"user,omitempty"`
-	UsersGroup []*UsersGroupRefInput `json:"usersGroup,omitempty"`
+	User       []*UserRefInput       `json:"user"`
+	UsersGroup []*UsersGroupRefInput `json:"usersGroup"`
 }
 
 // The disconnection duration.
