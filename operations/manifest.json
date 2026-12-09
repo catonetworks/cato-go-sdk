@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "cli_commit_sha": "0c7948e0b19f8d7162695f9d3d8ee2f4fe606194",
+  "cli_commit_sha": "8dfa91ee9821969c996378c04535d6ffc668648f",
   "operations": [
     {
       "key": "mutation.access",
@@ -5794,10 +5794,10 @@
         "accountId",
         "createPrivateApplicationInput"
       ],
-      "document_sha256": "594ffcce222760de070be7ef92a6e60fe53aedf6e2356a5ce0fdc926955ec8bc",
+      "document_sha256": "3af5db4347cfb1b1a833c1cda9689037b2bd4be468532a63c9cc1af46d1ea59d",
       "cli_file": "queryPayloads/mutation.privateApplication.createPrivateApplication.txt",
       "cli_name": "privateApplicationCreatePrivateApplication",
-      "cli_sha256": "afe8c1e3f1aa7618afb65eabfeb99d6c62e6bb03e0f747b4a1eddf74033fbd80",
+      "cli_sha256": "bf55d75121e416b82460ff5f577fa659db5471a3b5162d467402634d3e150fd9",
       "status": "imported"
     },
     {
@@ -5824,10 +5824,10 @@
         "accountId",
         "updatePrivateApplicationInput"
       ],
-      "document_sha256": "f53cbf1dd7a3d56e9a99a3d970bd15f93f51e1113e76053ecbd879375e722610",
+      "document_sha256": "35e429e1e9c895a7e29267321dfbd6f9e207bcdb238f3dd6a3d1e81edaf41db6",
       "cli_file": "queryPayloads/mutation.privateApplication.updatePrivateApplication.txt",
       "cli_name": "privateApplicationUpdatePrivateApplication",
-      "cli_sha256": "28b2ca0e678715198a05beff963da4c3a18abff6e68cc580ff0350fb5913a750",
+      "cli_sha256": "1687a0f0fbddef62a9d44584d9910d16c18816fcf5617294080660bb6ad99201",
       "status": "imported"
     },
     {
@@ -8149,10 +8149,10 @@
         "accountId",
         "addZtnaAppConnectorInput"
       ],
-      "document_sha256": "2ad5bfd80c8e3aab5447e70c1d68642410c26d4464aab587dff076035dd94560",
+      "document_sha256": "1f839cc2e01dc1afb491c10a479e75cf8506183020fe40054f40a024eea475d0",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.addZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorAddZtnaAppConnector",
-      "cli_sha256": "fb980c2871d4c14f0c2a74cd0e32971210444a6404704262c124879867d8c152",
+      "cli_sha256": "8508bcae0fe90529be027c45c6ca79e936a3938a2cc96cc2ac9d02c2bfe469c9",
       "status": "imported"
     },
     {
@@ -8191,10 +8191,10 @@
         "accountId",
         "assignSocketToZtnaAppConnectorInput"
       ],
-      "document_sha256": "c1049587fc14f3b418479fe09d8b2765df8a3f484f79bc9c65e0aa9f2dae154c",
+      "document_sha256": "bd392986f6af54e0837d0bca36990e225f65fb4d6a1492d925fe28d4a36ea7ae",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorAssignSocketToZtnaAppConnector",
-      "cli_sha256": "950dcf1caf4062026dc7eb86dfad5e4ff8d0df9bc648f43fb42fcba9c877e0e5",
+      "cli_sha256": "f8ce686a2b6d80dc3b07a1705045320cc5e70636705408eb763aaaa91c377d74",
       "status": "imported"
     },
     {
@@ -8230,10 +8230,10 @@
         "accountId",
         "removeZtnaAppConnectorInput"
       ],
-      "document_sha256": "a1025085d97afba4e94b60780e40687992c010eef4c464359795d220c51f6359",
+      "document_sha256": "54cea1dfbf74091f75e9668726b6613569680f872694d3dc2e215e3bb7957911",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.removeZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorRemoveZtnaAppConnector",
-      "cli_sha256": "fd22ec4fdbf4eb883623fbc2e7e2d5a6db61be900b4ca991afa992a606a8b9e6",
+      "cli_sha256": "8b1f5b25c604925563f30fcb361734ee0b2286ec7a999bd9037343cee033fbb2",
       "status": "imported"
     },
     {
@@ -8257,10 +8257,10 @@
         "accountId",
         "unassignSocketFromZtnaAppConnectorInput"
       ],
-      "document_sha256": "82c000a2edb1f3e868a175a234561a3a3887c0a5faa0f51d40ac5962d035c3c6",
+      "document_sha256": "1f8bfd7b7753eb82a99b9fe92186555eee40bb717cb3666496869f6f9584eab1",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorUnassignSocketFromZtnaAppConnector",
-      "cli_sha256": "b916bfab6ebd02ab72ff8a15c12c2d4f29c9e2d018f0e7dec5cb2b8d11faf8c6",
+      "cli_sha256": "48d75802a9b7c3639f1ce279e616788a0933f0332ec9b53476531251c7f5a314",
       "status": "imported"
     },
     {
@@ -8284,10 +8284,10 @@
         "accountId",
         "updateZtnaAppConnectorInput"
       ],
-      "document_sha256": "d1d3c38af8e49cbd36fb4944ac753feaf48da650b4c744310ca46f4f19a93c12",
+      "document_sha256": "0583a5a6d18aa52237322d056b41619d18b776d9ea7944e71c852acddb8b0dcc",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.updateZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorUpdateZtnaAppConnector",
-      "cli_sha256": "601ab3281bf4196711b13e8c484c8c346ef9f9bb5367e389de04606d20a3434a",
+      "cli_sha256": "7d0f851fa8d3aa8ea8e9ab42f8b5a406d193b217b163fc5c0605a099cc34bce0",
       "status": "imported"
     },
     {
@@ -8722,10 +8722,10 @@
         "accountId",
         "catalogApplicationListInput"
       ],
-      "document_sha256": "ccf4f5222191053991bcf34d4bc4e731dcc6b1659355e8f30b9dd48c2ac1e9bd",
+      "document_sha256": "acde4cfbba8c63d732c97df93fc578226b0623624e468522298f8497fe425030",
       "cli_file": "queryPayloads/query.catalogs.catalogApplicationList.txt",
       "cli_name": "catalogsCatalogApplicationList",
-      "cli_sha256": "05a556852912dfdb7fa5f025b828d1063510f88a85f3c4171063e80fe2a15612",
+      "cli_sha256": "f3418fcc8f9902bc325bf4b72adb76d8fd80c9df9fdaecbb0d4e6d07dfc07c01",
       "status": "imported"
     },
     {
@@ -9328,13 +9328,12 @@
       "sdk_name": "hardwareManagement",
       "variables": [
         "input",
-        "accountId",
-        "socketInventoryDistributionInput"
+        "accountId"
       ],
-      "document_sha256": "c3847d2de46f66d84b7416f42c9b9eee70e11a4cda573ae39533a5058ff58780",
+      "document_sha256": "e356f8bba95f8dce213336193a878c01594cd4e1cb7c8a7c5cfb199fd9d41849",
       "cli_file": "queryPayloads/query.hardwareManagement.txt",
       "cli_name": "hardwareManagement",
-      "cli_sha256": "1d1cb92ed74795156618810b881581ff4e1d9cb24f6fc2e47457f268da349610",
+      "cli_sha256": "e055207e4ccc5d328eb227b93d5691abdbb0c287600f037a34f1bed9b4cb7f59",
       "status": "mapped"
     },
     {
@@ -10612,10 +10611,10 @@
         "accountId",
         "privateApplicationRefInput"
       ],
-      "document_sha256": "4b7ca9fa0744cbd7b3225e9f5102ab96837c522b756fd376271c684adaf78c19",
+      "document_sha256": "466b8b9ff28a07d9b9c681f0fdbacd6ddd5c5ed2aac5a9a416c59ac4ecd5012b",
       "cli_file": "queryPayloads/query.privateApplication.privateApplication.txt",
       "cli_name": "privateApplicationPrivateApplication",
-      "cli_sha256": "dedd5538459a7b5b18bb31cf22412824fe9024073402dff21d7c8f0a890c064d",
+      "cli_sha256": "eb1c8480cd91a3df6973f2f4f22ece207a169a15c30ef72a6586cb92ed400ccd",
       "status": "imported"
     },
     {
@@ -10627,10 +10626,10 @@
         "accountId",
         "privateApplicationListInput"
       ],
-      "document_sha256": "2e5f5fce5b5ab65019b4274aa714a29bf9cd127570f4769f53be98ddb8dffd83",
+      "document_sha256": "1834b8effe0940ba9a699aeb394efffc7141c9f8e5069f17fe5cd8d668018f8c",
       "cli_file": "queryPayloads/query.privateApplication.privateApplicationList.txt",
       "cli_name": "privateApplicationPrivateApplicationList",
-      "cli_sha256": "45d5107f0859063e3816f8561c1fad22e8071f016007013d0da079712dc24954",
+      "cli_sha256": "dedf6c324f21906f125af78c66b95be1e2c5697ff7b6234ab44cce1c81c72719",
       "status": "imported"
     },
     {
@@ -11033,10 +11032,10 @@
         "siteRefInput",
         "accountId"
       ],
-      "document_sha256": "7622dc2c09a6c002aabfa79609008667bd0dd7e93bab3c3edc4bf25b19f8f342",
+      "document_sha256": "d62185e45b96ff87f070bbaef4d57cb4e8565dbbfc006f898001855f7524dc78",
       "cli_file": "queryPayloads/query.site.siteGeneralDetails.txt",
       "cli_name": "siteSiteGeneralDetails",
-      "cli_sha256": "3f3ac32660965465b1ea18b20352d6696904db2a991377eaf6786bbc742ae786",
+      "cli_sha256": "06b02b00764a090908ae6bd9d576987cc26cfd0f5ae1cc0dfbab666a5605ee90",
       "status": "mapped"
     },
     {
@@ -11445,10 +11444,10 @@
         "accountId",
         "ztnaAppConnectorRefInput"
       ],
-      "document_sha256": "9f78b9b38c01d3a2941412d3478d54cec75d9560be4900ff038cdd4a76619d68",
+      "document_sha256": "f5926275663bb9f31760a9a66255cf17a701066fb8a3cc0f5b09bc9ccd932628",
       "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorZtnaAppConnector",
-      "cli_sha256": "e12d89a2ddbd2fe1ceb6e77f64b5ab6002ee96234e128694841e3dbf38851191",
+      "cli_sha256": "1a401cce95c4fb19ab36e9fd0fe443770400c8b1c793f7e12d0a2a8df1b2b3f3",
       "status": "imported"
     },
     {
@@ -11475,10 +11474,10 @@
         "accountId",
         "ztnaAppConnectorListInput"
       ],
-      "document_sha256": "1c267b8bedbf6456ec3221a74970d1846f461bc05acf009f4478f3d0311298ec",
+      "document_sha256": "6cf63f0879175bb5977423fa0f984805bd3b553314f8396fc7a5fc32a456ede3",
       "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnectorList.txt",
       "cli_name": "ztnaAppConnectorZtnaAppConnectorList",
-      "cli_sha256": "6b20fee54029cd0b47503cf4840438604c5cdd51fbef4a673c528f648594720c",
+      "cli_sha256": "9bbeca109776883d212c35a430077d690481dbc0c48a4b555f4b920acc749ce4",
       "status": "imported"
     }
   ]

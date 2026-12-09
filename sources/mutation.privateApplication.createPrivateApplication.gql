@@ -20,8 +20,6 @@ mutation privateApplicationCreatePrivateApplication ($accountId: ID!, $createPri
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}

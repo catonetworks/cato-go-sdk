@@ -140,9 +140,6 @@ query catalogsCatalogApplicationList ($accountId: ID!, $catalogApplicationListIn
 					name
 				}
 				fqdn
-				staticIpRange
-				dynamicIpSource
-				asn
 			}
 			pageInfo {
 				total

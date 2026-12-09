@@ -616,7 +616,7 @@ type CatoClient interface {
 	GroupsList(ctx context.Context, groupListInput *cato_models.GroupListInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsList, error)
 	HardwareEstimateShippingCost(ctx context.Context, accountID string, input cato_models.HardwareEstimateShippingCostInput, interceptors ...clientv2.RequestInterceptor) (*HardwareEstimateShippingCost, error)
 	Hardware(ctx context.Context, accountID string, hardwareSearchInput *cato_models.HardwareSearchInput, interceptors ...clientv2.RequestInterceptor) (*Hardware, error)
-	HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, socketInventoryDistributionInput *cato_models.SocketInventoryDistributionInput, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error)
+	HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error)
 	Licensing(ctx context.Context, accountID string, interceptors ...clientv2.RequestInterceptor) (*Licensing, error)
 	NetworkConfigDhcpOption(ctx context.Context, accountID string, networkConfigDhcpOptionRefInput cato_models.NetworkConfigDhcpOptionRefInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpOption, error)
 	NetworkConfigDhcpOptionList(ctx context.Context, accountID string, networkConfigDhcpOptionListInput cato_models.NetworkConfigDhcpOptionListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpOptionList, error)
@@ -266292,12 +266292,10 @@ func (t *PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePri
 }
 
 type PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing struct {
-	FaultThresholdDown int64                             "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
-	ID                 string                            "json:\"id\" graphql:\"id\""
-	Interval           int64                             "json:\"interval\" graphql:\"interval\""
-	Port               *int64                            "json:\"port,omitempty\" graphql:\"port\""
-	ProbingType        cato_models.PrivateAppProbingType "json:\"probingType\" graphql:\"probingType\""
-	Type               string                            "json:\"type\" graphql:\"type\""
+	FaultThresholdDown int64  "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
+	ID                 string "json:\"id\" graphql:\"id\""
+	Interval           int64  "json:\"interval\" graphql:\"interval\""
+	Type               string "json:\"type\" graphql:\"type\""
 }
 
 func (t *PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing) GetFaultThresholdDown() int64 {
@@ -266317,18 +266315,6 @@ func (t *PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePri
 		t = &PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing{}
 	}
 	return t.Interval
-}
-func (t *PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing) GetPort() *int64 {
-	if t == nil {
-		t = &PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing{}
-	}
-	return t.Port
-}
-func (t *PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing) GetProbingType() *cato_models.PrivateAppProbingType {
-	if t == nil {
-		t = &PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing{}
-	}
-	return &t.ProbingType
 }
 func (t *PrivateApplicationCreatePrivateApplication_PrivateApplication_CreatePrivateApplication_Application_PrivateAppProbing) GetType() string {
 	if t == nil {
@@ -266552,12 +266538,10 @@ func (t *PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePri
 }
 
 type PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing struct {
-	FaultThresholdDown int64                             "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
-	ID                 string                            "json:\"id\" graphql:\"id\""
-	Interval           int64                             "json:\"interval\" graphql:\"interval\""
-	Port               *int64                            "json:\"port,omitempty\" graphql:\"port\""
-	ProbingType        cato_models.PrivateAppProbingType "json:\"probingType\" graphql:\"probingType\""
-	Type               string                            "json:\"type\" graphql:\"type\""
+	FaultThresholdDown int64  "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
+	ID                 string "json:\"id\" graphql:\"id\""
+	Interval           int64  "json:\"interval\" graphql:\"interval\""
+	Type               string "json:\"type\" graphql:\"type\""
 }
 
 func (t *PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing) GetFaultThresholdDown() int64 {
@@ -266577,18 +266561,6 @@ func (t *PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePri
 		t = &PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing{}
 	}
 	return t.Interval
-}
-func (t *PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing) GetPort() *int64 {
-	if t == nil {
-		t = &PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing{}
-	}
-	return t.Port
-}
-func (t *PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing) GetProbingType() *cato_models.PrivateAppProbingType {
-	if t == nil {
-		t = &PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing{}
-	}
-	return &t.ProbingType
 }
 func (t *PrivateApplicationUpdatePrivateApplication_PrivateApplication_UpdatePrivateApplication_Application_PrivateAppProbing) GetType() string {
 	if t == nil {
@@ -297727,70 +297699,12 @@ func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnecto
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                                          "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                                                "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                                                "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                                                 "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                                                 "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                                                   "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                                                 "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -297833,12 +297747,6 @@ func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnecto
 		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorAddZtnaAppConnector_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_Location {
 	if t == nil {
@@ -298244,70 +298152,12 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignS
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                                                                "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                                                                      "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                                                                       "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                                                                       "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                                                                         "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                                                                       "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -298350,12 +298200,6 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignS
 		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorAssignSocketToZtnaAppConnector_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_Location {
 	if t == nil {
@@ -298715,70 +298559,12 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppCo
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                                                "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                                                      "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                                                       "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                                                       "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                                                         "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                                                       "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -298821,12 +298607,6 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppCo
 		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorRemoveZtnaAppConnector_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_Location {
 	if t == nil {
@@ -299160,70 +298940,12 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_Una
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                                                                        "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                                                                               "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                                                                               "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -299266,12 +298988,6 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_Una
 		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorUnassignSocketFromZtnaAppConnector_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_Location {
 	if t == nil {
@@ -299591,70 +299307,12 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppCo
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                                                "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                                                      "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                                                       "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                                                       "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                                                         "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                                                       "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -299697,12 +299355,6 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppCo
 		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorUpdateZtnaAppConnector_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_Location {
 	if t == nil {
@@ -309828,7 +309480,6 @@ func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Applicat
 type CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application struct {
 	Activity                           []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_Activity                         "json:\"activity\" graphql:\"activity\""
 	AiSecurity                         *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_AiSecurity                         "json:\"aiSecurity,omitempty\" graphql:\"aiSecurity\""
-	Asn                                []scalars.Asn32                                                                                                "json:\"asn\" graphql:\"asn\""
 	Capability                         []cato_models.CatalogApplicationCapability                                                                     "json:\"capability\" graphql:\"capability\""
 	Category                           []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_Category                         "json:\"category\" graphql:\"category\""
 	ChildApp                           []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_ChildApp                         "json:\"childApp\" graphql:\"childApp\""
@@ -309837,7 +309488,6 @@ type CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application 
 	DefaultCategory                    []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_DefaultCategory                  "json:\"defaultCategory\" graphql:\"defaultCategory\""
 	Description                        *string                                                                                                        "json:\"description,omitempty\" graphql:\"description\""
 	DescriptionSummary                 *string                                                                                                        "json:\"descriptionSummary,omitempty\" graphql:\"descriptionSummary\""
-	DynamicIPSource                    []string                                                                                                       "json:\"dynamicIpSource\" graphql:\"dynamicIpSource\""
 	Fqdn                               []string                                                                                                       "json:\"fqdn\" graphql:\"fqdn\""
 	ID                                 string                                                                                                         "json:\"id\" graphql:\"id\""
 	IdentityAccessManagementAttributes *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_IdentityAccessManagementAttributes "json:\"identityAccessManagementAttributes,omitempty\" graphql:\"identityAccessManagementAttributes\""
@@ -309852,7 +309502,6 @@ type CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application 
 	Sanctioned                         bool                                                                                                           "json:\"sanctioned\" graphql:\"sanctioned\""
 	SecurityAttributes                 CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_SecurityAttributes                  "json:\"securityAttributes\" graphql:\"securityAttributes\""
 	StandardPorts                      []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_StandardPorts                    "json:\"standardPorts\" graphql:\"standardPorts\""
-	StaticIPRange                      []string                                                                                                       "json:\"staticIpRange\" graphql:\"staticIpRange\""
 	TenantActivity                     []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_TenantActivity                   "json:\"tenantActivity\" graphql:\"tenantActivity\""
 	Type                               cato_models.CatalogApplicationType                                                                             "json:\"type\" graphql:\"type\""
 	Website                            *string                                                                                                        "json:\"website,omitempty\" graphql:\"website\""
@@ -309869,12 +309518,6 @@ func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Applicat
 		t = &CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application{}
 	}
 	return t.AiSecurity
-}
-func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application) GetAsn() []scalars.Asn32 {
-	if t == nil {
-		t = &CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application{}
-	}
-	return t.Asn
 }
 func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application) GetCapability() []cato_models.CatalogApplicationCapability {
 	if t == nil {
@@ -309923,12 +309566,6 @@ func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Applicat
 		t = &CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application{}
 	}
 	return t.DescriptionSummary
-}
-func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application) GetDynamicIPSource() []string {
-	if t == nil {
-		t = &CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application{}
-	}
-	return t.DynamicIPSource
 }
 func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application) GetFqdn() []string {
 	if t == nil {
@@ -310013,12 +309650,6 @@ func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Applicat
 		t = &CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application{}
 	}
 	return t.StandardPorts
-}
-func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application) GetStaticIPRange() []string {
-	if t == nil {
-		t = &CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application{}
-	}
-	return t.StaticIPRange
 }
 func (t *CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application) GetTenantActivity() []*CatalogsCatalogApplicationList_Catalogs_CatalogApplicationList_Application_TenantActivity {
 	if t == nil {
@@ -319849,45 +319480,8 @@ func (t *HardwareManagement_HardwareManagement_SocketInventory) GetPageInfo() *H
 	return &t.PageInfo
 }
 
-type HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items struct {
-	Count           int64                                          "json:\"count\" graphql:\"count\""
-	HardwareVersion *cato_models.SocketHardwareVersion             "json:\"hardwareVersion,omitempty\" graphql:\"hardwareVersion\""
-	SocketType      *cato_models.SocketModelTypeConfigurationValue "json:\"socketType,omitempty\" graphql:\"socketType\""
-}
-
-func (t *HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items) GetCount() int64 {
-	if t == nil {
-		t = &HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items{}
-	}
-	return t.Count
-}
-func (t *HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items) GetHardwareVersion() *cato_models.SocketHardwareVersion {
-	if t == nil {
-		t = &HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items{}
-	}
-	return t.HardwareVersion
-}
-func (t *HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items) GetSocketType() *cato_models.SocketModelTypeConfigurationValue {
-	if t == nil {
-		t = &HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items{}
-	}
-	return t.SocketType
-}
-
-type HardwareManagement_HardwareManagement_SocketInventoryDistribution struct {
-	Items []*HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items "json:\"items\" graphql:\"items\""
-}
-
-func (t *HardwareManagement_HardwareManagement_SocketInventoryDistribution) GetItems() []*HardwareManagement_HardwareManagement_SocketInventoryDistribution_Items {
-	if t == nil {
-		t = &HardwareManagement_HardwareManagement_SocketInventoryDistribution{}
-	}
-	return t.Items
-}
-
 type HardwareManagement_HardwareManagement struct {
-	SocketInventory             HardwareManagement_HardwareManagement_SocketInventory             "json:\"socketInventory\" graphql:\"socketInventory\""
-	SocketInventoryDistribution HardwareManagement_HardwareManagement_SocketInventoryDistribution "json:\"socketInventoryDistribution\" graphql:\"socketInventoryDistribution\""
+	SocketInventory HardwareManagement_HardwareManagement_SocketInventory "json:\"socketInventory\" graphql:\"socketInventory\""
 }
 
 func (t *HardwareManagement_HardwareManagement) GetSocketInventory() *HardwareManagement_HardwareManagement_SocketInventory {
@@ -319895,12 +319489,6 @@ func (t *HardwareManagement_HardwareManagement) GetSocketInventory() *HardwareMa
 		t = &HardwareManagement_HardwareManagement{}
 	}
 	return &t.SocketInventory
-}
-func (t *HardwareManagement_HardwareManagement) GetSocketInventoryDistribution() *HardwareManagement_HardwareManagement_SocketInventoryDistribution {
-	if t == nil {
-		t = &HardwareManagement_HardwareManagement{}
-	}
-	return &t.SocketInventoryDistribution
 }
 
 type Licensing_Licensing_LicensingInfo_Licenses_DataLakeLicense struct {
@@ -367906,12 +367494,10 @@ func (t *PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplicat
 }
 
 type PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing struct {
-	FaultThresholdDown int64                             "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
-	ID                 string                            "json:\"id\" graphql:\"id\""
-	Interval           int64                             "json:\"interval\" graphql:\"interval\""
-	Port               *int64                            "json:\"port,omitempty\" graphql:\"port\""
-	ProbingType        cato_models.PrivateAppProbingType "json:\"probingType\" graphql:\"probingType\""
-	Type               string                            "json:\"type\" graphql:\"type\""
+	FaultThresholdDown int64  "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
+	ID                 string "json:\"id\" graphql:\"id\""
+	Interval           int64  "json:\"interval\" graphql:\"interval\""
+	Type               string "json:\"type\" graphql:\"type\""
 }
 
 func (t *PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing) GetFaultThresholdDown() int64 {
@@ -367931,18 +367517,6 @@ func (t *PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplicat
 		t = &PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing{}
 	}
 	return t.Interval
-}
-func (t *PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing) GetPort() *int64 {
-	if t == nil {
-		t = &PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing{}
-	}
-	return t.Port
-}
-func (t *PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing) GetProbingType() *cato_models.PrivateAppProbingType {
-	if t == nil {
-		t = &PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing{}
-	}
-	return &t.ProbingType
 }
 func (t *PrivateApplicationPrivateApplication_PrivateApplication_PrivateApplication_PrivateAppProbing) GetType() string {
 	if t == nil {
@@ -368133,12 +367707,10 @@ func (t *PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateAppl
 }
 
 type PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing struct {
-	FaultThresholdDown int64                             "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
-	ID                 string                            "json:\"id\" graphql:\"id\""
-	Interval           int64                             "json:\"interval\" graphql:\"interval\""
-	Port               *int64                            "json:\"port,omitempty\" graphql:\"port\""
-	ProbingType        cato_models.PrivateAppProbingType "json:\"probingType\" graphql:\"probingType\""
-	Type               string                            "json:\"type\" graphql:\"type\""
+	FaultThresholdDown int64  "json:\"faultThresholdDown\" graphql:\"faultThresholdDown\""
+	ID                 string "json:\"id\" graphql:\"id\""
+	Interval           int64  "json:\"interval\" graphql:\"interval\""
+	Type               string "json:\"type\" graphql:\"type\""
 }
 
 func (t *PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing) GetFaultThresholdDown() int64 {
@@ -368158,18 +367730,6 @@ func (t *PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateAppl
 		t = &PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing{}
 	}
 	return t.Interval
-}
-func (t *PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing) GetPort() *int64 {
-	if t == nil {
-		t = &PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing{}
-	}
-	return t.Port
-}
-func (t *PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing) GetProbingType() *cato_models.PrivateAppProbingType {
-	if t == nil {
-		t = &PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing{}
-	}
-	return &t.ProbingType
 }
 func (t *PrivateApplicationPrivateApplicationList_PrivateApplication_PrivateApplicationList_Applications_PrivateAppProbing) GetType() string {
 	if t == nil {
@@ -373450,31 +373010,6 @@ func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGene
 	return t.Secondary
 }
 
-type SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit struct {
-	DownstreamMaxBandwidthMbps int64 "json:\"downstreamMaxBandwidthMbps\" graphql:\"downstreamMaxBandwidthMbps\""
-	Override                   bool  "json:\"override\" graphql:\"override\""
-	UpstreamMaxBandwidthMbps   int64 "json:\"upstreamMaxBandwidthMbps\" graphql:\"upstreamMaxBandwidthMbps\""
-}
-
-func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit) GetDownstreamMaxBandwidthMbps() int64 {
-	if t == nil {
-		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit{}
-	}
-	return t.DownstreamMaxBandwidthMbps
-}
-func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit) GetOverride() bool {
-	if t == nil {
-		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit{}
-	}
-	return t.Override
-}
-func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit) GetUpstreamMaxBandwidthMbps() int64 {
-	if t == nil {
-		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit{}
-	}
-	return t.UpstreamMaxBandwidthMbps
-}
-
 type SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours struct {
 	FromTimeMinuteOffset *int64                  "json:\"fromTimeMinuteOffset,omitempty\" graphql:\"fromTimeMinuteOffset\""
 	Override             bool                    "json:\"override\" graphql:\"override\""
@@ -373512,7 +373047,6 @@ type SiteGeneralDetails_Site_SiteGeneralDetails struct {
 	DisableACLForSip                              bool                                                                                      "json:\"disableAclForSip\" graphql:\"disableAclForSip\""
 	PreferredPopLocationSiteGeneralDetailsPayload *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload "json:\"preferredPopLocationSiteGeneralDetailsPayload,omitempty\" graphql:\"preferredPopLocationSiteGeneralDetailsPayload\""
 	Site                                          SiteGeneralDetails_Site_SiteGeneralDetails_Site                                           "json:\"site\" graphql:\"site\""
-	SiteBandwidthLimit                            *SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit                            "json:\"siteBandwidthLimit,omitempty\" graphql:\"siteBandwidthLimit\""
 	SiteLocation                                  SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation                                   "json:\"siteLocation\" graphql:\"siteLocation\""
 	SiteType                                      cato_models.SiteType                                                                      "json:\"siteType\" graphql:\"siteType\""
 	WorkingHours                                  *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours                                  "json:\"workingHours,omitempty\" graphql:\"workingHours\""
@@ -373541,12 +373075,6 @@ func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetSite() *SiteGeneralDetai
 		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return &t.Site
-}
-func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetSiteBandwidthLimit() *SiteGeneralDetails_Site_SiteGeneralDetails_SiteBandwidthLimit {
-	if t == nil {
-		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
-	}
-	return t.SiteBandwidthLimit
 }
 func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetSiteLocation() *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation {
 	if t == nil {
@@ -390858,70 +390386,12 @@ func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_Pool
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                   "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                         "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                         "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                          "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                          "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                            "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                          "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -390964,12 +390434,6 @@ func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector) Get
 		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorZtnaAppConnector_ZtnaAppConnector_ZtnaAppConnector_Location {
 	if t == nil {
@@ -391285,70 +390749,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorL
 	return t.LicenseID
 }
 
-type ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress struct {
-	Gateway            string  "json:\"gateway\" graphql:\"gateway\""
-	LocalIP            string  "json:\"localIp\" graphql:\"localIp\""
-	PrimaryDNSServer   string  "json:\"primaryDnsServer\" graphql:\"primaryDnsServer\""
-	SecondaryDNSServer *string "json:\"secondaryDnsServer,omitempty\" graphql:\"secondaryDnsServer\""
-	Subnet             string  "json:\"subnet\" graphql:\"subnet\""
-}
-
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress) GetGateway() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Gateway
-}
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress) GetLocalIP() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.LocalIP
-}
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress) GetPrimaryDNSServer() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.PrimaryDNSServer
-}
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress) GetSecondaryDNSServer() *string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.SecondaryDNSServer
-}
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress) GetSubnet() string {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress{}
-	}
-	return t.Subnet
-}
-
-type ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface struct {
-	IPAssignment  cato_models.ZtnaAppConnectorIPAssignmentMode                                                                            "json:\"ipAssignment\" graphql:\"ipAssignment\""
-	StaticAddress *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress "json:\"staticAddress,omitempty\" graphql:\"staticAddress\""
-}
-
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface) GetIPAssignment() *cato_models.ZtnaAppConnectorIPAssignmentMode {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface{}
-	}
-	return &t.IPAssignment
-}
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface) GetStaticAddress() *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface_StaticAddress {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface{}
-	}
-	return t.StaticAddress
-}
-
 type ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector struct {
 	CreatedAt                 *string                                                                                                                  "json:\"createdAt,omitempty\" graphql:\"createdAt\""
 	Description               *string                                                                                                                  "json:\"description,omitempty\" graphql:\"description\""
 	GroupName                 string                                                                                                                   "json:\"groupName\" graphql:\"groupName\""
 	ID                        string                                                                                                                   "json:\"id\" graphql:\"id\""
 	IsRegistered              bool                                                                                                                     "json:\"isRegistered\" graphql:\"isRegistered\""
-	LanInterface              ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface                 "json:\"lanInterface\" graphql:\"lanInterface\""
 	Location                  ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
 	Name                      string                                                                                                                   "json:\"name\" graphql:\"name\""
 	PooledBandwidthAllocation []*ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
@@ -391391,12 +390797,6 @@ func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorL
 		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
 	}
 	return t.IsRegistered
-}
-func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetLanInterface() *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_LanInterface {
-	if t == nil {
-		t = &ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
-	}
-	return &t.LanInterface
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetLocation() *ZtnaAppConnectorZtnaAppConnectorList_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_Location {
 	if t == nil {
@@ -451011,8 +450411,6 @@ const PrivateApplicationCreatePrivateApplicationDocument = `mutation privateAppl
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}
@@ -451098,8 +450496,6 @@ const PrivateApplicationUpdatePrivateApplicationDocument = `mutation privateAppl
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}
@@ -459621,16 +459017,6 @@ const ZtnaAppConnectorAddZtnaAppConnectorDocument = `mutation ztnaAppConnectorAd
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 			pooledBandwidthAllocation {
 				allocationId
@@ -459772,16 +459158,6 @@ const ZtnaAppConnectorAssignSocketToZtnaAppConnectorDocument = `mutation ztnaApp
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 		}
 	}
@@ -459916,16 +459292,6 @@ const ZtnaAppConnectorRemoveZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 		}
 	}
@@ -460032,16 +459398,6 @@ const ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorDocument = `mutation ztn
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 		}
 	}
@@ -460145,16 +459501,6 @@ const ZtnaAppConnectorUpdateZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 					allocationId
 					licenseId
 					bw
-				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
 				}
 			}
 		}
@@ -462471,9 +461817,6 @@ const CatalogsCatalogApplicationListDocument = `query catalogsCatalogApplication
 					name
 				}
 				fqdn
-				staticIpRange
-				dynamicIpSource
-				asn
 			}
 			pageInfo {
 				total
@@ -464954,7 +464297,7 @@ func (c *Client) Hardware(ctx context.Context, accountID string, hardwareSearchI
 	return &res, nil
 }
 
-const HardwareManagementDocument = `query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!, $socketInventoryDistributionInput: SocketInventoryDistributionInput) {
+const HardwareManagementDocument = `query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!) {
 	hardwareManagement(accountId: $accountId) {
 		socketInventory(input: $input) {
 			items {
@@ -464990,22 +464333,14 @@ const HardwareManagementDocument = `query hardwareManagement ($input: SocketInve
 				total
 			}
 		}
-		socketInventoryDistribution(input: $socketInventoryDistributionInput) {
-			items {
-				socketType
-				hardwareVersion
-				count
-			}
-		}
 	}
 }
 `
 
-func (c *Client) HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, socketInventoryDistributionInput *cato_models.SocketInventoryDistributionInput, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error) {
+func (c *Client) HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error) {
 	vars := map[string]any{
-		"input":                            input,
-		"accountId":                        accountID,
-		"socketInventoryDistributionInput": socketInventoryDistributionInput,
+		"input":     input,
+		"accountId": accountID,
 	}
 
 	var res HardwareManagement
@@ -474671,8 +474006,6 @@ const PrivateApplicationPrivateApplicationDocument = `query privateApplicationPr
 			privateAppProbing {
 				id
 				type
-				probingType
-				port
 				interval
 				faultThresholdDown
 			}
@@ -474730,8 +474063,6 @@ const PrivateApplicationPrivateApplicationListDocument = `query privateApplicati
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}
@@ -476209,11 +475540,6 @@ const SiteGeneralDetailsDocument = `query siteGeneralDetails ($siteRefInput: Sit
 					name
 				}
 				preferredOnly
-			}
-			siteBandwidthLimit {
-				override
-				upstreamMaxBandwidthMbps
-				downstreamMaxBandwidthMbps
 			}
 			workingHours {
 				override
@@ -479527,16 +478853,6 @@ const ZtnaAppConnectorZtnaAppConnectorDocument = `query ztnaAppConnectorZtnaAppC
 				licenseId
 				bw
 			}
-			lanInterface {
-				ipAssignment
-				staticAddress {
-					localIp
-					subnet
-					gateway
-					primaryDnsServer
-					secondaryDnsServer
-				}
-			}
 		}
 	}
 }
@@ -479640,16 +478956,6 @@ const ZtnaAppConnectorZtnaAppConnectorListDocument = `query ztnaAppConnectorZtna
 					allocationId
 					licenseId
 					bw
-				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
 				}
 			}
 			pageInfo {
