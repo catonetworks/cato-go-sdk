@@ -1,4 +1,4 @@
-query catalogsCatalogApplicationList ($accountId: ID!, $catalogApplicationListInput: CatalogApplicationListInput!) {
+query catalogsCatalogApplicationListFiltered ($accountId: ID!, $catalogApplicationListInput: CatalogApplicationListInput!) {
 	catalogs(accountId: $accountId) {
 		catalogApplicationList(input: $catalogApplicationListInput) {
 			application {
@@ -140,9 +140,6 @@ query catalogsCatalogApplicationList ($accountId: ID!, $catalogApplicationListIn
 					name
 				}
 				fqdn
-				staticIpRange
-				dynamicIpSource
-				asn
 			}
 			pageInfo {
 				total

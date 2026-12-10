@@ -17,6 +17,7 @@ mutation policyTlsInspectUpdateSection ($policyUpdateSectionInput: PolicyUpdateS
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

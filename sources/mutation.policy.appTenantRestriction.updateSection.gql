@@ -17,6 +17,7 @@ mutation policyAppTenantRestrictionUpdateSection ($policyUpdateSectionInput: Pol
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

@@ -17,6 +17,7 @@ mutation policySocketLanRemoveSection ($socketLanPolicyMutationInput: SocketLanP
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

@@ -22,6 +22,7 @@ mutation policyWanNetworkRemoveRule ($wanNetworkRemoveRuleInput: WanNetworkRemov
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						ruleType

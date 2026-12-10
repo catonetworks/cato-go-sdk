@@ -17,6 +17,7 @@ mutation policySocketLanUpdateSection ($socketLanPolicyMutationInput: SocketLanP
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

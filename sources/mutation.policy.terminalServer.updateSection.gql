@@ -17,6 +17,7 @@ mutation policyTerminalServerUpdateSection ($accountId: ID!, $terminalServerPoli
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

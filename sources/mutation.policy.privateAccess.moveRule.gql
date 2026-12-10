@@ -22,6 +22,7 @@ mutation policyPrivateAccessMoveRule ($accountID: ID!, $input: PolicyMoveRuleInp
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

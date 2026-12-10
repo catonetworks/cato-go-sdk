@@ -23,6 +23,7 @@ query applicationControlPolicy ($accountId: ID!, $applicationControlPolicyInput:
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						ruleType
@@ -673,6 +674,7 @@ query applicationControlPolicy ($accountId: ID!, $applicationControlPolicyInput:
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

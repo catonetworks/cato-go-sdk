@@ -26,6 +26,7 @@ query policySocketLanPolicy ($accountId: ID!, $socketLanPolicyInput: SocketLanPo
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						firewall {
@@ -48,6 +49,7 @@ query policySocketLanPolicy ($accountId: ID!, $socketLanPolicyInput: SocketLanPo
 								section {
 									id
 									name
+									subPolicyId
 								}
 								enabled
 								source {

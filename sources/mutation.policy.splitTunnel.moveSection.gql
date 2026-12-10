@@ -17,6 +17,7 @@ mutation policySplitTunnelMoveSection ($accountId: ID!, $splitTunnelPolicyMutati
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

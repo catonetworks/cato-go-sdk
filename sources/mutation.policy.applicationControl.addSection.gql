@@ -17,6 +17,7 @@ mutation policyApplicationControlAddSection ($policyAddSectionInput: PolicyAddSe
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

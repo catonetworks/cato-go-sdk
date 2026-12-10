@@ -17,6 +17,7 @@ mutation policyZtnaAlwaysOnAddSection ($accountId: ID!, $ztnaAlwaysOnPolicyMutat
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

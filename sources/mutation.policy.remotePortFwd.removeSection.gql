@@ -17,6 +17,7 @@ mutation policyRemotePortFwdRemoveSection ($policyRemoveSectionInput: PolicyRemo
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

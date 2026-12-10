@@ -27,6 +27,7 @@ mutation mutationPolicyInternetFirewallDiscardPolicyRevision ($accountId: ID!, $
 							section {
 								id
 								name
+								subPolicyId
 							}
 							enabled
 							source {
@@ -376,6 +377,7 @@ mutation mutationPolicyInternetFirewallDiscardPolicyRevision ($accountId: ID!, $
 						section {
 							id
 							name
+							subPolicyId
 						}
 						properties
 					}

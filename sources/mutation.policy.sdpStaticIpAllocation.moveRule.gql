@@ -22,6 +22,7 @@ mutation policySdpStaticIpAllocationMoveRule ($accountId: ID!, $policyMoveRuleIn
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

@@ -1,4 +1,4 @@
-query privateApplicationPrivateApplication ($accountId: ID!, $privateApplicationRefInput: PrivateApplicationRefInput!) {
+query privateApplicationPrivateApplicationFiltered ($accountId: ID!, $privateApplicationRefInput: PrivateApplicationRefInput!) {
 	privateApplication(accountId: $accountId) {
 		privateApplication(input: $privateApplicationRefInput) {
 			id
@@ -19,8 +19,6 @@ query privateApplicationPrivateApplication ($accountId: ID!, $privateApplication
 			privateAppProbing {
 				id
 				type
-				probingType
-				port
 				interval
 				faultThresholdDown
 			}

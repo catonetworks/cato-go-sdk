@@ -26,6 +26,7 @@ query wanFirewallPolicy ($accountId: ID!, $wanFirewallPolicyInput: WanFirewallPo
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {
@@ -439,6 +440,7 @@ query wanFirewallPolicy ($accountId: ID!, $wanFirewallPolicyInput: WanFirewallPo
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

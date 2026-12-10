@@ -22,6 +22,7 @@ mutation policyWanNetworkUpdateRule ($wanNetworkUpdateRuleInput: WanNetworkUpdat
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						ruleType

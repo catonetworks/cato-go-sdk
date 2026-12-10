@@ -1,4 +1,4 @@
-mutation ztnaAppConnectorAssignSocketToZtnaAppConnector ($accountId: ID!, $assignSocketToZtnaAppConnectorInput: AssignSocketToZtnaAppConnectorInput!) {
+mutation ztnaAppConnectorAssignSocketToZtnaAppConnectorFiltered ($accountId: ID!, $assignSocketToZtnaAppConnectorInput: AssignSocketToZtnaAppConnectorInput!) {
 	ztnaAppConnector(accountId: $accountId) {
 		assignSocketToZtnaAppConnector(input: $assignSocketToZtnaAppConnectorInput) {
 			ztnaAppConnector {
@@ -48,16 +48,6 @@ mutation ztnaAppConnectorAssignSocketToZtnaAppConnector ($accountId: ID!, $assig
 					allocationId
 					licenseId
 					bw
-				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
 				}
 			}
 		}

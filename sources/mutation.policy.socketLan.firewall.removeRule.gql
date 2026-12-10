@@ -23,6 +23,7 @@ mutation policySocketLanFirewallRemoveRule ($accountId: ID!, $socketLanPolicyMut
 							section {
 								id
 								name
+								subPolicyId
 							}
 							enabled
 							source {

@@ -17,6 +17,7 @@ mutation policyWanNetworkUpdateSection ($policyUpdateSectionInput: PolicyUpdateS
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

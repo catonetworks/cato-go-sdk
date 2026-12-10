@@ -1,4 +1,4 @@
-query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!, $socketInventoryDistributionInput: SocketInventoryDistributionInput) {
+query hardwareManagementFiltered ($input: SocketInventoryInput, $accountId: ID!) {
 	hardwareManagement(accountId: $accountId) {
 		socketInventory(input: $input) {
 			items {
@@ -32,13 +32,6 @@ query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!, $socket
 			}
 			pageInfo {
 				total
-			}
-		}
-		socketInventoryDistribution(input: $socketInventoryDistributionInput) {
-			items {
-				socketType
-				hardwareVersion
-				count
 			}
 		}
 	}

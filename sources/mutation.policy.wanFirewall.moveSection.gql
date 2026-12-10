@@ -17,6 +17,7 @@ mutation policyWanFirewallMoveSection ($policyMoveSectionInput: PolicyMoveSectio
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

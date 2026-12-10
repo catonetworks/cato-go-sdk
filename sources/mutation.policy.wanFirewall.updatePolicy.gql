@@ -27,6 +27,7 @@ mutation policyWanFirewallUpdatePolicy ($wanFirewallPolicyUpdateInput: WanFirewa
 							section {
 								id
 								name
+								subPolicyId
 							}
 							enabled
 							source {
@@ -440,6 +441,7 @@ mutation policyWanFirewallUpdatePolicy ($wanFirewallPolicyUpdateInput: WanFirewa
 						section {
 							id
 							name
+							subPolicyId
 						}
 						properties
 					}

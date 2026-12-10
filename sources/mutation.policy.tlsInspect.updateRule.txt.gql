@@ -22,6 +22,7 @@ mutation policyTlsInspectUpdateRule ($tlsInspectUpdateRuleInput: TlsInspectUpdat
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

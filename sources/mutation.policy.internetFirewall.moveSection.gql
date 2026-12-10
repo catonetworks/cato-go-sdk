@@ -17,6 +17,7 @@ mutation policyInternetFirewallMoveSection ($internetFirewallPolicyMutationInput
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

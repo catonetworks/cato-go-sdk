@@ -1,4 +1,4 @@
-mutation privateApplicationUpdatePrivateApplication ($accountId: ID!, $updatePrivateApplicationInput: UpdatePrivateApplicationInput!) {
+mutation privateApplicationUpdatePrivateApplicationFiltered ($accountId: ID!, $updatePrivateApplicationInput: UpdatePrivateApplicationInput!) {
 	privateApplication(accountId: $accountId) {
 		updatePrivateApplication(input: $updatePrivateApplicationInput) {
 			application {
@@ -20,8 +20,6 @@ mutation privateApplicationUpdatePrivateApplication ($accountId: ID!, $updatePri
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}

@@ -1,4 +1,4 @@
-mutation privateApplicationCreatePrivateApplication ($accountId: ID!, $createPrivateApplicationInput: CreatePrivateApplicationInput!) {
+mutation privateApplicationCreatePrivateApplicationFiltered ($accountId: ID!, $createPrivateApplicationInput: CreatePrivateApplicationInput!) {
 	privateApplication(accountId: $accountId) {
 		createPrivateApplication(input: $createPrivateApplicationInput) {
 			application {
@@ -20,8 +20,6 @@ mutation privateApplicationCreatePrivateApplication ($accountId: ID!, $createPri
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}

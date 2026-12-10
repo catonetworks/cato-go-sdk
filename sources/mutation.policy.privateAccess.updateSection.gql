@@ -17,6 +17,7 @@ mutation policyPrivateAccessUpdateSection ($accountId: ID!, $privateAccessPolicy
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

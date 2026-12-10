@@ -1,4 +1,4 @@
-query siteGeneralDetails ($siteRefInput: SiteRefInput!, $accountId: ID!) {
+query siteGeneralDetailsFiltered ($siteRefInput: SiteRefInput!, $accountId: ID!) {
 	site(accountId: $accountId) {
 		siteGeneralDetails(site: $siteRefInput) {
 			site {
@@ -24,11 +24,6 @@ query siteGeneralDetails ($siteRefInput: SiteRefInput!, $accountId: ID!) {
 					name
 				}
 				preferredOnly
-			}
-			siteBandwidthLimit {
-				override
-				upstreamMaxBandwidthMbps
-				downstreamMaxBandwidthMbps
 			}
 			workingHours {
 				override
