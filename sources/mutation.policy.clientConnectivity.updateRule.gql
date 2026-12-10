@@ -22,6 +22,7 @@ mutation policyClientConnectivityUpdateRule ($accountId: ID!, $clientConnectivit
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

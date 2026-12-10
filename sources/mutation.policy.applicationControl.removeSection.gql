@@ -17,6 +17,7 @@ mutation policyApplicationControlRemoveSection ($policyRemoveSectionInput: Polic
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

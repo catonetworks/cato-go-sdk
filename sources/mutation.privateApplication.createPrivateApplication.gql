@@ -1,4 +1,4 @@
-mutation privateApplicationCreatePrivateApplication ($accountId: ID!, $createPrivateApplicationInput: CreatePrivateApplicationInput!) {
+mutation privateApplicationCreatePrivateApplicationFiltered ($accountId: ID!, $createPrivateApplicationInput: CreatePrivateApplicationInput!) {
 	privateApplication(accountId: $accountId) {
 		createPrivateApplication(input: $createPrivateApplicationInput) {
 			application {

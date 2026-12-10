@@ -17,6 +17,7 @@ mutation policyTlsInspectRemoveSection ($policyRemoveSectionInput: PolicyRemoveS
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

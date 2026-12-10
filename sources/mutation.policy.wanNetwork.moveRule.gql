@@ -22,6 +22,7 @@ mutation policyWanNetworkMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, $
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						ruleType

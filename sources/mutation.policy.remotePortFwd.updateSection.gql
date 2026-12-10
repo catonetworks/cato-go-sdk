@@ -17,6 +17,7 @@ mutation policyRemotePortFwdUpdateSection ($policyUpdateSectionInput: PolicyUpda
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

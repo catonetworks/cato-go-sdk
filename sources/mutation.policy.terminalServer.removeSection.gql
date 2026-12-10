@@ -17,6 +17,7 @@ mutation policyTerminalServerRemoveSection ($accountId: ID!, $terminalServerPoli
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

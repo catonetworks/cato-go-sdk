@@ -22,6 +22,7 @@ mutation policyAppTenantRestrictionAddRule ($appTenantRestrictionAddRuleInput: A
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						application {

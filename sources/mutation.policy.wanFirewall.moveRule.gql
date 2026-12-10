@@ -22,6 +22,7 @@ mutation policyWanFirewallMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, 
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

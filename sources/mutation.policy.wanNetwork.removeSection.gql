@@ -17,6 +17,7 @@ mutation policyWanNetworkRemoveSection ($policyRemoveSectionInput: PolicyRemoveS
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

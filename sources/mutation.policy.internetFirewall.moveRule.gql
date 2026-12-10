@@ -22,6 +22,7 @@ mutation policyInternetFirewallMoveRule ($internetFirewallPolicyMutationInput: I
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

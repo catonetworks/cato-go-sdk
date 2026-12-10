@@ -23,6 +23,7 @@ query tlsinspectpolicy ($accountId: ID!, $tlsInspectPolicyInput: TlsInspectPolic
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {
@@ -164,6 +165,7 @@ query tlsinspectpolicy ($accountId: ID!, $tlsInspectPolicyInput: TlsInspectPolic
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

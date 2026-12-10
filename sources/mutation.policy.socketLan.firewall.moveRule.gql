@@ -23,6 +23,7 @@ mutation policySocketLanFirewallMoveRule ($accountId: ID!, $socketLanPolicyMutat
 							section {
 								id
 								name
+								subPolicyId
 							}
 							enabled
 							source {

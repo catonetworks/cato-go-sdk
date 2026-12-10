@@ -23,6 +23,7 @@ query policyDynamicIpAllocationPolicy ($accountId: ID!, $dynamicIpAllocationPoli
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {
@@ -68,6 +69,7 @@ query policyDynamicIpAllocationPolicy ($accountId: ID!, $dynamicIpAllocationPoli
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

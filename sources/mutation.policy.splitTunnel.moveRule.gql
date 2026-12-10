@@ -22,6 +22,7 @@ mutation policySplitTunnelMoveRule ($accountId: ID!, $splitTunnelPolicyMutationI
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

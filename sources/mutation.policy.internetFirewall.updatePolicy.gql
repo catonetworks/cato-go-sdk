@@ -27,6 +27,7 @@ mutation policyInternetFirewallUpdatePolicy ($internetFirewallPolicyMutationInpu
 							section {
 								id
 								name
+								subPolicyId
 							}
 							enabled
 							source {
@@ -376,6 +377,7 @@ mutation policyInternetFirewallUpdatePolicy ($internetFirewallPolicyMutationInpu
 						section {
 							id
 							name
+							subPolicyId
 						}
 						properties
 					}

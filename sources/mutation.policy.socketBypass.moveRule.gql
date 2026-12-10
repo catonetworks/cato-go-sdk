@@ -22,6 +22,7 @@ mutation policySocketBypassMoveRule ($accountId: ID!, $socketBypassPolicyMutatio
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						site {

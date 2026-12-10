@@ -22,6 +22,7 @@ mutation policySiteWebProxyMoveRule ($accountId: ID!, $siteWebProxyPolicyMutatio
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						webProxyTraffic {

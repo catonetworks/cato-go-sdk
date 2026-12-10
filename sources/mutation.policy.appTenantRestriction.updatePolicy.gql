@@ -24,6 +24,7 @@ mutation policyAppTenantRestrictionUpdatePolicy ($appTenantRestrictionPolicyUpda
 							section {
 								id
 								name
+								subPolicyId
 							}
 							enabled
 							application {
@@ -118,6 +119,7 @@ mutation policyAppTenantRestrictionUpdatePolicy ($appTenantRestrictionPolicyUpda
 						section {
 							id
 							name
+							subPolicyId
 						}
 						properties
 					}

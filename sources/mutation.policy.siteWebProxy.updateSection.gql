@@ -17,6 +17,7 @@ mutation policySiteWebProxyUpdateSection ($accountId: ID!, $siteWebProxyPolicyMu
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

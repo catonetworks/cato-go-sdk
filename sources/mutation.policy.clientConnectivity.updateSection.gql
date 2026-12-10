@@ -17,6 +17,7 @@ mutation policyClientConnectivityUpdateSection ($accountId: ID!, $clientConnecti
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

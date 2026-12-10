@@ -17,6 +17,7 @@ mutation policyWanFirewallRemoveSection ($policyRemoveSectionInput: PolicyRemove
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

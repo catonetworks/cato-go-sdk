@@ -1,4 +1,4 @@
-query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!) {
+query hardwareManagementFiltered ($input: SocketInventoryInput, $accountId: ID!) {
 	hardwareManagement(accountId: $accountId) {
 		socketInventory(input: $input) {
 			items {

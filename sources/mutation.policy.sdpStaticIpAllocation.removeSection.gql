@@ -17,6 +17,7 @@ mutation policySdpStaticIpAllocationRemoveSection ($accountId: ID!, $policyRemov
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

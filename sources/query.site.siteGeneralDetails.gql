@@ -1,4 +1,4 @@
-query siteGeneralDetails ($siteRefInput: SiteRefInput!, $accountId: ID!) {
+query siteGeneralDetailsFiltered ($siteRefInput: SiteRefInput!, $accountId: ID!) {
 	site(accountId: $accountId) {
 		siteGeneralDetails(site: $siteRefInput) {
 			site {

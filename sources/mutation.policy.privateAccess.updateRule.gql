@@ -22,6 +22,7 @@ mutation policyPrivateAccessUpdateRule ($accountID: ID!, $input: PrivateAccessUp
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

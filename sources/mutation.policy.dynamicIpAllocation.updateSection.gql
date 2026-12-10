@@ -17,6 +17,7 @@ mutation policyDynamicIpAllocationUpdateSection ($accountId: ID!, $dynamicIpAllo
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

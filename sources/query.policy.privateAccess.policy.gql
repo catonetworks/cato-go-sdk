@@ -23,6 +23,7 @@ query policyReadPrivateAccessPolicy ($accountID: ID!, $privateAccessPolicyInput:
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {
@@ -122,6 +123,7 @@ query policyReadPrivateAccessPolicy ($accountID: ID!, $privateAccessPolicyInput:
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

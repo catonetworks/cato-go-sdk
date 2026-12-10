@@ -17,6 +17,7 @@ mutation policySocketLanAddSection ($policyAddSectionInput: PolicyAddSectionInpu
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

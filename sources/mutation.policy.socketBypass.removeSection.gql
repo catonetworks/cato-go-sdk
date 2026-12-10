@@ -17,6 +17,7 @@ mutation policySocketBypassRemoveSection ($accountId: ID!, $socketBypassPolicyMu
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

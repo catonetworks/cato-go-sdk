@@ -23,6 +23,7 @@ query wanNetworkPolicy ($accountId: ID!, $wanNetworkPolicyInput: WanNetworkPolic
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						ruleType
@@ -367,6 +368,7 @@ query wanNetworkPolicy ($accountId: ID!, $wanNetworkPolicyInput: WanNetworkPolic
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

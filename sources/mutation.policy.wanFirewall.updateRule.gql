@@ -22,6 +22,7 @@ mutation policyWanFirewallUpdateRule ($wanFirewallUpdateRuleInput: WanFirewallUp
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {

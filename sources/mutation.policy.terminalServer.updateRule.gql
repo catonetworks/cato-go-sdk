@@ -22,6 +22,7 @@ mutation policyTerminalServerUpdateRule ($accountId: ID!, $terminalServerPolicyM
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						allowedHostIP {

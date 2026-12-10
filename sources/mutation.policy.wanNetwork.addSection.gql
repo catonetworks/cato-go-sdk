@@ -17,6 +17,7 @@ mutation policyWanNetworkAddSection ($policyAddSectionInput: PolicyAddSectionInp
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}
