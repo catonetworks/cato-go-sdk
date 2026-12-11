@@ -1,4 +1,4 @@
-query privateApplicationPrivateApplicationFiltered ($accountId: ID!, $privateApplicationRefInput: PrivateApplicationRefInput!) {
+query privateApplicationPrivateApplication ($accountId: ID!, $privateApplicationRefInput: PrivateApplicationRefInput!) {
 	privateApplication(accountId: $accountId) {
 		privateApplication(input: $privateApplicationRefInput) {
 			id

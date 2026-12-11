@@ -1,4 +1,4 @@
-query ztnaAppConnectorZtnaAppConnectorListFiltered ($accountId: ID!, $ztnaAppConnectorListInput: ZtnaAppConnectorListInput!) {
+query ztnaAppConnectorZtnaAppConnectorList ($accountId: ID!, $ztnaAppConnectorListInput: ZtnaAppConnectorListInput!) {
 	ztnaAppConnector(accountId: $accountId) {
 		ztnaAppConnectorList(input: $ztnaAppConnectorListInput) {
 			ztnaAppConnector {

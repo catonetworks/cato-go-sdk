@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "cli_commit_sha": "c4d1890d728a2d5901cff753aff61d3a22ef0344",
+  "cli_commit_sha": "5c6d688f460bf1a3fdace2de06410ade062a7535",
   "operations": [
     {
       "key": "mutation.access",
@@ -5789,28 +5789,16 @@
       "key": "mutation.privateApplication.createPrivateApplication",
       "kind": "mutation",
       "sdk_file": "sources/mutation.privateApplication.createPrivateApplication.gql",
-      "sdk_name": "privateApplicationCreatePrivateApplicationFiltered",
-      "variables": [
-        "accountId",
-        "createPrivateApplicationInput"
-      ],
-      "document_sha256": "8111359e5d8a42076f48a09f81dffd7c5cbd5f4e67ac9271e01e9aff264cdae2",
-      "cli_file": "queryPayloads/mutation.privateApplication.createPrivateApplication.txt",
-      "cli_name": "privateApplicationCreatePrivateApplication",
-      "cli_sha256": "bf55d75121e416b82460ff5f577fa659db5471a3b5162d467402634d3e150fd9",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.privateApplication.createPrivateApplication.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.privateApplication.createPrivateApplication.legacy.gql",
       "sdk_name": "privateApplicationCreatePrivateApplication",
       "variables": [
         "accountId",
         "createPrivateApplicationInput"
       ],
-      "document_sha256": "594ffcce222760de070be7ef92a6e60fe53aedf6e2356a5ce0fdc926955ec8bc",
-      "status": "sdk_only"
+      "document_sha256": "3af5db4347cfb1b1a833c1cda9689037b2bd4be468532a63c9cc1af46d1ea59d",
+      "cli_file": "queryPayloads/mutation.privateApplication.createPrivateApplication.txt",
+      "cli_name": "privateApplicationCreatePrivateApplication",
+      "cli_sha256": "bf55d75121e416b82460ff5f577fa659db5471a3b5162d467402634d3e150fd9",
+      "status": "imported"
     },
     {
       "key": "mutation.privateApplication.deletePrivateApplication",
@@ -5831,28 +5819,16 @@
       "key": "mutation.privateApplication.updatePrivateApplication",
       "kind": "mutation",
       "sdk_file": "sources/mutation.privateApplication.updatePrivateApplication.gql",
-      "sdk_name": "privateApplicationUpdatePrivateApplicationFiltered",
-      "variables": [
-        "accountId",
-        "updatePrivateApplicationInput"
-      ],
-      "document_sha256": "058e405819186db3eff68c5ce3c2cbea6e7048e33c9efdc0ddfe8e6a53fe9474",
-      "cli_file": "queryPayloads/mutation.privateApplication.updatePrivateApplication.txt",
-      "cli_name": "privateApplicationUpdatePrivateApplication",
-      "cli_sha256": "1687a0f0fbddef62a9d44584d9910d16c18816fcf5617294080660bb6ad99201",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.privateApplication.updatePrivateApplication.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.privateApplication.updatePrivateApplication.legacy.gql",
       "sdk_name": "privateApplicationUpdatePrivateApplication",
       "variables": [
         "accountId",
         "updatePrivateApplicationInput"
       ],
-      "document_sha256": "f53cbf1dd7a3d56e9a99a3d970bd15f93f51e1113e76053ecbd879375e722610",
-      "status": "sdk_only"
+      "document_sha256": "35e429e1e9c895a7e29267321dfbd6f9e207bcdb238f3dd6a3d1e81edaf41db6",
+      "cli_file": "queryPayloads/mutation.privateApplication.updatePrivateApplication.txt",
+      "cli_name": "privateApplicationUpdatePrivateApplication",
+      "cli_sha256": "1687a0f0fbddef62a9d44584d9910d16c18816fcf5617294080660bb6ad99201",
+      "status": "imported"
     },
     {
       "key": "mutation.rbac.addRbacAssignments",
@@ -8168,28 +8144,16 @@
       "key": "mutation.ztnaAppConnector.addZtnaAppConnector",
       "kind": "mutation",
       "sdk_file": "sources/mutation.ztnaAppConnector.addZtnaAppConnector.gql",
-      "sdk_name": "ztnaAppConnectorAddZtnaAppConnectorFiltered",
-      "variables": [
-        "accountId",
-        "addZtnaAppConnectorInput"
-      ],
-      "document_sha256": "7ebbc84ce7d51dc6f7fca7821ec7539ca59180f347a571555c5e3601fcbb6a42",
-      "cli_file": "queryPayloads/mutation.ztnaAppConnector.addZtnaAppConnector.txt",
-      "cli_name": "ztnaAppConnectorAddZtnaAppConnector",
-      "cli_sha256": "8508bcae0fe90529be027c45c6ca79e936a3938a2cc96cc2ac9d02c2bfe469c9",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.ztnaAppConnector.addZtnaAppConnector.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.ztnaAppConnector.addZtnaAppConnector.legacy.gql",
       "sdk_name": "ztnaAppConnectorAddZtnaAppConnector",
       "variables": [
         "accountId",
         "addZtnaAppConnectorInput"
       ],
-      "document_sha256": "2ad5bfd80c8e3aab5447e70c1d68642410c26d4464aab587dff076035dd94560",
-      "status": "sdk_only"
+      "document_sha256": "1f839cc2e01dc1afb491c10a479e75cf8506183020fe40054f40a024eea475d0",
+      "cli_file": "queryPayloads/mutation.ztnaAppConnector.addZtnaAppConnector.txt",
+      "cli_name": "ztnaAppConnectorAddZtnaAppConnector",
+      "cli_sha256": "8508bcae0fe90529be027c45c6ca79e936a3938a2cc96cc2ac9d02c2bfe469c9",
+      "status": "imported"
     },
     {
       "key": "mutation.ztnaAppConnector.addZtnaAppConnectorBwLicense",
@@ -8222,28 +8186,16 @@
       "key": "mutation.ztnaAppConnector.assignSocketToZtnaAppConnector",
       "kind": "mutation",
       "sdk_file": "sources/mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.gql",
-      "sdk_name": "ztnaAppConnectorAssignSocketToZtnaAppConnectorFiltered",
-      "variables": [
-        "accountId",
-        "assignSocketToZtnaAppConnectorInput"
-      ],
-      "document_sha256": "2c18dc7e7015f97c1434b16b9e67de64503bb205361b5eb59d5205f6ec620ec1",
-      "cli_file": "queryPayloads/mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.txt",
-      "cli_name": "ztnaAppConnectorAssignSocketToZtnaAppConnector",
-      "cli_sha256": "f8ce686a2b6d80dc3b07a1705045320cc5e70636705408eb763aaaa91c377d74",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.legacy.gql",
       "sdk_name": "ztnaAppConnectorAssignSocketToZtnaAppConnector",
       "variables": [
         "accountId",
         "assignSocketToZtnaAppConnectorInput"
       ],
-      "document_sha256": "c1049587fc14f3b418479fe09d8b2765df8a3f484f79bc9c65e0aa9f2dae154c",
-      "status": "sdk_only"
+      "document_sha256": "bd392986f6af54e0837d0bca36990e225f65fb4d6a1492d925fe28d4a36ea7ae",
+      "cli_file": "queryPayloads/mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.txt",
+      "cli_name": "ztnaAppConnectorAssignSocketToZtnaAppConnector",
+      "cli_sha256": "f8ce686a2b6d80dc3b07a1705045320cc5e70636705408eb763aaaa91c377d74",
+      "status": "imported"
     },
     {
       "key": "mutation.ztnaAppConnector.createConnector",
@@ -8273,28 +8225,16 @@
       "key": "mutation.ztnaAppConnector.removeZtnaAppConnector",
       "kind": "mutation",
       "sdk_file": "sources/mutation.ztnaAppConnector.removeZtnaAppConnector.gql",
-      "sdk_name": "ztnaAppConnectorRemoveZtnaAppConnectorFiltered",
-      "variables": [
-        "accountId",
-        "removeZtnaAppConnectorInput"
-      ],
-      "document_sha256": "d7fb62e637bb3231aaab3b9406ee9aae6866f901907dbacf6e774e525b00d2bb",
-      "cli_file": "queryPayloads/mutation.ztnaAppConnector.removeZtnaAppConnector.txt",
-      "cli_name": "ztnaAppConnectorRemoveZtnaAppConnector",
-      "cli_sha256": "8b1f5b25c604925563f30fcb361734ee0b2286ec7a999bd9037343cee033fbb2",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.ztnaAppConnector.removeZtnaAppConnector.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.ztnaAppConnector.removeZtnaAppConnector.legacy.gql",
       "sdk_name": "ztnaAppConnectorRemoveZtnaAppConnector",
       "variables": [
         "accountId",
         "removeZtnaAppConnectorInput"
       ],
-      "document_sha256": "a1025085d97afba4e94b60780e40687992c010eef4c464359795d220c51f6359",
-      "status": "sdk_only"
+      "document_sha256": "54cea1dfbf74091f75e9668726b6613569680f872694d3dc2e215e3bb7957911",
+      "cli_file": "queryPayloads/mutation.ztnaAppConnector.removeZtnaAppConnector.txt",
+      "cli_name": "ztnaAppConnectorRemoveZtnaAppConnector",
+      "cli_sha256": "8b1f5b25c604925563f30fcb361734ee0b2286ec7a999bd9037343cee033fbb2",
+      "status": "imported"
     },
     {
       "key": "mutation.ztnaAppConnector.removeZtnaAppConnectorBwLicense",
@@ -8312,28 +8252,16 @@
       "key": "mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector",
       "kind": "mutation",
       "sdk_file": "sources/mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.gql",
-      "sdk_name": "ztnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered",
-      "variables": [
-        "accountId",
-        "unassignSocketFromZtnaAppConnectorInput"
-      ],
-      "document_sha256": "daa762e328d2d0cebc6b97aef44ca3d69f76666ded87f76ea3c204da6da18398",
-      "cli_file": "queryPayloads/mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.txt",
-      "cli_name": "ztnaAppConnectorUnassignSocketFromZtnaAppConnector",
-      "cli_sha256": "48d75802a9b7c3639f1ce279e616788a0933f0332ec9b53476531251c7f5a314",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.legacy.gql",
       "sdk_name": "ztnaAppConnectorUnassignSocketFromZtnaAppConnector",
       "variables": [
         "accountId",
         "unassignSocketFromZtnaAppConnectorInput"
       ],
-      "document_sha256": "82c000a2edb1f3e868a175a234561a3a3887c0a5faa0f51d40ac5962d035c3c6",
-      "status": "sdk_only"
+      "document_sha256": "1f8bfd7b7753eb82a99b9fe92186555eee40bb717cb3666496869f6f9584eab1",
+      "cli_file": "queryPayloads/mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.txt",
+      "cli_name": "ztnaAppConnectorUnassignSocketFromZtnaAppConnector",
+      "cli_sha256": "48d75802a9b7c3639f1ce279e616788a0933f0332ec9b53476531251c7f5a314",
+      "status": "imported"
     },
     {
       "key": "mutation.ztnaAppConnector.updateConnector",
@@ -8351,28 +8279,16 @@
       "key": "mutation.ztnaAppConnector.updateZtnaAppConnector",
       "kind": "mutation",
       "sdk_file": "sources/mutation.ztnaAppConnector.updateZtnaAppConnector.gql",
-      "sdk_name": "ztnaAppConnectorUpdateZtnaAppConnectorFiltered",
-      "variables": [
-        "accountId",
-        "updateZtnaAppConnectorInput"
-      ],
-      "document_sha256": "a7d6adef07e17ba626cc2a6679c7b22a2d3cdb1f492dd5217385a0e56c8e6fe9",
-      "cli_file": "queryPayloads/mutation.ztnaAppConnector.updateZtnaAppConnector.txt",
-      "cli_name": "ztnaAppConnectorUpdateZtnaAppConnector",
-      "cli_sha256": "7d0f851fa8d3aa8ea8e9ab42f8b5a406d193b217b163fc5c0605a099cc34bce0",
-      "status": "imported"
-    },
-    {
-      "key": "mutation.ztnaAppConnector.updateZtnaAppConnector.legacy",
-      "kind": "mutation",
-      "sdk_file": "sources/mutation.ztnaAppConnector.updateZtnaAppConnector.legacy.gql",
       "sdk_name": "ztnaAppConnectorUpdateZtnaAppConnector",
       "variables": [
         "accountId",
         "updateZtnaAppConnectorInput"
       ],
-      "document_sha256": "d1d3c38af8e49cbd36fb4944ac753feaf48da650b4c744310ca46f4f19a93c12",
-      "status": "sdk_only"
+      "document_sha256": "0583a5a6d18aa52237322d056b41619d18b776d9ea7944e71c852acddb8b0dcc",
+      "cli_file": "queryPayloads/mutation.ztnaAppConnector.updateZtnaAppConnector.txt",
+      "cli_name": "ztnaAppConnectorUpdateZtnaAppConnector",
+      "cli_sha256": "7d0f851fa8d3aa8ea8e9ab42f8b5a406d193b217b163fc5c0605a099cc34bce0",
+      "status": "imported"
     },
     {
       "key": "mutation.ztnaAppConnector.updateZtnaAppConnectorBwLicense",
@@ -8801,28 +8717,16 @@
       "key": "query.catalogs.catalogApplicationList",
       "kind": "query",
       "sdk_file": "sources/query.catalogs.catalogApplicationList.gql",
-      "sdk_name": "catalogsCatalogApplicationListFiltered",
-      "variables": [
-        "accountId",
-        "catalogApplicationListInput"
-      ],
-      "document_sha256": "1db81795ea1ab33f91a99f641750dda9cfde1112fc9203593abae2a970059d45",
-      "cli_file": "queryPayloads/query.catalogs.catalogApplicationList.txt",
-      "cli_name": "catalogsCatalogApplicationList",
-      "cli_sha256": "f3418fcc8f9902bc325bf4b72adb76d8fd80c9df9fdaecbb0d4e6d07dfc07c01",
-      "status": "imported"
-    },
-    {
-      "key": "query.catalogs.catalogApplicationList.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.catalogs.catalogApplicationList.legacy.gql",
       "sdk_name": "catalogsCatalogApplicationList",
       "variables": [
         "accountId",
         "catalogApplicationListInput"
       ],
-      "document_sha256": "ccf4f5222191053991bcf34d4bc4e731dcc6b1659355e8f30b9dd48c2ac1e9bd",
-      "status": "sdk_only"
+      "document_sha256": "acde4cfbba8c63d732c97df93fc578226b0623624e468522298f8497fe425030",
+      "cli_file": "queryPayloads/query.catalogs.catalogApplicationList.txt",
+      "cli_name": "catalogsCatalogApplicationList",
+      "cli_sha256": "f3418fcc8f9902bc325bf4b72adb76d8fd80c9df9fdaecbb0d4e6d07dfc07c01",
+      "status": "imported"
     },
     {
       "key": "query.catalogs.contentTypeGroupList",
@@ -9037,26 +8941,15 @@
       "key": "query.copilot",
       "kind": "query",
       "sdk_file": "sources/query.copilot.gql",
-      "sdk_name": "copilotFiltered",
-      "variables": [
-        "accountId"
-      ],
-      "document_sha256": "338dd2d184e19e8cb0d3838057a1c1b1b9cdda3dca2b0220f0eaee19c9ef916f",
-      "cli_file": "queryPayloads/query.copilot.txt",
-      "cli_name": "copilot",
-      "cli_sha256": "dfc8d9a4b42dbe6639d654a5f3e0639d2af1c13c5908a37bef2475aa328d9bf2",
-      "status": "imported"
-    },
-    {
-      "key": "query.copilot.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.copilot.legacy.gql",
       "sdk_name": "copilot",
       "variables": [
         "accountId"
       ],
-      "document_sha256": "f945a3a82a3fda210d0732c08d0245d5ed0fa3be392833be3e6d5b894a642876",
-      "status": "sdk_only"
+      "document_sha256": "5ad1888a8a430baa369ca0fcf5ca91aeff6a2cbf18d5e103b498437909212c1e",
+      "cli_file": "queryPayloads/query.copilot.txt",
+      "cli_name": "copilot",
+      "cli_sha256": "dfc8d9a4b42dbe6639d654a5f3e0639d2af1c13c5908a37bef2475aa328d9bf2",
+      "status": "imported"
     },
     {
       "key": "query.customAppData",
@@ -9432,29 +9325,16 @@
       "key": "query.hardwareManagement",
       "kind": "query",
       "sdk_file": "sources/query.hardwareManagement.gql",
-      "sdk_name": "hardwareManagementFiltered",
+      "sdk_name": "hardwareManagement",
       "variables": [
         "input",
         "accountId"
       ],
-      "document_sha256": "2497ae2f730e8ac274a2947c1d0aba1af11cad919661ae0854d38d0c47f21e0b",
+      "document_sha256": "e356f8bba95f8dce213336193a878c01594cd4e1cb7c8a7c5cfb199fd9d41849",
       "cli_file": "queryPayloads/query.hardwareManagement.txt",
       "cli_name": "hardwareManagement",
       "cli_sha256": "e055207e4ccc5d328eb227b93d5691abdbb0c287600f037a34f1bed9b4cb7f59",
       "status": "mapped"
-    },
-    {
-      "key": "query.hardwareManagement.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.hardwareManagement.legacy.gql",
-      "sdk_name": "hardwareManagement",
-      "variables": [
-        "input",
-        "accountId",
-        "socketInventoryDistributionInput"
-      ],
-      "document_sha256": "c3847d2de46f66d84b7416f42c9b9eee70e11a4cda573ae39533a5058ff58780",
-      "status": "sdk_only"
     },
     {
       "key": "query.licensing",
@@ -10726,55 +10606,31 @@
       "key": "query.privateApplication.privateApplication",
       "kind": "query",
       "sdk_file": "sources/query.privateApplication.privateApplication.gql",
-      "sdk_name": "privateApplicationPrivateApplicationFiltered",
+      "sdk_name": "privateApplicationPrivateApplication",
       "variables": [
         "accountId",
         "privateApplicationRefInput"
       ],
-      "document_sha256": "fb912dfacee009452248ad05330ff1ddc8c2bf0edd945b218f36299ac584bcd6",
+      "document_sha256": "466b8b9ff28a07d9b9c681f0fdbacd6ddd5c5ed2aac5a9a416c59ac4ecd5012b",
       "cli_file": "queryPayloads/query.privateApplication.privateApplication.txt",
       "cli_name": "privateApplicationPrivateApplication",
       "cli_sha256": "eb1c8480cd91a3df6973f2f4f22ece207a169a15c30ef72a6586cb92ed400ccd",
       "status": "imported"
     },
     {
-      "key": "query.privateApplication.privateApplication.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.privateApplication.privateApplication.legacy.gql",
-      "sdk_name": "privateApplicationPrivateApplication",
-      "variables": [
-        "accountId",
-        "privateApplicationRefInput"
-      ],
-      "document_sha256": "4b7ca9fa0744cbd7b3225e9f5102ab96837c522b756fd376271c684adaf78c19",
-      "status": "sdk_only"
-    },
-    {
       "key": "query.privateApplication.privateApplicationList",
       "kind": "query",
       "sdk_file": "sources/query.privateApplication.privateApplicationList.gql",
-      "sdk_name": "privateApplicationPrivateApplicationListFiltered",
-      "variables": [
-        "accountId",
-        "privateApplicationListInput"
-      ],
-      "document_sha256": "0d177901536f63a97c631d17001845096a19402517b8d86d0d98eb14eaaf0738",
-      "cli_file": "queryPayloads/query.privateApplication.privateApplicationList.txt",
-      "cli_name": "privateApplicationPrivateApplicationList",
-      "cli_sha256": "dedf6c324f21906f125af78c66b95be1e2c5697ff7b6234ab44cce1c81c72719",
-      "status": "imported"
-    },
-    {
-      "key": "query.privateApplication.privateApplicationList.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.privateApplication.privateApplicationList.legacy.gql",
       "sdk_name": "privateApplicationPrivateApplicationList",
       "variables": [
         "accountId",
         "privateApplicationListInput"
       ],
-      "document_sha256": "2e5f5fce5b5ab65019b4274aa714a29bf9cd127570f4769f53be98ddb8dffd83",
-      "status": "sdk_only"
+      "document_sha256": "1834b8effe0940ba9a699aeb394efffc7141c9f8e5069f17fe5cd8d668018f8c",
+      "cli_file": "queryPayloads/query.privateApplication.privateApplicationList.txt",
+      "cli_name": "privateApplicationPrivateApplicationList",
+      "cli_sha256": "dedf6c324f21906f125af78c66b95be1e2c5697ff7b6234ab44cce1c81c72719",
+      "status": "imported"
     },
     {
       "key": "query.rateLimit",
@@ -11171,28 +11027,16 @@
       "key": "query.site.siteGeneralDetails",
       "kind": "query",
       "sdk_file": "sources/query.site.siteGeneralDetails.gql",
-      "sdk_name": "siteGeneralDetailsFiltered",
-      "variables": [
-        "siteRefInput",
-        "accountId"
-      ],
-      "document_sha256": "c0a69b03f4a9e4cb8904e64d581e4ddf9f69d4709d5438be91c29efc48201bd4",
-      "cli_file": "queryPayloads/query.site.siteGeneralDetails.txt",
-      "cli_name": "siteSiteGeneralDetails",
-      "cli_sha256": "06b02b00764a090908ae6bd9d576987cc26cfd0f5ae1cc0dfbab666a5605ee90",
-      "status": "mapped"
-    },
-    {
-      "key": "query.site.siteGeneralDetails.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.site.siteGeneralDetails.legacy.gql",
       "sdk_name": "siteGeneralDetails",
       "variables": [
         "siteRefInput",
         "accountId"
       ],
-      "document_sha256": "7622dc2c09a6c002aabfa79609008667bd0dd7e93bab3c3edc4bf25b19f8f342",
-      "status": "sdk_only"
+      "document_sha256": "d62185e45b96ff87f070bbaef4d57cb4e8565dbbfc006f898001855f7524dc78",
+      "cli_file": "queryPayloads/query.site.siteGeneralDetails.txt",
+      "cli_name": "siteSiteGeneralDetails",
+      "cli_sha256": "06b02b00764a090908ae6bd9d576987cc26cfd0f5ae1cc0dfbab666a5605ee90",
+      "status": "mapped"
     },
     {
       "key": "query.site.siteSocketConfiguration",
@@ -11595,28 +11439,16 @@
       "key": "query.ztnaAppConnector.ztnaAppConnector",
       "kind": "query",
       "sdk_file": "sources/query.ztnaAppConnector.ztnaAppConnector.gql",
-      "sdk_name": "ztnaAppConnectorZtnaAppConnectorFiltered",
-      "variables": [
-        "accountId",
-        "ztnaAppConnectorRefInput"
-      ],
-      "document_sha256": "01f2eec03c9a0aae75e15dc6330587f39a6199696b9e0b40c7fb9340dedda8a5",
-      "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnector.txt",
-      "cli_name": "ztnaAppConnectorZtnaAppConnector",
-      "cli_sha256": "1a401cce95c4fb19ab36e9fd0fe443770400c8b1c793f7e12d0a2a8df1b2b3f3",
-      "status": "imported"
-    },
-    {
-      "key": "query.ztnaAppConnector.ztnaAppConnector.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.ztnaAppConnector.ztnaAppConnector.legacy.gql",
       "sdk_name": "ztnaAppConnectorZtnaAppConnector",
       "variables": [
         "accountId",
         "ztnaAppConnectorRefInput"
       ],
-      "document_sha256": "9f78b9b38c01d3a2941412d3478d54cec75d9560be4900ff038cdd4a76619d68",
-      "status": "sdk_only"
+      "document_sha256": "f5926275663bb9f31760a9a66255cf17a701066fb8a3cc0f5b09bc9ccd932628",
+      "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnector.txt",
+      "cli_name": "ztnaAppConnectorZtnaAppConnector",
+      "cli_sha256": "1a401cce95c4fb19ab36e9fd0fe443770400c8b1c793f7e12d0a2a8df1b2b3f3",
+      "status": "imported"
     },
     {
       "key": "query.ztnaAppConnector.ztnaAppConnectorGroupList",
@@ -11637,28 +11469,16 @@
       "key": "query.ztnaAppConnector.ztnaAppConnectorList",
       "kind": "query",
       "sdk_file": "sources/query.ztnaAppConnector.ztnaAppConnectorList.gql",
-      "sdk_name": "ztnaAppConnectorZtnaAppConnectorListFiltered",
-      "variables": [
-        "accountId",
-        "ztnaAppConnectorListInput"
-      ],
-      "document_sha256": "218c72127e0e9ab3c3f38d458da44dcd7282bb7995b9d7576c3dcfa9df0bc795",
-      "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnectorList.txt",
-      "cli_name": "ztnaAppConnectorZtnaAppConnectorList",
-      "cli_sha256": "9bbeca109776883d212c35a430077d690481dbc0c48a4b555f4b920acc749ce4",
-      "status": "imported"
-    },
-    {
-      "key": "query.ztnaAppConnector.ztnaAppConnectorList.legacy",
-      "kind": "query",
-      "sdk_file": "sources/query.ztnaAppConnector.ztnaAppConnectorList.legacy.gql",
       "sdk_name": "ztnaAppConnectorZtnaAppConnectorList",
       "variables": [
         "accountId",
         "ztnaAppConnectorListInput"
       ],
-      "document_sha256": "1c267b8bedbf6456ec3221a74970d1846f461bc05acf009f4478f3d0311298ec",
-      "status": "sdk_only"
+      "document_sha256": "6cf63f0879175bb5977423fa0f984805bd3b553314f8396fc7a5fc32a456ede3",
+      "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnectorList.txt",
+      "cli_name": "ztnaAppConnectorZtnaAppConnectorList",
+      "cli_sha256": "9bbeca109776883d212c35a430077d690481dbc0c48a4b555f4b920acc749ce4",
+      "status": "imported"
     }
   ]
 }

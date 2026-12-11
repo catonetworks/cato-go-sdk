@@ -1,4 +1,4 @@
-mutation ztnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered ($accountId: ID!, $unassignSocketFromZtnaAppConnectorInput: UnassignSocketFromZtnaAppConnectorInput!) {
+mutation ztnaAppConnectorUnassignSocketFromZtnaAppConnector ($accountId: ID!, $unassignSocketFromZtnaAppConnectorInput: UnassignSocketFromZtnaAppConnectorInput!) {
 	ztnaAppConnector(accountId: $accountId) {
 		unassignSocketFromZtnaAppConnector(input: $unassignSocketFromZtnaAppConnectorInput) {
 			ztnaAppConnector {

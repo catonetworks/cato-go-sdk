@@ -261,14 +261,11 @@ runs this same sync script before generating the SDK. If the CLI PR advances,
 rerun from its new commit. The generated SDK PR records the CLI PR and commit
 dependency and must not merge or tag before that commit reaches CLI `main`.
 
-Operations affected by response-field filtering provide a `Filtered` method,
-for example `HardwareManagementFiltered` and `SiteGeneralDetailsFiltered`.
-These methods use the CLI selections that omit rollout response fields.
-`CopilotFiltered` also omits the retired `getAccountAgentScope` selection.
-The original methods, response fields, getters, and input signatures remain
-available through the checked-in `*.legacy.gql` documents for v1 compatibility.
-Legacy methods keep their original selections and require those fields to be
-available on the target API endpoint.
+Operations affected by response-field filtering use the current CLI selections
+under their canonical SDK names, including `HardwareManagement`,
+`SiteGeneralDetails`, and `Copilot`. Callers of `HardwareManagement` must omit
+the former socket inventory distribution input. Callers must also remove
+references to response fields omitted by the CLI selections.
 
 Before generation, validate operation names, semantic keys, schema
 compatibility, file paths, and manifest coverage:
