@@ -265,10 +265,20 @@ Operations affected by response-field filtering provide a `Filtered` method,
 for example `HardwareManagementFiltered` and `SiteGeneralDetailsFiltered`.
 These methods use the CLI selections that omit rollout response fields.
 `CopilotFiltered` also omits the retired `getAccountAgentScope` selection.
-The original methods, response fields, getters, and input signatures remain
-available through the checked-in `*.legacy.gql` documents for v1 compatibility.
-Legacy methods keep their original selections and require those fields to be
-available on the target API endpoint.
+The original methods also use these rollout-safe selections. Existing callers
+do not need to switch to a `Filtered` method. Original operation names, account
+scoping, response types, getters, and input signatures remain unchanged. Fields
+omitted from a response have their Go zero values; they do not prove a feature
+is disabled on the account.
+
+The checked-in `*.legacy.gql` documents retain the released Go types during
+generation only. `make generate` then runs `gqlops filter-client` to replace the
+original request documents with the safe selections and remove unused request
+variables. It preserves the optional `HardwareManagement` distribution argument
+for source compatibility but does not send it. Use `make generate` rather than
+running `gqlgenc` directly; `make generate-check` verifies both generation steps.
+Filtering happens before requests are sent, including mutations; it does not
+retry failed mutations or detect rollout status at runtime.
 
 Before generation, validate operation names, semantic keys, schema
 compatibility, file paths, and manifest coverage:

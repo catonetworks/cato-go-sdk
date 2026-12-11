@@ -458829,8 +458829,6 @@ const PrivateApplicationCreatePrivateApplicationDocument = `mutation privateAppl
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}
@@ -458974,8 +458972,6 @@ const PrivateApplicationUpdatePrivateApplicationDocument = `mutation privateAppl
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}
@@ -467577,16 +467573,6 @@ const ZtnaAppConnectorAddZtnaAppConnectorDocument = `mutation ztnaAppConnectorAd
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 			pooledBandwidthAllocation {
 				allocationId
@@ -467803,16 +467789,6 @@ const ZtnaAppConnectorAssignSocketToZtnaAppConnectorDocument = `mutation ztnaApp
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 		}
 	}
@@ -468022,16 +467998,6 @@ const ZtnaAppConnectorRemoveZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 		}
 	}
@@ -468213,16 +468179,6 @@ const ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorDocument = `mutation ztn
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
 			}
 		}
 	}
@@ -468401,16 +468357,6 @@ const ZtnaAppConnectorUpdateZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 					allocationId
 					licenseId
 					bw
-				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
 				}
 			}
 		}
@@ -470896,9 +470842,6 @@ const CatalogsCatalogApplicationListDocument = `query catalogsCatalogApplication
 					name
 				}
 				fqdn
-				staticIpRange
-				dynamicIpSource
-				asn
 			}
 			pageInfo {
 				total
@@ -471854,9 +471797,6 @@ func (c *Client) CopilotFiltered(ctx context.Context, accountID string, intercep
 
 const CopilotDocument = `query copilot ($accountId: ID!) {
 	copilot(accountId: $accountId) {
-		getAccountAgentScope {
-			enabled
-		}
 		aiAgentMode {
 			enabled
 		}
@@ -473463,7 +473403,7 @@ func (c *Client) HardwareManagementFiltered(ctx context.Context, input *cato_mod
 	return &res, nil
 }
 
-const HardwareManagementDocument = `query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!, $socketInventoryDistributionInput: SocketInventoryDistributionInput) {
+const HardwareManagementDocument = `query hardwareManagement ($input: SocketInventoryInput, $accountId: ID!) {
 	hardwareManagement(accountId: $accountId) {
 		socketInventory(input: $input) {
 			items {
@@ -473499,22 +473439,14 @@ const HardwareManagementDocument = `query hardwareManagement ($input: SocketInve
 				total
 			}
 		}
-		socketInventoryDistribution(input: $socketInventoryDistributionInput) {
-			items {
-				socketType
-				hardwareVersion
-				count
-			}
-		}
 	}
 }
 `
 
 func (c *Client) HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, socketInventoryDistributionInput *cato_models.SocketInventoryDistributionInput, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error) {
 	vars := map[string]any{
-		"input":                            input,
-		"accountId":                        accountID,
-		"socketInventoryDistributionInput": socketInventoryDistributionInput,
+		"input":     input,
+		"accountId": accountID,
 	}
 
 	var res HardwareManagement
@@ -483273,8 +483205,6 @@ const PrivateApplicationPrivateApplicationDocument = `query privateApplicationPr
 			privateAppProbing {
 				id
 				type
-				probingType
-				port
 				interval
 				faultThresholdDown
 			}
@@ -483393,8 +483323,6 @@ const PrivateApplicationPrivateApplicationListDocument = `query privateApplicati
 				privateAppProbing {
 					id
 					type
-					probingType
-					port
 					interval
 					faultThresholdDown
 				}
@@ -484929,11 +484857,6 @@ const SiteGeneralDetailsDocument = `query siteGeneralDetails ($siteRefInput: Sit
 					name
 				}
 				preferredOnly
-			}
-			siteBandwidthLimit {
-				override
-				upstreamMaxBandwidthMbps
-				downstreamMaxBandwidthMbps
 			}
 			workingHours {
 				override
@@ -488320,16 +488243,6 @@ const ZtnaAppConnectorZtnaAppConnectorDocument = `query ztnaAppConnectorZtnaAppC
 				licenseId
 				bw
 			}
-			lanInterface {
-				ipAssignment
-				staticAddress {
-					localIp
-					subnet
-					gateway
-					primaryDnsServer
-					secondaryDnsServer
-				}
-			}
 		}
 	}
 }
@@ -488511,16 +488424,6 @@ const ZtnaAppConnectorZtnaAppConnectorListDocument = `query ztnaAppConnectorZtna
 					allocationId
 					licenseId
 					bw
-				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
 				}
 			}
 			pageInfo {

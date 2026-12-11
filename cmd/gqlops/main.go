@@ -29,6 +29,11 @@ func run(arguments []string, stdout, stderr io.Writer) error {
 		return runImport(arguments[1:], stdout, stderr)
 	case "check":
 		return runCheck(arguments[1:], stdout, stderr)
+	case "filter-client":
+		if len(arguments) != 1 {
+			return fmt.Errorf("gqlops filter-client accepts no arguments")
+		}
+		return gqlops.FilterClient()
 	case "help", "-h", "--help":
 		printUsage(stdout)
 		return nil
@@ -101,5 +106,5 @@ func runCheck(arguments []string, stdout, stderr io.Writer) error {
 }
 
 func printUsage(output io.Writer) {
-	fmt.Fprintln(output, "Usage: gqlops <import|check> [flags]")
+	fmt.Fprintln(output, "Usage: gqlops <import|check|filter-client> [flags]")
 }
