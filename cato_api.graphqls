@@ -416,6 +416,11 @@ type AddPartnerAccessRequestPayload {
   invitation: [ExternalAccessRequest!]!
 }
 
+type AddRbacAssignmentsPayload {
+  items: [RBACAssignment!]!
+  paging: PageInfo!
+}
+
 type AddSecondaryAwsVSocketPayload {
   id: ID!
 }
@@ -707,6 +712,12 @@ type AiSecurityQueries {
 type AllocatedIpRef implements ObjectRef {
   id: ID!
   name: String!
+}
+
+type AllowedEntityType {
+  id: ID!
+  name: String
+  type: AuthorizedEntityType!
 }
 
 type AllowlistRuleRef implements ObjectRef {
@@ -1409,6 +1420,18 @@ type AuditingMetadata {
 type AuthenticationInfo {
   authMethod: UserAuthMethod!
   authStatus: UserAuthStatus!
+}
+
+type AuthorizedEntity {
+  action: RBACAction!
+  id: ID!
+  name: String
+  type: AuthorizedEntityType!
+}
+
+type AuthorizedEntityV2 {
+  entity: AllowedEntityType
+  isEditable: Boolean!
 }
 
 """ Response payload for available versions query. """
@@ -2321,6 +2344,19 @@ type CustomApplicationRef implements ObjectRef {
 type CustomCategoryRef implements ObjectRef {
   id: ID!
   name: String!
+}
+
+type CustomCategoryToGroupsMapping {
+  customCategoryId: ID!
+  customCategoryName: String!
+  groupAvailable: Boolean!
+  groupId: ID!
+  groupName: String
+}
+
+type CustomCategoryToGroupsMappingPayload {
+  items: [CustomCategoryToGroupsMapping!]!
+  paging: PageInfo!
 }
 
 type CustomHeaderAuth implements AuthInterface {
@@ -3381,6 +3417,7 @@ type GroupsMutations {
 
 """ Queries for reading groups-related information """
 type GroupsQueries {
+  customCategoryToGroupsMapping(paging: PagingInput!, customCategoryIds: [ID!]): CustomCategoryToGroupsMappingPayload!
   group(input: GroupRefInput!): Group @beta
   groupList(input: GroupListInput = {paging:{limit:100,from:0},sort:{name:{direction:ASC,priority:1}}}): GroupListPayload @beta
   whereUsed(input: GroupRefInput!): GroupWhereUsedPayload @beta
@@ -6448,11 +6485,36 @@ type QueryParameter {
   values: [String!]!
 }
 
+type RBACAssignment {
+  account: AccountRef!
+  admin: AdminRef
+  allowAllSites: RBACAction!
+  allowAllUsers: RBACAction!
+  allowedEntities: [AuthorizedEntity!]!
+  allowedEntitiesV2: [AuthorizedEntityV2!]!
+  assignmentType: RBACAssignmentType!
+  creationDate: DateTime!
+  dataObfuscationStatus: AdminDataObfuscationStatus!
+  description: String
+  group: UsersGroupRef
+  id: ID!
+  # todo - remove
+  lastModifiedDate: DateTime!
+  roles: [RBACRole!]!
+  user: UserRef
+  # todo - AuditingMetadata?
+}
+
+type RBACAssignmentListPayload {
+  items: [RBACAssignment!]!
+  paging: PageInfo!
+}
+
 type RBACMutations {
   addRbacAssignments(input: AddRbacAssignmentsInput!): AddRbacAssignmentsPayload! @beta
-  updateRbacAssignment(input: UpdateRbacAssignmentInput!): UpdateRbacAssignmentPayload! @beta
   removeRbacAssignment(input: RemoveRbacAssignmentInput!): RemoveRbacAssignmentPayload! @beta
   roleManagement: RoleManagementMutations!
+  updateRbacAssignment(input: UpdateRbacAssignmentInput!): UpdateRbacAssignmentPayload! @beta
 }
 
 type RBACQueries {
@@ -6640,6 +6702,10 @@ type RemoveLicenseFromManagedAccountPayload {
 
 type RemoveNetworkRangePayload {
   networkRangeId: ID!
+}
+
+type RemoveRbacAssignmentPayload {
+  rbacAssignmentId: ID!
 }
 
 type RemoveSecondaryAwsVSocketPayload {
@@ -8903,6 +8969,10 @@ type UpdatePrivateApplicationPayload {
   application: PrivateApplication!
 }
 
+type UpdateRbacAssignmentPayload {
+  assignment: RBACAssignment!
+}
+
 type UpdateSecondaryAwsVSocketPayload {
   secondaryAwsVSocket: SecondaryAwsVSocket!
 }
@@ -10280,6 +10350,17 @@ input AddPartnerAccessRequestInput {
   supportLink: String
 }
 
+input AddRbacAssignmentsInput {
+  allowAllSites: RBACAction! = NONE
+  allowAllUsers: RBACAction! = NONE
+  allowViewingUnobfuscatedData: Boolean
+  allowedEntities: [AuthorizedEntityRefInput]!
+  description: String
+  groups: [UsersGroupRefInput]! = []
+  roles: [RBACRoleRefInput!]!
+  users: [UserRefInput]! = []
+}
+
 input AddSecondaryAwsVSocketInput {
   eniIpAddress: IPAddress!
   eniIpSubnet: NetworkSubnet!
@@ -11056,6 +11137,12 @@ input AuditingMetadataFilterInput {
 input AuditingMetadataSortInput {
   updatedBy: SortOrderInput
   updatedTime: SortOrderInput
+}
+
+input AuthorizedEntityRefInput {
+  action: RBACAction!
+  ref: ObjectRefInput!
+  type: AuthorizedEntityType!
 }
 
 """ Input parameters for querying available versions. """
@@ -13671,6 +13758,12 @@ input NetworkRangeRefInput {
   networkRangeId: ID!
 }
 
+input ObjectRefInput {
+  by: ObjectRefBy! = ID
+  input: String!
+  # default ref by id
+}
+
 input OrderTypeFilterInput {
   eq: OrderType
   in: [OrderType!]
@@ -13769,43 +13862,6 @@ input PolicyElementRefInput {
   input: String!
 }
 
-"""
-Input for reordering an entire policy in a single mutation.
-All sections, rules, and sub-rules must be provided — including system elements.
-System sections and system rules must remain at their persisted positions (same array index).
-The desired order is determined by the natural (array index) order of the elements.
-"""
-input PolicyReorderInput {
-  sections: [PolicyReorderSectionInput!]!
-  subPolicyId: ID
-}
-
-"""
-Defines the desired order of a rule and its sub-rules within a section.
-Rules are reordered based on their natural position in the array.
-"""
-input PolicyReorderRuleInput {
-  ref: PolicyElementRefInput!
-  subRules: [PolicyReorderSubRuleInput!]! = []
-}
-
-"""
-Defines the desired order of a section and its rules within the policy.
-Sections are reordered based on their natural position in the array.
-"""
-input PolicyReorderSectionInput {
-  ref: PolicyElementRefInput!
-  rules: [PolicyReorderRuleInput!]!
-}
-
-"""
-Defines the desired order of sub-rules within a parent rule.
-Sub-rules are reordered based on their natural position in the array.
-"""
-input PolicyReorderSubRuleInput {
-  ref: PolicyElementRefInput!
-}
-
 """ Configuration supplied when working with policy level enum filter. """
 input PolicyLevelEnumFilterInput {
   eq: PolicyLevelEnum
@@ -13850,6 +13906,43 @@ input PolicyPublishRevisionInput {
 """ Input for removing a section from a policy """
 input PolicyRemoveSectionInput {
   id: ID!
+}
+
+"""
+Input for reordering an entire policy in a single mutation.
+All sections, rules, and sub-rules must be provided — including system elements.
+System sections and system rules must remain at their persisted positions (same array index).
+The desired order is determined by the natural (array index) order of the elements.
+"""
+input PolicyReorderInput {
+  sections: [PolicyReorderSectionInput!]!
+  subPolicyId: ID
+}
+
+"""
+Defines the desired order of a rule and its sub-rules within a section.
+Rules are reordered based on their natural position in the array.
+"""
+input PolicyReorderRuleInput {
+  ref: PolicyElementRefInput!
+  subRules: [PolicyReorderSubRuleInput!]! = []
+}
+
+"""
+Defines the desired order of a section and its rules within the policy.
+Sections are reordered based on their natural position in the array.
+"""
+input PolicyReorderSectionInput {
+  ref: PolicyElementRefInput!
+  rules: [PolicyReorderRuleInput!]!
+}
+
+"""
+Defines the desired order of sub-rules within a parent rule.
+Sub-rules are reordered based on their natural position in the array.
+"""
+input PolicyReorderSubRuleInput {
+  ref: PolicyElementRefInput!
 }
 
 """ Filter conditions for listing policy revisions. """
@@ -14537,6 +14630,33 @@ input QinQVlanConfiguration {
   sVlan: Vlan!
 }
 
+input RBACAssignmentFilterInput {
+  creationDate: DateTimeFilterInput
+  lastModifiedDate: DateTimeFilterInput
+  search: StringFilterInput
+  type: RBACAssignmentTypeFilterInput
+}
+
+input RBACAssignmentListInput {
+  filter: RBACAssignmentFilterInput
+  paging: PagingInput! = {limit:100}
+  sort: RBACAssignmentSortInput! = {lastModifiedDate:{direction:ASC}}
+}
+
+input RBACAssignmentSortInput {
+  creationDate: SortOrderInput
+  lastModifiedDate: SortOrderInput
+  name: SortOrderInput
+  type: SortOrderInput
+}
+
+input RBACAssignmentTypeFilterInput {
+  eq: RBACAssignmentType
+  in: [RBACAssignmentType!]
+  neq: RBACAssignmentType
+  nin: [RBACAssignmentType!]
+}
+
 """ Reference input for an RBAC role. """
 input RBACRoleRefInput {
   by: ObjectRefBy! = ID
@@ -14648,6 +14768,10 @@ input RemoveIpsecIkeV2SiteTunnelsInput {
 input RemoveLicenseFromManagedAccountInput {
   licenseId: ID!
   managedAccountId: ID!
+}
+
+input RemoveRbacAssignmentInput {
+  rbacAssignmentId: ID!
 }
 
 input RemoveSecondaryGcpVSocketInput {
@@ -16702,6 +16826,16 @@ input UpdatePrivateApplicationInput {
   publishedAppDomain: PublishedAppDomainInput
 }
 
+input UpdateRbacAssignmentInput {
+  allowAllSites: RBACAction! = NONE
+  allowAllUsers: RBACAction! = NONE
+  allowViewingUnobfuscatedData: Boolean
+  allowedEntities: [AuthorizedEntityRefInput]!
+  description: String
+  rbacAssignmentId: ID!
+  roles: [RBACRoleRefInput!]!
+}
+
 input UpdateSecondaryAwsVSocketInput {
   id: ID!
   ipAddress: IPAddress
@@ -18098,6 +18232,12 @@ enum AddressValidationStatus {
   VALID
 }
 
+enum AdminDataObfuscationStatus {
+  DISABLED
+  OBFUSCATED
+  UNOBFUSCATED
+}
+
 enum AdminType {
   LOGIN
   SERVICE_PRINCIPLE
@@ -18641,6 +18781,15 @@ enum AuthType {
   CUSTOM_HEADERS
   NO_AUTH
   OAUTH2_CLIENT_CREDENTIALS
+}
+
+enum AuthorizedEntityType {
+  GROUP
+  INTERNET_FIREWALL_POLICY
+  SITE
+  SYSTEMGROUP
+  USERSGROUP
+  WAN_FIREWALL_POLICY
 }
 
 enum BackhaulingDestination {
@@ -21185,6 +21334,12 @@ enum RBACAction {
   VIEW
 }
 
+enum RBACAssignmentType {
+  ADMIN
+  ADMIN_USER
+  GROUP
+}
+
 """ REGIONAL and GLOBAL licenses for MOROCCO, CHINA, and VIETNAM group values """
 enum Regionality {
   """ Global traffic going outside of the region """
@@ -22685,159 +22840,3 @@ union DeviceNetworkRef = FloatingSubnetRef | GlobalIpRangeRef | GlobalRangeRef |
 """ Possible result types for value. """
 union Value = DateValue | Entity | StringValue
 
-
-
-input AddRbacAssignmentsInput {
-    users: [UserRefInput]! = []
-    groups: [UsersGroupRefInput]! = []
-    roles: [RBACRoleRefInput!]!
-    allowedEntities: [AuthorizedEntityRefInput]!
-    allowAllSites: RBACAction! = NONE
-    allowAllUsers: RBACAction! = NONE
-    allowViewingUnobfuscatedData: Boolean
-    description: String
-}
-
-type AddRbacAssignmentsPayload {
-    "List of RBAC Assignments"
-    items: [RBACAssignment!]!
-    "Pagination information"
-    paging: PageInfo!
-}
-
-enum AdminDataObfuscationStatus {
-    OBFUSCATED,
-    UNOBFUSCATED,
-    DISABLED
-}
-
-type AllowedEntityType {
-    id: ID!
-    type: AuthorizedEntityType!
-    name: String
-}
-
-type AuthorizedEntity {
-    id: ID!
-    type: AuthorizedEntityType!
-    name: String
-    action: RBACAction!
-}
-
-input AuthorizedEntityRefInput {
-    type: AuthorizedEntityType!
-    ref: ObjectRefInput!
-    action: RBACAction!
-}
-
-enum AuthorizedEntityType {
-    SITE,
-    USERSGROUP,
-    GROUP,
-    SYSTEMGROUP,
-    WAN_FIREWALL_POLICY,
-    INTERNET_FIREWALL_POLICY,
-}
-
-type AuthorizedEntityV2 {
-    isEditable: Boolean!
-    entity: AllowedEntityType
-}
-
-input ObjectRefInput{
-    input: String!
-    by: ObjectRefBy! = ID # default ref by id
-}
-
-type RBACAssignment {
-    id: ID!
-    account: AccountRef!
-    user: UserRef
-    admin: AdminRef
-    group: UsersGroupRef
-    assignmentType: RBACAssignmentType!
-    roles: [RBACRole!]!
-    allowedEntities: [AuthorizedEntity!]!
-    allowedEntitiesV2: [AuthorizedEntityV2!]!
-    allowAllSites: RBACAction!
-    allowAllUsers: RBACAction!
-    dataObfuscationStatus: AdminDataObfuscationStatus!
-    description: String
-    creationDate: DateTime! # todo - remove
-    lastModifiedDate: DateTime! # todo - AuditingMetadata?
-}
-
-input RBACAssignmentFilterInput {
-    "Search filter"
-    search: StringFilterInput
-    "Creation date filter"
-    creationDate: DateTimeFilterInput
-    "Last Modified date filter"
-    lastModifiedDate: DateTimeFilterInput
-    "Type filter"
-    type: RBACAssignmentTypeFilterInput
-}
-
-input RBACAssignmentListInput {
-    "Query filter criteria"
-    filter: RBACAssignmentFilterInput
-    "Query pagination criteria"
-    paging: PagingInput! = {
-        limit: 100
-    }
-    "Query sorting criteria"
-    sort: RBACAssignmentSortInput! = {
-        lastModifiedDate: {
-            direction: ASC
-        }
-    }
-}
-
-type RBACAssignmentListPayload {
-    "List of RBAC Assignments"
-    items: [RBACAssignment!]!
-    "Pagination information"
-    paging: PageInfo!
-}
-
-input RBACAssignmentSortInput {
-    type: SortOrderInput
-    name: SortOrderInput
-    creationDate: SortOrderInput
-    lastModifiedDate: SortOrderInput
-}
-
-enum RBACAssignmentType {
-    ADMIN,
-    ADMIN_USER,
-    GROUP
-}
-
-input RBACAssignmentTypeFilterInput {
-    eq: RBACAssignmentType
-    in: [RBACAssignmentType!]
-    neq: RBACAssignmentType
-    nin: [RBACAssignmentType!]
-}
-
-input RemoveRbacAssignmentInput {
-    rbacAssignmentId: ID!
-}
-
-type RemoveRbacAssignmentPayload {
-    rbacAssignmentId: ID!
-}
-
-input UpdateRbacAssignmentInput {
-    rbacAssignmentId: ID!
-    roles: [RBACRoleRefInput!]!
-    allowedEntities: [AuthorizedEntityRefInput]!
-    allowAllSites: RBACAction! = NONE
-    allowAllUsers: RBACAction! = NONE
-    allowViewingUnobfuscatedData: Boolean
-    description: String
-}
-
-type UpdateRbacAssignmentPayload {
-    assignment: RBACAssignment!
-}

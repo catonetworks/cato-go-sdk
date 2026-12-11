@@ -608,6 +608,7 @@ type CatoClient interface {
 	EventsTimeSeries(ctx context.Context, perSecond *bool, withMissingData *bool, buckets int64, accountID string, timeFrame string, measures []*cato_models.EventsMeasure, dimensions []*cato_models.EventsDimension, filters []*cato_models.EventsFilter, includeEmptyDimension *bool, useDefaultSizeBucket *bool, eventsFilter [][]*cato_models.EventsFilter, interceptors ...clientv2.RequestInterceptor) (*EventsTimeSeries, error)
 	ExternalAccess(ctx context.Context, accountID string, partnerAccessRequestListInput *cato_models.PartnerAccessRequestListInput, incomingAccessRequestListInput *cato_models.IncomingAccessRequestListInput, interceptors ...clientv2.RequestInterceptor) (*ExternalAccess, error)
 	FinancialDocuments(ctx context.Context, accountID string, invoiceAccountListInput cato_models.InvoiceAccountListInput, invoiceChargeItemListInput cato_models.InvoiceChargeItemListInput, invoiceSummaryListInput cato_models.InvoiceSummaryListInput, interceptors ...clientv2.RequestInterceptor) (*FinancialDocuments, error)
+	GroupsCustomCategoryToGroupsMapping(ctx context.Context, accountID string, pagingInput cato_models.PagingInput, interceptors ...clientv2.RequestInterceptor) (*GroupsCustomCategoryToGroupsMapping, error)
 	GroupsGroup(ctx context.Context, input cato_models.GroupRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*GroupsGroup, error)
 	GroupsGroupMembers(ctx context.Context, accountID string, groupRefInput cato_models.GroupRefInput, groupMembersListInput cato_models.GroupMembersListInput, interceptors ...clientv2.RequestInterceptor) (*GroupsGroupMembers, error)
 	GroupsGroupList(ctx context.Context, accountID string, groupListInput *cato_models.GroupListInput, interceptors ...clientv2.RequestInterceptor) (*GroupsGroupList, error)
@@ -320394,6 +320395,67 @@ func (t *FinancialDocuments_FinancialDocuments) GetInvoiceSummaryList() *Financi
 	return &t.InvoiceSummaryList
 }
 
+type GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items struct {
+	CustomCategoryID   string  "json:\"customCategoryId\" graphql:\"customCategoryId\""
+	CustomCategoryName string  "json:\"customCategoryName\" graphql:\"customCategoryName\""
+	GroupAvailable     bool    "json:\"groupAvailable\" graphql:\"groupAvailable\""
+	GroupID            string  "json:\"groupId\" graphql:\"groupId\""
+	GroupName          *string "json:\"groupName,omitempty\" graphql:\"groupName\""
+}
+
+func (t *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items) GetCustomCategoryID() string {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items{}
+	}
+	return t.CustomCategoryID
+}
+func (t *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items) GetCustomCategoryName() string {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items{}
+	}
+	return t.CustomCategoryName
+}
+func (t *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items) GetGroupAvailable() bool {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items{}
+	}
+	return t.GroupAvailable
+}
+func (t *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items) GetGroupID() string {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items{}
+	}
+	return t.GroupID
+}
+func (t *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items) GetGroupName() *string {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items{}
+	}
+	return t.GroupName
+}
+
+type GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping struct {
+	Items []*GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items "json:\"items\" graphql:\"items\""
+}
+
+func (t *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping) GetItems() []*GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping_Items {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping{}
+	}
+	return t.Items
+}
+
+type GroupsCustomCategoryToGroupsMapping_Groups struct {
+	CustomCategoryToGroupsMapping GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping "json:\"customCategoryToGroupsMapping\" graphql:\"customCategoryToGroupsMapping\""
+}
+
+func (t *GroupsCustomCategoryToGroupsMapping_Groups) GetCustomCategoryToGroupsMapping() *GroupsCustomCategoryToGroupsMapping_Groups_CustomCategoryToGroupsMapping {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping_Groups{}
+	}
+	return &t.CustomCategoryToGroupsMapping
+}
+
 type GroupsGroup_Groups_Group_Audit struct {
 	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
 }
@@ -399991,6 +400053,17 @@ func (t *FinancialDocuments) GetFinancialDocuments() *FinancialDocuments_Financi
 	return t.FinancialDocuments
 }
 
+type GroupsCustomCategoryToGroupsMapping struct {
+	Groups *GroupsCustomCategoryToGroupsMapping_Groups "json:\"groups,omitempty\" graphql:\"groups\""
+}
+
+func (t *GroupsCustomCategoryToGroupsMapping) GetGroups() *GroupsCustomCategoryToGroupsMapping_Groups {
+	if t == nil {
+		t = &GroupsCustomCategoryToGroupsMapping{}
+	}
+	return t.Groups
+}
+
 type GroupsGroup struct {
 	Groups *GroupsGroup_Groups "json:\"groups,omitempty\" graphql:\"groups\""
 }
@@ -466781,6 +466854,39 @@ func (c *Client) FinancialDocuments(ctx context.Context, accountID string, invoi
 	return &res, nil
 }
 
+const GroupsCustomCategoryToGroupsMappingDocument = `query groupsCustomCategoryToGroupsMapping ($accountId: ID!, $pagingInput: PagingInput!) {
+	groups(accountId: $accountId) {
+		customCategoryToGroupsMapping(paging: $pagingInput) {
+			items {
+				customCategoryId
+				customCategoryName
+				groupId
+				groupName
+				groupAvailable
+			}
+		}
+	}
+}
+`
+
+func (c *Client) GroupsCustomCategoryToGroupsMapping(ctx context.Context, accountID string, pagingInput cato_models.PagingInput, interceptors ...clientv2.RequestInterceptor) (*GroupsCustomCategoryToGroupsMapping, error) {
+	vars := map[string]any{
+		"accountId":   accountID,
+		"pagingInput": pagingInput,
+	}
+
+	var res GroupsCustomCategoryToGroupsMapping
+	if err := c.Client.Post(ctx, "groupsCustomCategoryToGroupsMapping", GroupsCustomCategoryToGroupsMappingDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const GroupsGroupDocument = `query groupsGroup ($input: GroupRefInput!, $accountId: ID!) {
 	groups(accountId: $accountId) {
 		group(input: $input) {
@@ -482472,6 +482578,7 @@ var DocumentOperationNames = map[string]string{
 	EventsTimeSeriesDocument:                                     "eventsTimeSeries",
 	ExternalAccessDocument:                                       "externalAccess",
 	FinancialDocumentsDocument:                                   "financialDocuments",
+	GroupsCustomCategoryToGroupsMappingDocument:                  "groupsCustomCategoryToGroupsMapping",
 	GroupsGroupDocument:                                          "groupsGroup",
 	GroupsGroupMembersDocument:                                   "groupsGroupMembers",
 	GroupsGroupListDocument:                                      "groupsGroupList",

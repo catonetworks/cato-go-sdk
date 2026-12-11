@@ -1087,21 +1087,19 @@ type AddPartnerAccessRequestPayload struct {
 }
 
 type AddRbacAssignmentsInput struct {
-	Users                        []*UserRefInput             `json:"users"`
-	Groups                       []*UsersGroupRefInput       `json:"groups"`
-	Roles                        []*RBACRoleRefInput         `json:"roles"`
-	AllowedEntities              []*AuthorizedEntityRefInput `json:"allowedEntities"`
 	AllowAllSites                RBACAction                  `json:"allowAllSites"`
 	AllowAllUsers                RBACAction                  `json:"allowAllUsers"`
 	AllowViewingUnobfuscatedData *bool                       `json:"allowViewingUnobfuscatedData,omitempty"`
+	AllowedEntities              []*AuthorizedEntityRefInput `json:"allowedEntities"`
 	Description                  *string                     `json:"description,omitempty"`
+	Groups                       []*UsersGroupRefInput       `json:"groups"`
+	Roles                        []*RBACRoleRefInput         `json:"roles"`
+	Users                        []*UserRefInput             `json:"users"`
 }
 
 type AddRbacAssignmentsPayload struct {
-	// List of RBAC Assignments
-	Items []*RBACAssignment `json:"items"`
-	// Pagination information
-	Paging *PageInfo `json:"paging"`
+	Items  []*RBACAssignment `json:"items"`
+	Paging *PageInfo         `json:"paging"`
 }
 
 type AddSecondaryAWSVSocketInput struct {
@@ -1633,8 +1631,8 @@ type AllocatedIPRefInput struct {
 
 type AllowedEntityType struct {
 	ID   string               `json:"id"`
-	Type AuthorizedEntityType `json:"type"`
 	Name *string              `json:"name,omitempty"`
+	Type AuthorizedEntityType `json:"type"`
 }
 
 type AllowlistRuleRef struct {
@@ -3401,21 +3399,21 @@ type AuthenticationInfo struct {
 }
 
 type AuthorizedEntity struct {
-	ID     string               `json:"id"`
-	Type   AuthorizedEntityType `json:"type"`
-	Name   *string              `json:"name,omitempty"`
 	Action RBACAction           `json:"action"`
+	ID     string               `json:"id"`
+	Name   *string              `json:"name,omitempty"`
+	Type   AuthorizedEntityType `json:"type"`
 }
 
 type AuthorizedEntityRefInput struct {
-	Type   AuthorizedEntityType `json:"type"`
-	Ref    *ObjectRefInput      `json:"ref"`
 	Action RBACAction           `json:"action"`
+	Ref    *ObjectRefInput      `json:"ref"`
+	Type   AuthorizedEntityType `json:"type"`
 }
 
 type AuthorizedEntityV2 struct {
-	IsEditable bool               `json:"isEditable"`
 	Entity     *AllowedEntityType `json:"entity,omitempty"`
+	IsEditable bool               `json:"isEditable"`
 }
 
 // Input parameters for querying available versions.
@@ -5352,6 +5350,19 @@ func (this CustomCategoryRef) GetName() string { return this.Name }
 type CustomCategoryRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
+}
+
+type CustomCategoryToGroupsMapping struct {
+	CustomCategoryID   string  `json:"customCategoryId"`
+	CustomCategoryName string  `json:"customCategoryName"`
+	GroupAvailable     bool    `json:"groupAvailable"`
+	GroupID            string  `json:"groupId"`
+	GroupName          *string `json:"groupName,omitempty"`
+}
+
+type CustomCategoryToGroupsMappingPayload struct {
+	Items  []*CustomCategoryToGroupsMapping `json:"items"`
+	Paging *PageInfo                        `json:"paging"`
 }
 
 type CustomHeaderAuth struct {
@@ -7294,9 +7305,10 @@ type GroupsMutations struct {
 
 // Queries for reading groups-related information
 type GroupsQueries struct {
-	Group     *Group                 `json:"group,omitempty"`
-	GroupList *GroupListPayload      `json:"groupList,omitempty"`
-	WhereUsed *GroupWhereUsedPayload `json:"whereUsed,omitempty"`
+	CustomCategoryToGroupsMapping *CustomCategoryToGroupsMappingPayload `json:"customCategoryToGroupsMapping"`
+	Group                         *Group                                `json:"group,omitempty"`
+	GroupList                     *GroupListPayload                     `json:"groupList,omitempty"`
+	WhereUsed                     *GroupWhereUsedPayload                `json:"whereUsed,omitempty"`
 }
 
 // Basic Site Ha readiness information
@@ -11269,8 +11281,8 @@ type ObjectQueries struct {
 }
 
 type ObjectRefInput struct {
-	Input string      `json:"input"`
 	By    ObjectRefBy `json:"by"`
+	Input string      `json:"input"`
 }
 
 type OrderTypeFilterInput struct {
@@ -13353,55 +13365,46 @@ type QueryParameter struct {
 }
 
 type RBACAssignment struct {
-	ID                    string                     `json:"id"`
 	Account               *AccountRef                `json:"account"`
-	User                  *UserRef                   `json:"user,omitempty"`
 	Admin                 *AdminRef                  `json:"admin,omitempty"`
-	Group                 *UsersGroupRef             `json:"group,omitempty"`
-	AssignmentType        RBACAssignmentType         `json:"assignmentType"`
-	Roles                 []*RBACRole                `json:"roles"`
-	AllowedEntities       []*AuthorizedEntity        `json:"allowedEntities"`
-	AllowedEntitiesV2     []*AuthorizedEntityV2      `json:"allowedEntitiesV2"`
 	AllowAllSites         RBACAction                 `json:"allowAllSites"`
 	AllowAllUsers         RBACAction                 `json:"allowAllUsers"`
+	AllowedEntities       []*AuthorizedEntity        `json:"allowedEntities"`
+	AllowedEntitiesV2     []*AuthorizedEntityV2      `json:"allowedEntitiesV2"`
+	AssignmentType        RBACAssignmentType         `json:"assignmentType"`
+	CreationDate          string                     `json:"creationDate"`
 	DataObfuscationStatus AdminDataObfuscationStatus `json:"dataObfuscationStatus"`
 	Description           *string                    `json:"description,omitempty"`
-	CreationDate          string                     `json:"creationDate"`
+	Group                 *UsersGroupRef             `json:"group,omitempty"`
+	ID                    string                     `json:"id"`
 	LastModifiedDate      string                     `json:"lastModifiedDate"`
+	Roles                 []*RBACRole                `json:"roles"`
+	User                  *UserRef                   `json:"user,omitempty"`
 }
 
 type RBACAssignmentFilterInput struct {
-	// Search filter
-	Search *StringFilterInput `json:"search,omitempty"`
-	// Creation date filter
-	CreationDate *DateTimeFilterInput `json:"creationDate,omitempty"`
-	// Last Modified date filter
-	LastModifiedDate *DateTimeFilterInput `json:"lastModifiedDate,omitempty"`
-	// Type filter
-	Type *RBACAssignmentTypeFilterInput `json:"type,omitempty"`
+	CreationDate     *DateTimeFilterInput           `json:"creationDate,omitempty"`
+	LastModifiedDate *DateTimeFilterInput           `json:"lastModifiedDate,omitempty"`
+	Search           *StringFilterInput             `json:"search,omitempty"`
+	Type             *RBACAssignmentTypeFilterInput `json:"type,omitempty"`
 }
 
 type RBACAssignmentListInput struct {
-	// Query filter criteria
 	Filter *RBACAssignmentFilterInput `json:"filter,omitempty"`
-	// Query pagination criteria
-	Paging *PagingInput `json:"paging"`
-	// Query sorting criteria
-	Sort *RBACAssignmentSortInput `json:"sort"`
+	Paging *PagingInput               `json:"paging"`
+	Sort   *RBACAssignmentSortInput   `json:"sort"`
 }
 
 type RBACAssignmentListPayload struct {
-	// List of RBAC Assignments
-	Items []*RBACAssignment `json:"items"`
-	// Pagination information
-	Paging *PageInfo `json:"paging"`
+	Items  []*RBACAssignment `json:"items"`
+	Paging *PageInfo         `json:"paging"`
 }
 
 type RBACAssignmentSortInput struct {
-	Type             *SortOrderInput `json:"type,omitempty"`
-	Name             *SortOrderInput `json:"name,omitempty"`
 	CreationDate     *SortOrderInput `json:"creationDate,omitempty"`
 	LastModifiedDate *SortOrderInput `json:"lastModifiedDate,omitempty"`
+	Name             *SortOrderInput `json:"name,omitempty"`
+	Type             *SortOrderInput `json:"type,omitempty"`
 }
 
 type RBACAssignmentTypeFilterInput struct {
@@ -13413,9 +13416,9 @@ type RBACAssignmentTypeFilterInput struct {
 
 type RBACMutations struct {
 	AddRbacAssignments   *AddRbacAssignmentsPayload   `json:"addRbacAssignments"`
-	UpdateRbacAssignment *UpdateRbacAssignmentPayload `json:"updateRbacAssignment"`
 	RemoveRbacAssignment *RemoveRbacAssignmentPayload `json:"removeRbacAssignment"`
 	RoleManagement       *RoleManagementMutations     `json:"roleManagement"`
+	UpdateRbacAssignment *UpdateRbacAssignmentPayload `json:"updateRbacAssignment"`
 }
 
 type RBACQueries struct {
@@ -19010,13 +19013,13 @@ type UpdatePrivateApplicationPayload struct {
 }
 
 type UpdateRbacAssignmentInput struct {
-	RbacAssignmentID             string                      `json:"rbacAssignmentId"`
-	Roles                        []*RBACRoleRefInput         `json:"roles"`
-	AllowedEntities              []*AuthorizedEntityRefInput `json:"allowedEntities"`
 	AllowAllSites                RBACAction                  `json:"allowAllSites"`
 	AllowAllUsers                RBACAction                  `json:"allowAllUsers"`
 	AllowViewingUnobfuscatedData *bool                       `json:"allowViewingUnobfuscatedData,omitempty"`
+	AllowedEntities              []*AuthorizedEntityRefInput `json:"allowedEntities"`
 	Description                  *string                     `json:"description,omitempty"`
+	RbacAssignmentID             string                      `json:"rbacAssignmentId"`
+	Roles                        []*RBACRoleRefInput         `json:"roles"`
 }
 
 type UpdateRbacAssignmentPayload struct {
@@ -22352,20 +22355,20 @@ func (e AddressValidationStatus) MarshalJSON() ([]byte, error) {
 type AdminDataObfuscationStatus string
 
 const (
+	AdminDataObfuscationStatusDisabled     AdminDataObfuscationStatus = "DISABLED"
 	AdminDataObfuscationStatusObfuscated   AdminDataObfuscationStatus = "OBFUSCATED"
 	AdminDataObfuscationStatusUnobfuscated AdminDataObfuscationStatus = "UNOBFUSCATED"
-	AdminDataObfuscationStatusDisabled     AdminDataObfuscationStatus = "DISABLED"
 )
 
 var AllAdminDataObfuscationStatus = []AdminDataObfuscationStatus{
+	AdminDataObfuscationStatusDisabled,
 	AdminDataObfuscationStatusObfuscated,
 	AdminDataObfuscationStatusUnobfuscated,
-	AdminDataObfuscationStatusDisabled,
 }
 
 func (e AdminDataObfuscationStatus) IsValid() bool {
 	switch e {
-	case AdminDataObfuscationStatusObfuscated, AdminDataObfuscationStatusUnobfuscated, AdminDataObfuscationStatusDisabled:
+	case AdminDataObfuscationStatusDisabled, AdminDataObfuscationStatusObfuscated, AdminDataObfuscationStatusUnobfuscated:
 		return true
 	}
 	return false
@@ -24454,26 +24457,26 @@ func (e AuthType) MarshalJSON() ([]byte, error) {
 type AuthorizedEntityType string
 
 const (
-	AuthorizedEntityTypeSite                   AuthorizedEntityType = "SITE"
-	AuthorizedEntityTypeUsersgroup             AuthorizedEntityType = "USERSGROUP"
 	AuthorizedEntityTypeGroup                  AuthorizedEntityType = "GROUP"
-	AuthorizedEntityTypeSystemgroup            AuthorizedEntityType = "SYSTEMGROUP"
-	AuthorizedEntityTypeWanFirewallPolicy      AuthorizedEntityType = "WAN_FIREWALL_POLICY"
 	AuthorizedEntityTypeInternetFirewallPolicy AuthorizedEntityType = "INTERNET_FIREWALL_POLICY"
+	AuthorizedEntityTypeSite                   AuthorizedEntityType = "SITE"
+	AuthorizedEntityTypeSystemgroup            AuthorizedEntityType = "SYSTEMGROUP"
+	AuthorizedEntityTypeUsersgroup             AuthorizedEntityType = "USERSGROUP"
+	AuthorizedEntityTypeWanFirewallPolicy      AuthorizedEntityType = "WAN_FIREWALL_POLICY"
 )
 
 var AllAuthorizedEntityType = []AuthorizedEntityType{
-	AuthorizedEntityTypeSite,
-	AuthorizedEntityTypeUsersgroup,
 	AuthorizedEntityTypeGroup,
-	AuthorizedEntityTypeSystemgroup,
-	AuthorizedEntityTypeWanFirewallPolicy,
 	AuthorizedEntityTypeInternetFirewallPolicy,
+	AuthorizedEntityTypeSite,
+	AuthorizedEntityTypeSystemgroup,
+	AuthorizedEntityTypeUsersgroup,
+	AuthorizedEntityTypeWanFirewallPolicy,
 }
 
 func (e AuthorizedEntityType) IsValid() bool {
 	switch e {
-	case AuthorizedEntityTypeSite, AuthorizedEntityTypeUsersgroup, AuthorizedEntityTypeGroup, AuthorizedEntityTypeSystemgroup, AuthorizedEntityTypeWanFirewallPolicy, AuthorizedEntityTypeInternetFirewallPolicy:
+	case AuthorizedEntityTypeGroup, AuthorizedEntityTypeInternetFirewallPolicy, AuthorizedEntityTypeSite, AuthorizedEntityTypeSystemgroup, AuthorizedEntityTypeUsersgroup, AuthorizedEntityTypeWanFirewallPolicy:
 		return true
 	}
 	return false

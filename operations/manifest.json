@@ -9212,6 +9212,18 @@
       "status": "imported"
     },
     {
+      "key": "query.groups.customCategoryToGroupsMapping",
+      "kind": "query",
+      "sdk_file": "sources/query.groups.customCategoryToGroupsMapping.gql",
+      "sdk_name": "groupsCustomCategoryToGroupsMapping",
+      "variables": [
+        "accountId",
+        "pagingInput"
+      ],
+      "document_sha256": "5ddf7c6bbe26eb6ce8e358294a263e9a01c3581e69ab49735c102681e65d9d7b",
+      "status": "sdk_only"
+    },
+    {
       "key": "query.groups.group",
       "kind": "query",
       "sdk_file": "sources/query.groups.group.gql",
