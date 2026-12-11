@@ -17,6 +17,7 @@ EXPECTED_OPERATIONS ?= 0
 
 generate: operations-check ## Validate operations, then generate client and models
 	go tool gqlgenc
+	go run ./cmd/gqlops filter-client
 
 operations-import: ## Import validated GraphQL operations from cato-cli
 	go run ./cmd/gqlops import --cli-root "$(CLI_ROOT)" --cli-commit-sha "$(CLI_COMMIT_SHA)" --expected "$(EXPECTED_OPERATIONS)"
@@ -35,6 +36,7 @@ generate-check: operations-check ## Require generated client and models to be cu
 	cp client.go "$$tmp_dir/client.go"; \
 	cp models/models.go "$$tmp_dir/models/models.go"; \
 	go tool gqlgenc; \
+	go run ./cmd/gqlops filter-client; \
 	cmp client.go "$$tmp_dir/client.go"; \
 	cmp models/models.go "$$tmp_dir/models/models.go"
 
