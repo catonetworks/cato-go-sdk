@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "cli_commit_sha": "c4d1890d728a2d5901cff753aff61d3a22ef0344",
+  "cli_commit_sha": "dd74aedb016d5b5eba9cc51f53e1ee525e97a769",
   "operations": [
     {
       "key": "mutation.access",
@@ -508,10 +508,7 @@
         "copilotUpdateAccountAgentScopeInput"
       ],
       "document_sha256": "58c0399ab573281ea9b6093998713ea3f8a5cf8014242ca9b7b337ed1626144d",
-      "cli_file": "queryPayloads/mutation.copilot.updateAccountAgentScope.txt",
-      "cli_name": "copilotUpdateAccountAgentScope",
-      "cli_sha256": "238e730b10e5aacd016a0fe9d535f2683df0ff34a9ad13d29e157e8b2051ddcb",
-      "status": "imported"
+      "status": "sdk_only"
     },
     {
       "key": "mutation.copilot.updateAiAgentMode",
@@ -810,10 +807,10 @@
         "accountId",
         "hardwareShippingSettingsUpdateSettingsInput"
       ],
-      "document_sha256": "497a9e1b5e0f070a21a09b0e65a06f6d8f3707cf8f6bb342c6fc0656e1601379",
+      "document_sha256": "d16a6a0a7587ebe4578d12fc30074f3e0240d9f594786f7c55000f666617dd1f",
       "cli_file": "queryPayloads/mutation.hardware.updateSettings.txt",
       "cli_name": "hardwareUpdateSettings",
-      "cli_sha256": "45b9c9a5698b8b8dc145c3ce355310e7cb0152c30e5dd8ef754fa927d7466d6a",
+      "cli_sha256": "a31f1d1f0b4340d22d846a6cb86e395ecaeef6fc9fd9428ca6024e04b167e122",
       "status": "imported"
     },
     {
@@ -919,6 +916,36 @@
       "cli_file": "queryPayloads/mutation.licensing.updateLicenseForManagedAccount.txt",
       "cli_name": "licensingUpdateLicenseForManagedAccount",
       "cli_sha256": "a1b8f2fec8ab1924d43a45147c6896ddfdc40da547a8367c08246c0a0ebe2132",
+      "status": "imported"
+    },
+    {
+      "key": "mutation.networkConfig.connectionSla.updateSettings",
+      "kind": "mutation",
+      "sdk_file": "sources/mutation.networkConfig.connectionSla.updateSettings.gql",
+      "sdk_name": "networkConfigConnectionSlaUpdateSettings",
+      "variables": [
+        "accountId",
+        "networkConfigConnectionSlaUpdateSettingsInput"
+      ],
+      "document_sha256": "fb07b49a0481c1d6546451f048406f25bad55e2eacedd0f731bf7606764517b1",
+      "cli_file": "queryPayloads/mutation.networkConfig.connectionSla.updateSettings.txt",
+      "cli_name": "networkConfigConnectionSlaUpdateSettings",
+      "cli_sha256": "a32159487ea3a156f3c992ec070b8cc1065423c515ab2a4ebc351eda3d8497a4",
+      "status": "imported"
+    },
+    {
+      "key": "mutation.networkConfig.connectionSla.updateSiteSettings",
+      "kind": "mutation",
+      "sdk_file": "sources/mutation.networkConfig.connectionSla.updateSiteSettings.gql",
+      "sdk_name": "networkConfigConnectionSlaUpdateSiteSettings",
+      "variables": [
+        "accountId",
+        "networkConfigConnectionSlaUpdateSiteSettingsInput"
+      ],
+      "document_sha256": "0f9b63c742e2ca5751bad090f98b971a4e1976d5d604e8e999c51b43f6361352",
+      "cli_file": "queryPayloads/mutation.networkConfig.connectionSla.updateSiteSettings.txt",
+      "cli_name": "networkConfigConnectionSlaUpdateSiteSettings",
+      "cli_sha256": "a74c453d15e95d295e2d6a68e2dd0b217f914430b04659d2534fb68118ec1b0f",
       "status": "imported"
     },
     {
@@ -4871,10 +4898,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "81ac01bd04adf11cb70caaf14899d3ec04d04e5e7f6f393ab4d42a181bddf25b",
+      "document_sha256": "7b74f3252f316d5fedbc5b3baf496c2c70085883887407fb817023cc33784001",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.addRule.txt",
       "cli_name": "policyWanFirewallAddRule",
-      "cli_sha256": "6fc5ba341f5eb0ad491083bff8a12df48e497b46a2237ab6df2b62968da4082a",
+      "cli_sha256": "c19a2c74bbf9cfd4c953e8becf625405f56d3f8f9a031a2284be336a5162703f",
       "status": "mapped"
     },
     {
@@ -4903,10 +4930,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "f0b8340a0cdea97486cbb302435bf21d85c35348258b4258d8f1b3f621fc5ec9",
+      "document_sha256": "621308afcc7ade376ab273ea889d1d151e18a9b82e25f50cdc1a85110780f7aa",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.addSubPolicy.txt",
       "cli_name": "policyWanFirewallAddSubPolicy",
-      "cli_sha256": "5aff5c7df667daca79dab1202404addc821eb937e4e3f618d0b32a7611fc8a42",
+      "cli_sha256": "ce3d1c0072d4667aa8172b4d0c7ce2169566178f00f92e465087e217502d6cb0",
       "status": "mapped"
     },
     {
@@ -4919,10 +4946,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "58466f28fc27036ad2e3ddaf53ec97a922f480a26db84b7e5ae7aa8a80f2672d",
+      "document_sha256": "18b5782b8a865494e265a7526d53c0090ae9d56553ff484e5c7abc345f32a272",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.createPolicyRevision.txt",
       "cli_name": "policyWanFirewallCreatePolicyRevision",
-      "cli_sha256": "838b8df6d37e571739c9ea3093cf5a59d1e41d0f54251aab078e557eff168f70",
+      "cli_sha256": "f52f36aca8ef4cc561c9cba762a0f67f15e1e5aaedad439ff75d17e81e16c062",
       "status": "mapped"
     },
     {
@@ -4935,10 +4962,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "88e18775818a3ce8a6334d07afb85f6e061af6730d33360a3af6336e1d862a48",
+      "document_sha256": "96db35f9fb0ffc0609c5d97ab3505a846676ec42e2d82264110280185ab60d7e",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.discardPolicyRevision.txt",
       "cli_name": "policyWanFirewallDiscardPolicyRevision",
-      "cli_sha256": "159b883e74350cb95e3b44f9d5e9ef54f053204a484d3389a016abbd5e36e279",
+      "cli_sha256": "028543e6cb86af9a7fcc4f62c32a6c47f4aedc31cc6e8e16f35d9b2656b15dd0",
       "status": "mapped"
     },
     {
@@ -4951,10 +4978,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "b2d414f820529b62db31f0576ebcf441743578ab4e5e79d4545fb559d87da986",
+      "document_sha256": "1845cda58b359cda6eee4907b29398cff27c3685769924d3a5e0a413e2bced2e",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.moveRule.txt",
       "cli_name": "policyWanFirewallMoveRule",
-      "cli_sha256": "a15cee7dabfc6d91c1dde5a39934257d05561040eb42584f7072dad47de24456",
+      "cli_sha256": "80a25d927f1bfefe4da53fcd0ff6b723dc574b08bfec0623505d6d589ca6e84d",
       "status": "mapped"
     },
     {
@@ -4983,10 +5010,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "ccee25b6a1444fe94dcfd08cb4cb9eb64927205e8829180d92c99ae22c5b2e16",
+      "document_sha256": "d5dab19187352b3d62acd5b3728afe8cf53f339a90b925e1e0706730417b4f12",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.publishPolicyRevision.txt",
       "cli_name": "policyWanFirewallPublishPolicyRevision",
-      "cli_sha256": "67c3df3faf7704bb0a7a0357f2011877533debdf6a7cee6a6fb99f286628b71f",
+      "cli_sha256": "f21fdba5304f063985fae7b67d62d254821e1ba3459544e093aa36945d71971d",
       "status": "mapped"
     },
     {
@@ -4999,10 +5026,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "888c08a7d82ba8a4b20eea95dca0a2736b684e89a07e8a07623078a07396fe5c",
+      "document_sha256": "a6d1450c1e2a5f183d90749b4f51134ff6ed39c423fbb53afcab4918d26b20f3",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.removeRule.txt",
       "cli_name": "policyWanFirewallRemoveRule",
-      "cli_sha256": "fddd8fb76af0c4c144da505b5a1c0124c11f2cd8f8c55b51579235587384dfa0",
+      "cli_sha256": "c7ba09965bf8a34eb31d8293d4cf9b50fbbc9641ce2ec457eb5e181746587f00",
       "status": "mapped"
     },
     {
@@ -5031,10 +5058,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "39f9ee9aabd366feef923c24ec383fc4d1765840fc324f07a576e057bdb7b61a",
+      "document_sha256": "54dd3148acc3b0378fef9cf5505f450c60bc2cc7c36c71449caf6247192d7f59",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.removeSubPolicy.txt",
       "cli_name": "policyWanFirewallRemoveSubPolicy",
-      "cli_sha256": "59793413f50f15ec1fbb979126d76d0529e03a3fd8f3e582f9e753b2c82255eb",
+      "cli_sha256": "11c8b2e969a5f7ce81b9ec4749006bb49ef884297400f1164ea087c094520be0",
       "status": "mapped"
     },
     {
@@ -5060,10 +5087,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "e82e2f1abb107b1f5b5c33a75bb168d7005c8e0db3a80ad2155c835aa8c90b13",
+      "document_sha256": "8bac3b6140e0dbd027800beda45ab3f358c5c9cb0bc4b153a50f8b4f7be71308",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.updatePolicy.txt",
       "cli_name": "policyWanFirewallUpdatePolicy",
-      "cli_sha256": "ced40cb63ecc93dc14e65c74c4d4a8ac97be96f1acd274a81a8bb39ae7ee5125",
+      "cli_sha256": "0abfbb347a080eab8c59feff20c39083e29ab1478c296475ed08e85f74b97ad0",
       "status": "mapped"
     },
     {
@@ -5076,10 +5103,10 @@
         "accountId",
         "wanFirewallPolicyMutationInput"
       ],
-      "document_sha256": "7f7863daf92fd7853e6e2abdcbcf2c533b7f11408a4137417e86d1294792f80b",
+      "document_sha256": "d99c909b8b05aac3d260d313463a5e80a4fc7a74e03f7e7a71a64225bcbcc2e0",
       "cli_file": "queryPayloads/mutation.policy.wanFirewall.updateRule.txt",
       "cli_name": "policyWanFirewallUpdateRule",
-      "cli_sha256": "4635c1cd8b706f5f066c22f6a32f9061883e685cd1511ad92356d4728ea5a7ba",
+      "cli_sha256": "fb8bec61f1c1a619c24b53d12e0e1a533c1a2d2044a395b7dbb31772ddc89d3d",
       "status": "mapped"
     },
     {
@@ -7985,6 +8012,21 @@
       "status": "imported"
     },
     {
+      "key": "mutation.socket.setSocketUpgradePause",
+      "kind": "mutation",
+      "sdk_file": "sources/mutation.socket.setSocketUpgradePause.gql",
+      "sdk_name": "socketSetSocketUpgradePause",
+      "variables": [
+        "accountId",
+        "socketSetSocketUpgradePauseInput"
+      ],
+      "document_sha256": "098a136d17b02eefe2622e1165a68f6903f7e87b9c7bd04e0b70d7ddb5ea03b0",
+      "cli_file": "queryPayloads/mutation.socket.setSocketUpgradePause.txt",
+      "cli_name": "socketSetSocketUpgradePause",
+      "cli_sha256": "71c3d3fab7bce12217e5832cbb2fe8f304a03d40e7a05fe35fafa28da3227f45",
+      "status": "imported"
+    },
+    {
       "key": "mutation.user.createUser",
       "kind": "mutation",
       "sdk_file": "sources/mutation.user.createUser.gql",
@@ -8173,10 +8215,10 @@
         "accountId",
         "addZtnaAppConnectorInput"
       ],
-      "document_sha256": "7ebbc84ce7d51dc6f7fca7821ec7539ca59180f347a571555c5e3601fcbb6a42",
+      "document_sha256": "5c38c2144491f476cd7ed3057c151bb334e3467c7fa37eeb63c05ddafa0f6ddd",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.addZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorAddZtnaAppConnector",
-      "cli_sha256": "8508bcae0fe90529be027c45c6ca79e936a3938a2cc96cc2ac9d02c2bfe469c9",
+      "cli_sha256": "70bbeb0b3fcf33264387d4bb95556cdcecd6da1b94ea5cfda37d9007f0109799",
       "status": "imported"
     },
     {
@@ -8227,10 +8269,10 @@
         "accountId",
         "assignSocketToZtnaAppConnectorInput"
       ],
-      "document_sha256": "2c18dc7e7015f97c1434b16b9e67de64503bb205361b5eb59d5205f6ec620ec1",
+      "document_sha256": "3a5e888e12d3cea503f8e8e3713a7191efc80edf4d42c1743896cae4bacfed5f",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.assignSocketToZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorAssignSocketToZtnaAppConnector",
-      "cli_sha256": "f8ce686a2b6d80dc3b07a1705045320cc5e70636705408eb763aaaa91c377d74",
+      "cli_sha256": "05557a272781a1d8d9f0cb620a2e2251fe0b3968aa7c47b3bf53d5da164ea832",
       "status": "imported"
     },
     {
@@ -8278,10 +8320,10 @@
         "accountId",
         "removeZtnaAppConnectorInput"
       ],
-      "document_sha256": "d7fb62e637bb3231aaab3b9406ee9aae6866f901907dbacf6e774e525b00d2bb",
+      "document_sha256": "f058d61f43bb34b78a7be92c5ca619b64e9605357a1d91391d44cfb7a77a34cf",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.removeZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorRemoveZtnaAppConnector",
-      "cli_sha256": "8b1f5b25c604925563f30fcb361734ee0b2286ec7a999bd9037343cee033fbb2",
+      "cli_sha256": "d3bf4e8ce4609bbcdd93045ddaf67691976f2be921ab5fe62538091ea96fc3ea",
       "status": "imported"
     },
     {
@@ -8317,10 +8359,10 @@
         "accountId",
         "unassignSocketFromZtnaAppConnectorInput"
       ],
-      "document_sha256": "daa762e328d2d0cebc6b97aef44ca3d69f76666ded87f76ea3c204da6da18398",
+      "document_sha256": "3f0041d1f2607148cbc0de1b827d32071b3d3a1a473960edfd6454512cac756f",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.unassignSocketFromZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorUnassignSocketFromZtnaAppConnector",
-      "cli_sha256": "48d75802a9b7c3639f1ce279e616788a0933f0332ec9b53476531251c7f5a314",
+      "cli_sha256": "f1563f2372f3cee193e29e5208b3aa74d3330402f14d904c6139f50789a71988",
       "status": "imported"
     },
     {
@@ -8356,10 +8398,10 @@
         "accountId",
         "updateZtnaAppConnectorInput"
       ],
-      "document_sha256": "a7d6adef07e17ba626cc2a6679c7b22a2d3cdb1f492dd5217385a0e56c8e6fe9",
+      "document_sha256": "ddda173e2ae93f3dd1b831c129cf5fb698dde7478695d85ba5c21543ba446ad0",
       "cli_file": "queryPayloads/mutation.ztnaAppConnector.updateZtnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorUpdateZtnaAppConnector",
-      "cli_sha256": "7d0f851fa8d3aa8ea8e9ab42f8b5a406d193b217b163fc5c0605a099cc34bce0",
+      "cli_sha256": "1045990e31a9bd017ab6fbbfa72ea1b3c77aaf7c1273dc08f9604b9be5a26e7f",
       "status": "imported"
     },
     {
@@ -8862,10 +8904,10 @@
         "accountId",
         "ztnaAppConnectorGroupSnapshotInput"
       ],
-      "document_sha256": "9c4aa083e52e425035db00e8ae45ec06cf87d35f9be26587c8bb09bce88dc739",
+      "document_sha256": "f0dd8ee7ebbf41530774be41126d13bee7dda4c997896868be440a30f58371e1",
       "cli_file": "queryPayloads/query.connectivitySnapshots.ztnaAppConnectorGroupSnapshot.txt",
       "cli_name": "connectivitySnapshotsZtnaAppConnectorGroupSnapshot",
-      "cli_sha256": "9618747ceb5e35b89ee5acb0dcc2862dc8b9cca96894f89d3d426bd9d8b6ef68",
+      "cli_sha256": "709c6ed72c44b968c11b43f97f000396503406183014b63cb76eb974a60d2382",
       "status": "imported"
     },
     {
@@ -8877,10 +8919,10 @@
         "accountId",
         "ztnaAppConnectorSnapshotInput"
       ],
-      "document_sha256": "e92cab9f524db6260ff8973bc9da9fb813a66d51f2dd096a3041be1a392061ce",
+      "document_sha256": "3e5e68f829495c6e192eaf9a00e8f983d2f2aa1fe3562777b601265f57f9e28f",
       "cli_file": "queryPayloads/query.connectivitySnapshots.ztnaAppConnectorSnapshot.txt",
       "cli_name": "connectivitySnapshotsZtnaAppConnectorSnapshot",
-      "cli_sha256": "77dd1b3bf7632385395c067803f3c8e1f52af5b30131ad49b1a7a18a931ff1b8",
+      "cli_sha256": "c3c10e3fbf048f94339720fa53915b656e58c76562c63c7f789ddc9f10b60c6b",
       "status": "imported"
     },
     {
@@ -9469,6 +9511,36 @@
       "cli_name": "licensing",
       "cli_sha256": "ca3127302c761bfd2e54e02aa12b2d0b93d9eaac27d491106748b96b704f19a5",
       "status": "mapped"
+    },
+    {
+      "key": "query.networkConfig.connectionSla.siteSettings",
+      "kind": "query",
+      "sdk_file": "sources/query.networkConfig.connectionSla.siteSettings.gql",
+      "sdk_name": "networkConfigConnectionSlaSiteSettings",
+      "variables": [
+        "accountId",
+        "networkConfigConnectionSlaSiteSettingsInput"
+      ],
+      "document_sha256": "917a7088001eac5949edbf28cfed9275ac969a9f05b0016055b2ad28d87e7df7",
+      "cli_file": "queryPayloads/query.networkConfig.connectionSla.siteSettings.txt",
+      "cli_name": "networkConfigConnectionSlaSiteSettings",
+      "cli_sha256": "f41bfa6a70bf2911e14bf78a8200ee6fad068736c5e2666967ad7684802d0abd",
+      "status": "imported"
+    },
+    {
+      "key": "query.networkConfig.connectionSla.siteSettingsList",
+      "kind": "query",
+      "sdk_file": "sources/query.networkConfig.connectionSla.siteSettingsList.gql",
+      "sdk_name": "networkConfigConnectionSlaSiteSettingsList",
+      "variables": [
+        "accountId",
+        "networkConfigConnectionSlaSiteSettingsListInput"
+      ],
+      "document_sha256": "c727b0dc2f8909013e416b62d14fde6ef645fe2063d15068543f1350ebc85043",
+      "cli_file": "queryPayloads/query.networkConfig.connectionSla.siteSettingsList.txt",
+      "cli_name": "networkConfigConnectionSlaSiteSettingsList",
+      "cli_sha256": "0c3fcf6bce28cbce992736ab7d660fe46fbd796bd901df588def28c60867fa7e",
+      "status": "imported"
     },
     {
       "key": "query.networkConfig.dhcp.option",
@@ -10281,6 +10353,21 @@
       "status": "imported"
     },
     {
+      "key": "query.policy.socketBypass.revisions",
+      "kind": "query",
+      "sdk_file": "sources/query.policy.socketBypass.revisions.gql",
+      "sdk_name": "policySocketBypassRevisions",
+      "variables": [
+        "accountId",
+        "policyRevisionsInput"
+      ],
+      "document_sha256": "a7391ef16ef43f0dd2622fff04135012850ae9e82b09fc1986efa51f3e9a48c9",
+      "cli_file": "queryPayloads/query.policy.socketBypass.revisions.txt",
+      "cli_name": "policySocketBypassRevisions",
+      "cli_sha256": "34239b1c8e81bd94f439b9fcebb8039e0cbe9cc05b5970a07fd2fb7bbe06fd0e",
+      "status": "imported"
+    },
+    {
       "key": "query.policy.socketLan.policy",
       "kind": "query",
       "sdk_file": "sources/query.policy.socketLan.policy.gql",
@@ -10308,6 +10395,21 @@
       "cli_file": "queryPayloads/query.policy.socketLan.policyList.txt",
       "cli_name": "policySocketLanPolicyList",
       "cli_sha256": "802d5b779648da5a0012a8d95841a8968f620dabd32adc5d89f1bdb3787e833f",
+      "status": "imported"
+    },
+    {
+      "key": "query.policy.socketLan.revisions",
+      "kind": "query",
+      "sdk_file": "sources/query.policy.socketLan.revisions.gql",
+      "sdk_name": "policySocketLanRevisions",
+      "variables": [
+        "accountId",
+        "policyRevisionsInput"
+      ],
+      "document_sha256": "f795cf55c4c5d706239ae880ab12dcdd9a3fd70747718d15ac77a59bb03e9527",
+      "cli_file": "queryPayloads/query.policy.socketLan.revisions.txt",
+      "cli_name": "policySocketLanRevisions",
+      "cli_sha256": "5e0a610cdb5d97aa07261950f25d3c3f1bb1c5286bd85397df5dab1a9f6ae4d0",
       "status": "imported"
     },
     {
@@ -10409,10 +10511,10 @@
         "accountId",
         "wanFirewallPolicyInput"
       ],
-      "document_sha256": "39147c58bdfc26f00e618a3cab370ba182710db9988cb0792ecfcdd9ee1f9aa2",
+      "document_sha256": "54315a7d1fc1472c42689c036d7f94e6b3725810e87058e32b1f7eb2f83f0713",
       "cli_file": "queryPayloads/query.policy.wanFirewall.policy.txt",
       "cli_name": "policyWanFirewallPolicy",
-      "cli_sha256": "e72b7189fd10c0ae3ab66c7385d755b77cb75b6ac4ac839dda2c3c76e325a8ef",
+      "cli_sha256": "c1b053ef1d1ff67ee0f607953233896e6c6ed251a3458d9004b4b4388a6c1015",
       "status": "mapped"
     },
     {
@@ -10459,6 +10561,21 @@
       "cli_name": "policyWanNetworkPolicy",
       "cli_sha256": "ddef5c539c647c33599126a5f6ff4ef9636c088d66a1d1857fc05a0b70487533",
       "status": "mapped"
+    },
+    {
+      "key": "query.policy.wanNetwork.revisions",
+      "kind": "query",
+      "sdk_file": "sources/query.policy.wanNetwork.revisions.gql",
+      "sdk_name": "policyWanNetworkRevisions",
+      "variables": [
+        "accountId",
+        "policyRevisionsInput"
+      ],
+      "document_sha256": "2f1885ab2340dcb518be10b442aca3e2d8f91a696bf05ebe0e6509d8bb932f13",
+      "cli_file": "queryPayloads/query.policy.wanNetwork.revisions.txt",
+      "cli_name": "policyWanNetworkRevisions",
+      "cli_sha256": "39d4c1cbf7b03e6dade9591a41508ab67a854ea94c79508f1da19119a88f67be",
+      "status": "imported"
     },
     {
       "key": "query.policy.ztnaAlwaysOn.policy",
@@ -11210,6 +11327,21 @@
       "status": "mapped"
     },
     {
+      "key": "query.site.socketAddOnCardList",
+      "kind": "query",
+      "sdk_file": "sources/query.site.socketAddOnCardList.gql",
+      "sdk_name": "siteSocketAddOnCardList",
+      "variables": [
+        "accountId",
+        "siteSocketAddOnCardListInput"
+      ],
+      "document_sha256": "cb9dc98e6c96997b33b37342fd6506f8a4da1543f9f405b7f128c13f150145a1",
+      "cli_file": "queryPayloads/query.site.socketAddOnCardList.txt",
+      "cli_name": "siteSocketAddOnCardList",
+      "cli_sha256": "4e817b1971deec210d2b4f1c0260a71eb72510fe002effccee496c18f8f945dc",
+      "status": "imported"
+    },
+    {
       "key": "query.site.socketInterface",
       "kind": "query",
       "sdk_file": "sources/query.site.socketInterface.gql",
@@ -11600,10 +11732,10 @@
         "accountId",
         "ztnaAppConnectorRefInput"
       ],
-      "document_sha256": "01f2eec03c9a0aae75e15dc6330587f39a6199696b9e0b40c7fb9340dedda8a5",
+      "document_sha256": "124737ac125ae963b7595dbf03c37d888c05ff45835aa43e4860d6eadf615dff",
       "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnector.txt",
       "cli_name": "ztnaAppConnectorZtnaAppConnector",
-      "cli_sha256": "1a401cce95c4fb19ab36e9fd0fe443770400c8b1c793f7e12d0a2a8df1b2b3f3",
+      "cli_sha256": "00cb994184e779ddf0eedfb71c2445ccd619611b139adae68f7e0cbfde7a8d66",
       "status": "imported"
     },
     {
@@ -11642,10 +11774,10 @@
         "accountId",
         "ztnaAppConnectorListInput"
       ],
-      "document_sha256": "218c72127e0e9ab3c3f38d458da44dcd7282bb7995b9d7576c3dcfa9df0bc795",
+      "document_sha256": "fa134a167576bf3d0ab6b15644f69d083fecebebbf2619febda5fdca2ad2cf51",
       "cli_file": "queryPayloads/query.ztnaAppConnector.ztnaAppConnectorList.txt",
       "cli_name": "ztnaAppConnectorZtnaAppConnectorList",
-      "cli_sha256": "9bbeca109776883d212c35a430077d690481dbc0c48a4b555f4b920acc749ce4",
+      "cli_sha256": "6da50f2c578864a714768f3512c4518b8690adb992beacdd4894b586972214b7",
       "status": "imported"
     },
     {

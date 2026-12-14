@@ -412,6 +412,10 @@ query wanFirewallPolicy ($accountId: ID!, $wanFirewallPolicyInput: WanFirewallPo
 								id
 								name
 							}
+							rbiProfile {
+								id
+								name
+							}
 						}
 						connectionsOriginList
 					}

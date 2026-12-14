@@ -413,6 +413,10 @@ mutation policyWanFirewallAddSubPolicy ($wanFirewallAddSubPolicyInput: WanFirewa
 									id
 									name
 								}
+								rbiProfile {
+									id
+									name
+								}
 							}
 							connectionsOriginList
 						}

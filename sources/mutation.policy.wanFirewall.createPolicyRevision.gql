@@ -413,6 +413,10 @@ mutation policyWanFirewallCreatePolicyRevision ($policyCreateRevisionInput: Poli
 									id
 									name
 								}
+								rbiProfile {
+									id
+									name
+								}
 							}
 							connectionsOriginList
 						}

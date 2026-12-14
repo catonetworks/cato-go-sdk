@@ -271,6 +271,11 @@ scoping, response types, getters, and input signatures remain unchanged. Fields
 omitted from a response have their Go zero values; they do not prove a feature
 is disabled on the account.
 
+The `retain_copilot_account_agent_scope.patch` schema patch retains the retired
+Copilot scope types and fields needed to regenerate the published API. It does
+not restore server support for `CopilotUpdateAccountAgentScope`; callers of
+that legacy mutation still receive the server response.
+
 The checked-in `*.legacy.gql` documents retain the released Go types during
 generation only. `make generate` then runs `gqlops filter-client` to replace the
 original request documents with the safe selections and remove unused request
