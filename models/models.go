@@ -1222,14 +1222,16 @@ type AddZtnaAppConnectorBwLicensePayload struct {
 
 // Input for creating a new ZTNA App Connector
 type AddZtnaAppConnectorInput struct {
-	Description               *string                                           `json:"description,omitempty"`
-	GroupName                 string                                            `json:"groupName"`
-	LanInterface              *ZtnaAppConnectorLanInterfaceInput                `json:"lanInterface,omitempty"`
-	Location                  *ZtnaAppConnectorLocationInput                    `json:"location"`
-	Name                      string                                            `json:"name"`
-	PooledBandwidthAllocation []*ZtnaAppConnectorPooledBandwidthAllocationInput `json:"pooledBandwidthAllocation,omitempty"`
-	PreferredPopLocation      *ZtnaAppConnectorPreferredPopLocationInput        `json:"preferredPopLocation"`
-	Type                      ZtnaAppConnectorType                              `json:"type"`
+	Description                *string                                           `json:"description,omitempty"`
+	DownstreamMaxBandwidthMbps *string                                           `json:"downstreamMaxBandwidthMbps,omitempty"`
+	GroupName                  string                                            `json:"groupName"`
+	LanInterface               *ZtnaAppConnectorLanInterfaceInput                `json:"lanInterface,omitempty"`
+	Location                   *ZtnaAppConnectorLocationInput                    `json:"location"`
+	Name                       string                                            `json:"name"`
+	PooledBandwidthAllocation  []*ZtnaAppConnectorPooledBandwidthAllocationInput `json:"pooledBandwidthAllocation,omitempty"`
+	PreferredPopLocation       *ZtnaAppConnectorPreferredPopLocationInput        `json:"preferredPopLocation"`
+	Type                       ZtnaAppConnectorType                              `json:"type"`
+	UpstreamMaxBandwidthMbps   *string                                           `json:"upstreamMaxBandwidthMbps,omitempty"`
 }
 
 type AddZtnaAppConnectorPayload struct {
@@ -1626,6 +1628,7 @@ func (AllocatedIPRef) IsObjectRef()         {}
 func (this AllocatedIPRef) GetID() string   { return this.ID }
 func (this AllocatedIPRef) GetName() string { return this.Name }
 
+// Identifies an allocated IP address by its ID or name.
 type AllocatedIPRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
@@ -4905,6 +4908,7 @@ type CountryRefFilterInput struct {
 	Nin []*CountryRefInput `json:"nin,omitempty"`
 }
 
+// Identifies a country by ID or name.
 type CountryRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
@@ -6526,6 +6530,7 @@ type Entity struct {
 
 func (Entity) IsValue() {}
 
+// Access permissions for the current caller on an entity.
 type EntityAccess struct {
 	Action RBACAction `json:"action"`
 }
@@ -6898,6 +6903,7 @@ type FqdnContainerSearchPayload struct {
 	Container *FqdnContainer `json:"container"`
 }
 
+// Filters results by text. The operation defines which fields are searched.
 type FreeTextFilterInput struct {
 	Search string `json:"search"`
 }
@@ -7384,7 +7390,7 @@ type HardwareSearchInput struct {
 
 // One shipment of a single hardware model to a destination country.
 type HardwareShipmentInput struct {
-	Country     string    `json:"country"`
+	CountryCode string    `json:"countryCode"`
 	Incoterm    Incoterms `json:"incoterm"`
 	ProductName string    `json:"productName"`
 	Quantity    int64     `json:"quantity"`
@@ -7393,7 +7399,11 @@ type HardwareShipmentInput struct {
 type HardwareShippingSettings struct {
 	AllowEditing                   HardwareShippingEnablement `json:"allowEditing"`
 	AllowEditingAudience           HardwareShippingAudience   `json:"allowEditingAudience"`
+	AllowedCountry                 []string                   `json:"allowedCountry"`
+	CountryRestrictionIncludeSelf  bool                       `json:"countryRestrictionIncludeSelf"`
+	EffectiveAllowedCountry        []string                   `json:"effectiveAllowedCountry"`
 	IncotermRestrictionIncludeSelf bool                       `json:"incotermRestrictionIncludeSelf"`
+	ParentAllowedCountry           []string                   `json:"parentAllowedCountry"`
 	ParentRestrictedIncoterm       []Incoterms                `json:"parentRestrictedIncoterm"`
 	RestrictedIncoterm             []Incoterms                `json:"restrictedIncoterm"`
 	ShippingCostVisibility         HardwareShippingEnablement `json:"shippingCostVisibility"`
@@ -7403,6 +7413,8 @@ type HardwareShippingSettings struct {
 type HardwareShippingSettingsUpdateSettingsInput struct {
 	AllowEditing                   *bool                     `json:"allowEditing,omitempty"`
 	AllowEditingAudience           *HardwareShippingAudience `json:"allowEditingAudience,omitempty"`
+	AllowedCountryCodes            []string                  `json:"allowedCountryCodes,omitempty"`
+	CountryRestrictionIncludeSelf  *bool                     `json:"countryRestrictionIncludeSelf,omitempty"`
 	IncotermRestrictionIncludeSelf bool                      `json:"incotermRestrictionIncludeSelf"`
 	RestrictedIncoterm             []Incoterms               `json:"restrictedIncoterm"`
 	ShippingCostVisibility         *bool                     `json:"shippingCostVisibility,omitempty"`
@@ -9855,6 +9867,258 @@ func (this NOCaaSLicense) GetSku() LicenseSku        { return this.Sku }
 func (this NOCaaSLicense) GetStartDate() *string     { return this.StartDate }
 func (this NOCaaSLicense) GetStatus() LicenseStatus  { return this.Status }
 
+// Account-level active-active SLA thresholds.
+type NetworkConfigConnectionSLAActiveActiveThresholds struct {
+	ExcludeLink              bool                            `json:"excludeLink"`
+	ExclusionDurationSeconds *int64                          `json:"exclusionDurationSeconds,omitempty"`
+	JitterMs                 *int64                          `json:"jitterMs,omitempty"`
+	LatencyMs                *int64                          `json:"latencyMs,omitempty"`
+	Mode                     *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	PacketLossPercent        *int64                          `json:"packetLossPercent,omitempty"`
+}
+
+// Changes to account active-active SLA thresholds.
+type NetworkConfigConnectionSLAActiveActiveThresholdsInput struct {
+	ExcludeLink              *bool                           `json:"excludeLink,omitempty"`
+	ExclusionDurationSeconds *int64                          `json:"exclusionDurationSeconds,omitempty"`
+	JitterMs                 *int64                          `json:"jitterMs,omitempty"`
+	LatencyMs                *int64                          `json:"latencyMs,omitempty"`
+	Mode                     *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	PacketLossPercent        *int64                          `json:"packetLossPercent,omitempty"`
+}
+
+// Account-level active-passive SLA thresholds.
+type NetworkConfigConnectionSLAActivePassiveThresholds struct {
+	AverageLatencyMs                *int64                          `json:"averageLatencyMs,omitempty"`
+	AverageLatencyTimeWindowPercent *int64                          `json:"averageLatencyTimeWindowPercent,omitempty"`
+	EvaluationPeriodSeconds         *int64                          `json:"evaluationPeriodSeconds,omitempty"`
+	Mode                            *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	PacketLossPercent               *int64                          `json:"packetLossPercent,omitempty"`
+	PacketLossTimeWindowPercent     *int64                          `json:"packetLossTimeWindowPercent,omitempty"`
+}
+
+// Changes to account active-passive SLA thresholds.
+type NetworkConfigConnectionSLAActivePassiveThresholdsInput struct {
+	AverageLatencyMs                *int64                          `json:"averageLatencyMs,omitempty"`
+	AverageLatencyTimeWindowPercent *int64                          `json:"averageLatencyTimeWindowPercent,omitempty"`
+	EvaluationPeriodSeconds         *int64                          `json:"evaluationPeriodSeconds,omitempty"`
+	Mode                            *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	PacketLossPercent               *int64                          `json:"packetLossPercent,omitempty"`
+	PacketLossTimeWindowPercent     *int64                          `json:"packetLossTimeWindowPercent,omitempty"`
+}
+
+// Account-level keepalive settings.
+type NetworkConfigConnectionSLAKeepalive struct {
+	LastResortIntervalSeconds *int64 `json:"lastResortIntervalSeconds,omitempty"`
+	PrimaryIntervalSeconds    *int64 `json:"primaryIntervalSeconds,omitempty"`
+	SecondaryIntervalSeconds  *int64 `json:"secondaryIntervalSeconds,omitempty"`
+}
+
+// Changes to account keepalive settings.
+type NetworkConfigConnectionSLAKeepaliveInput struct {
+	LastResortIntervalSeconds *int64 `json:"lastResortIntervalSeconds,omitempty"`
+	PrimaryIntervalSeconds    *int64 `json:"primaryIntervalSeconds,omitempty"`
+	SecondaryIntervalSeconds  *int64 `json:"secondaryIntervalSeconds,omitempty"`
+}
+
+// Account-level last-resort link settings.
+type NetworkConfigConnectionSLALastResortLink struct {
+	ActivateAfterSeconds *int64 `json:"activateAfterSeconds,omitempty"`
+}
+
+// Changes to account last-resort link settings.
+type NetworkConfigConnectionSLALastResortLinkInput struct {
+	ActivateAfterSeconds *int64 `json:"activateAfterSeconds,omitempty"`
+}
+
+// Connection SLA write operations for the account.
+type NetworkConfigConnectionSLAMutations struct {
+	UpdateSettings     *NetworkConfigConnectionSLAUpdateSettingsPayload     `json:"updateSettings,omitempty"`
+	UpdateSiteSettings *NetworkConfigConnectionSLAUpdateSiteSettingsPayload `json:"updateSiteSettings,omitempty"`
+}
+
+// Connection SLA read operations for the account.
+type NetworkConfigConnectionSLAQueries struct {
+	Settings         *NetworkConfigConnectionSLASettings                `json:"settings,omitempty"`
+	SiteSettings     *NetworkConfigConnectionSLASiteSettings            `json:"siteSettings,omitempty"`
+	SiteSettingsList *NetworkConfigConnectionSLASiteSettingsListPayload `json:"siteSettingsList,omitempty"`
+}
+
+// Account-level preferred PoP reconnection settings.
+type NetworkConfigConnectionSLAReconnectToPreferredPop struct {
+	Enabled         bool   `json:"enabled"`
+	IntervalMinutes *int64 `json:"intervalMinutes,omitempty"`
+}
+
+// Changes to account preferred PoP reconnection settings.
+type NetworkConfigConnectionSLAReconnectToPreferredPopInput struct {
+	Enabled         *bool  `json:"enabled,omitempty"`
+	IntervalMinutes *int64 `json:"intervalMinutes,omitempty"`
+}
+
+// Account-level Connection SLA settings. Defaults apply when no settings have been configured.
+type NetworkConfigConnectionSLASettings struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSLAActiveActiveThresholds  `json:"activeActiveThresholds"`
+	ActivePassiveThresholds *NetworkConfigConnectionSLAActivePassiveThresholds `json:"activePassiveThresholds"`
+	ID                      string                                             `json:"id"`
+	Keepalive               *NetworkConfigConnectionSLAKeepalive               `json:"keepalive"`
+	LastResortLink          *NetworkConfigConnectionSLALastResortLink          `json:"lastResortLink"`
+	ReconnectToPreferredPop *NetworkConfigConnectionSLAReconnectToPreferredPop `json:"reconnectToPreferredPop"`
+}
+
+// Site-specific active-active SLA thresholds.
+type NetworkConfigConnectionSLASiteActiveActiveThresholds struct {
+	ExcludeLink              bool                            `json:"excludeLink"`
+	ExclusionDurationSeconds *int64                          `json:"exclusionDurationSeconds,omitempty"`
+	JitterMs                 *int64                          `json:"jitterMs,omitempty"`
+	LatencyMs                *int64                          `json:"latencyMs,omitempty"`
+	Mode                     *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	PacketLossPercent        *int64                          `json:"packetLossPercent,omitempty"`
+}
+
+// Changes to site active-active SLA thresholds.
+type NetworkConfigConnectionSLASiteActiveActiveThresholdsInput struct {
+	ExcludeLink              *bool                           `json:"excludeLink,omitempty"`
+	ExclusionDurationSeconds *int64                          `json:"exclusionDurationSeconds,omitempty"`
+	JitterMs                 *int64                          `json:"jitterMs,omitempty"`
+	LatencyMs                *int64                          `json:"latencyMs,omitempty"`
+	Mode                     *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	OverrideAccount          *bool                           `json:"overrideAccount,omitempty"`
+	PacketLossPercent        *int64                          `json:"packetLossPercent,omitempty"`
+}
+
+// Site-specific active-passive SLA thresholds.
+type NetworkConfigConnectionSLASiteActivePassiveThresholds struct {
+	AverageLatencyMs                *int64                          `json:"averageLatencyMs,omitempty"`
+	AverageLatencyTimeWindowPercent *int64                          `json:"averageLatencyTimeWindowPercent,omitempty"`
+	EvaluationPeriodSeconds         *int64                          `json:"evaluationPeriodSeconds,omitempty"`
+	Mode                            *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	PacketLossPercent               *int64                          `json:"packetLossPercent,omitempty"`
+	PacketLossTimeWindowPercent     *int64                          `json:"packetLossTimeWindowPercent,omitempty"`
+}
+
+// Changes to site active-passive SLA thresholds.
+type NetworkConfigConnectionSLASiteActivePassiveThresholdsInput struct {
+	AverageLatencyMs                *int64                          `json:"averageLatencyMs,omitempty"`
+	AverageLatencyTimeWindowPercent *int64                          `json:"averageLatencyTimeWindowPercent,omitempty"`
+	EvaluationPeriodSeconds         *int64                          `json:"evaluationPeriodSeconds,omitempty"`
+	Mode                            *NetworkConfigConnectionSLAMode `json:"mode,omitempty"`
+	OverrideAccount                 *bool                           `json:"overrideAccount,omitempty"`
+	PacketLossPercent               *int64                          `json:"packetLossPercent,omitempty"`
+	PacketLossTimeWindowPercent     *int64                          `json:"packetLossTimeWindowPercent,omitempty"`
+}
+
+// Site-specific keepalive settings.
+type NetworkConfigConnectionSLASiteKeepalive struct {
+	LastResortIntervalSeconds *int64 `json:"lastResortIntervalSeconds,omitempty"`
+	PrimaryIntervalSeconds    *int64 `json:"primaryIntervalSeconds,omitempty"`
+	SecondaryIntervalSeconds  *int64 `json:"secondaryIntervalSeconds,omitempty"`
+}
+
+// Changes to site keepalive settings.
+type NetworkConfigConnectionSLASiteKeepaliveInput struct {
+	LastResortIntervalSeconds *int64 `json:"lastResortIntervalSeconds,omitempty"`
+	OverrideAccount           *bool  `json:"overrideAccount,omitempty"`
+	PrimaryIntervalSeconds    *int64 `json:"primaryIntervalSeconds,omitempty"`
+	SecondaryIntervalSeconds  *int64 `json:"secondaryIntervalSeconds,omitempty"`
+}
+
+// Site-specific last-resort link settings.
+type NetworkConfigConnectionSLASiteLastResortLink struct {
+	ActivateAfterSeconds *int64 `json:"activateAfterSeconds,omitempty"`
+}
+
+// Changes to site last-resort link settings.
+type NetworkConfigConnectionSLASiteLastResortLinkInput struct {
+	ActivateAfterSeconds *int64 `json:"activateAfterSeconds,omitempty"`
+	OverrideAccount      *bool  `json:"overrideAccount,omitempty"`
+}
+
+// Site-specific preferred PoP reconnection settings.
+type NetworkConfigConnectionSLASiteReconnectToPreferredPop struct {
+	Enabled         bool   `json:"enabled"`
+	IntervalMinutes *int64 `json:"intervalMinutes,omitempty"`
+}
+
+// Changes to site preferred PoP reconnection settings.
+type NetworkConfigConnectionSLASiteReconnectToPreferredPopInput struct {
+	Enabled         *bool  `json:"enabled,omitempty"`
+	IntervalMinutes *int64 `json:"intervalMinutes,omitempty"`
+	OverrideAccount *bool  `json:"overrideAccount,omitempty"`
+}
+
+// The site's Connection SLA overrides. Overridden groups contain their full configured values; inherited groups are null.
+type NetworkConfigConnectionSLASiteSettings struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSLASiteActiveActiveThresholds  `json:"activeActiveThresholds,omitempty"`
+	ActivePassiveThresholds *NetworkConfigConnectionSLASiteActivePassiveThresholds `json:"activePassiveThresholds,omitempty"`
+	Keepalive               *NetworkConfigConnectionSLASiteKeepalive               `json:"keepalive,omitempty"`
+	LastResortLink          *NetworkConfigConnectionSLASiteLastResortLink          `json:"lastResortLink,omitempty"`
+	ReconnectToPreferredPop *NetworkConfigConnectionSLASiteReconnectToPreferredPop `json:"reconnectToPreferredPop,omitempty"`
+	Site                    *SiteRef                                               `json:"site"`
+}
+
+// Site filters for Connection SLA overrides.
+type NetworkConfigConnectionSLASiteSettingsFilterInput struct {
+	Site *SiteRefFilterInput `json:"site,omitempty"`
+}
+
+// Input for reading a site's Connection SLA overrides.
+type NetworkConfigConnectionSLASiteSettingsInput struct {
+	Site *SiteRefInput `json:"site"`
+}
+
+// Filtering, sorting, and pagination for site Connection SLA overrides.
+type NetworkConfigConnectionSLASiteSettingsListInput struct {
+	Filter *NetworkConfigConnectionSLASiteSettingsFilterInput `json:"filter,omitempty"`
+	Paging *PagingInput                                       `json:"paging"`
+	Sort   *NetworkConfigConnectionSLASiteSettingsSortInput   `json:"sort"`
+}
+
+// A page of sites with Connection SLA overrides.
+type NetworkConfigConnectionSLASiteSettingsListPayload struct {
+	Items  []*NetworkConfigConnectionSLASiteSettings `json:"items"`
+	Paging *PageInfo                                 `json:"paging"`
+}
+
+// Sort options for site Connection SLA overrides.
+type NetworkConfigConnectionSLASiteSettingsSortInput struct {
+	Site *SortOrderInput `json:"site,omitempty"`
+}
+
+// Partial site settings. Omitted fields remain unchanged; null is rejected unless stated otherwise. Enable an override to change inherited values. Enabling it copies the account group before applying supplied values.
+type NetworkConfigConnectionSLASiteSettingsUpdateInput struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSLASiteActiveActiveThresholdsInput  `json:"activeActiveThresholds,omitempty"`
+	ActivePassiveThresholds *NetworkConfigConnectionSLASiteActivePassiveThresholdsInput `json:"activePassiveThresholds,omitempty"`
+	Keepalive               *NetworkConfigConnectionSLASiteKeepaliveInput               `json:"keepalive,omitempty"`
+	LastResortLink          *NetworkConfigConnectionSLASiteLastResortLinkInput          `json:"lastResortLink,omitempty"`
+	ReconnectToPreferredPop *NetworkConfigConnectionSLASiteReconnectToPreferredPopInput `json:"reconnectToPreferredPop,omitempty"`
+	Site                    *SiteRefInput                                               `json:"site"`
+}
+
+// Partial account settings. Omitted fields remain unchanged; null is rejected unless stated otherwise. An empty input makes no changes.
+type NetworkConfigConnectionSLAUpdateSettingsInput struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSLAActiveActiveThresholdsInput  `json:"activeActiveThresholds,omitempty"`
+	ActivePassiveThresholds *NetworkConfigConnectionSLAActivePassiveThresholdsInput `json:"activePassiveThresholds,omitempty"`
+	Keepalive               *NetworkConfigConnectionSLAKeepaliveInput               `json:"keepalive,omitempty"`
+	LastResortLink          *NetworkConfigConnectionSLALastResortLinkInput          `json:"lastResortLink,omitempty"`
+	ReconnectToPreferredPop *NetworkConfigConnectionSLAReconnectToPreferredPopInput `json:"reconnectToPreferredPop,omitempty"`
+}
+
+// Result of updating the account-level Connection SLA settings.
+type NetworkConfigConnectionSLAUpdateSettingsPayload struct {
+	Settings *NetworkConfigConnectionSLASettings `json:"settings"`
+}
+
+// Input for updating site Connection SLA overrides. Requires at least one site; each site can appear only once.
+type NetworkConfigConnectionSLAUpdateSiteSettingsInput struct {
+	SiteSettings []*NetworkConfigConnectionSLASiteSettingsUpdateInput `json:"siteSettings"`
+}
+
+// Result of updating site Connection SLA overrides.
+type NetworkConfigConnectionSLAUpdateSiteSettingsPayload struct {
+	SiteSettings []*NetworkConfigConnectionSLASiteSettings `json:"siteSettings"`
+}
+
 // Input for creating DHCP options.
 type NetworkConfigDhcpCreateOptionInput struct {
 	Option []*NetworkConfigDhcpOptionCreateInput `json:"option"`
@@ -10534,18 +10798,20 @@ type NetworkConfigDNSUpdateSuffixSetPayload struct {
 
 // Network-configuration write operations.
 type NetworkConfigMutations struct {
-	Dhcp        *NetworkConfigDhcpMutations        `json:"dhcp"`
-	DNS         *NetworkConfigDNSMutations         `json:"dns"`
-	Snmp        *NetworkConfigSnmpMutations        `json:"snmp"`
-	SocketWebUI *NetworkConfigSocketWebUIMutations `json:"socketWebUi"`
+	ConnectionSLA *NetworkConfigConnectionSLAMutations `json:"connectionSla"`
+	Dhcp          *NetworkConfigDhcpMutations          `json:"dhcp"`
+	DNS           *NetworkConfigDNSMutations           `json:"dns"`
+	Snmp          *NetworkConfigSnmpMutations          `json:"snmp"`
+	SocketWebUI   *NetworkConfigSocketWebUIMutations   `json:"socketWebUi"`
 }
 
 // Network-configuration read operations.
 type NetworkConfigQueries struct {
-	Dhcp        *NetworkConfigDhcpQueries        `json:"dhcp"`
-	DNS         *NetworkConfigDNSQueries         `json:"dns"`
-	Snmp        *NetworkConfigSnmpQueries        `json:"snmp"`
-	SocketWebUI *NetworkConfigSocketWebUIQueries `json:"socketWebUi"`
+	ConnectionSLA *NetworkConfigConnectionSLAQueries `json:"connectionSla"`
+	Dhcp          *NetworkConfigDhcpQueries          `json:"dhcp"`
+	DNS           *NetworkConfigDNSQueries           `json:"dns"`
+	Snmp          *NetworkConfigSnmpQueries          `json:"snmp"`
+	SocketWebUI   *NetworkConfigSocketWebUIQueries   `json:"socketWebUi"`
 }
 
 // Input for creating one SNMP profile.
@@ -12039,6 +12305,7 @@ type PopLocationRefFilterInput struct {
 	Nin []*PopLocationRefInput `json:"nin,omitempty"`
 }
 
+// Identifies a PoP location by ID or name.
 type PopLocationRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
@@ -15086,6 +15353,7 @@ type SiteQueries struct {
 	SiteBgpStatus                           *SiteBgpStatus                           `json:"siteBgpStatus,omitempty"`
 	SiteGeneralDetails                      *SiteGeneralDetailsPayload               `json:"siteGeneralDetails,omitempty"`
 	SiteSocketConfiguration                 *SiteSocketConfiguration                 `json:"siteSocketConfiguration,omitempty"`
+	SocketAddOnCardList                     *SiteSocketAddOnCardListPayload          `json:"socketAddOnCardList,omitempty"`
 	SocketInterface                         *SiteSocketInterface                     `json:"socketInterface,omitempty"`
 	SocketInterfaceList                     *SocketInterfaceListPayload              `json:"socketInterfaceList,omitempty"`
 	StaticHost                              *StaticHostPayload                       `json:"staticHost,omitempty"`
@@ -15137,6 +15405,17 @@ type SiteSnapshot struct {
 	OperationalStatus  *scalars.OperationalStatus `json:"operationalStatus,omitempty"`
 	PopName            *string                    `json:"popName,omitempty"`
 	ProtoID            *string                    `json:"protoId,omitempty"`
+}
+
+// Input for listing the socket add-on cards configured on a site.
+type SiteSocketAddOnCardListInput struct {
+	Site *SiteRefInput `json:"site"`
+}
+
+// The configured socket add-on cards and their total count.
+type SiteSocketAddOnCardListPayload struct {
+	Items  []*SocketAddOnCard `json:"items"`
+	Paging *PageInfo          `json:"paging"`
 }
 
 type SiteSocketConfiguration struct {
@@ -16420,6 +16699,7 @@ type SocketLanFirewallRemoveRuleInput struct {
 	ID string `json:"id"`
 }
 
+// Represents the socket LAN firewall.
 type SocketLanFirewallRule struct {
 	Action      SocketLanFirewallAction       `json:"action"`
 	Application *SocketLanFirewallApplication `json:"application"`
@@ -16790,6 +17070,11 @@ func (this SocketLanRemoveSubPolicyMutationPayload) GetStatus() PolicyMutationSt
 	return this.Status
 }
 
+// A model for defining socket LAN policies.
+// The policy is defined by a network rule to govern transport (LAN/WAN). and Firewall dictates Action (Allow/Block).
+// If traffic matches LAN transport, it will be evaluated by the relevant LAN Firewall rules.
+// Otherwise, it will be routed to the PoP, to be evaluated by WAN traffic. This policy only matches LAN traffic
+// (when both source and destination belongs to the same site)
 type SocketLanRule struct {
 	Description string                          `json:"description"`
 	Destination *SocketLanDestination           `json:"destination"`
@@ -16985,6 +17270,11 @@ type SocketModelFilterInput struct {
 	Nin []SocketModel `json:"nin,omitempty"`
 }
 
+// Account socket management operations.
+type SocketMutations struct {
+	SetSocketUpgradePause *SocketSetSocketUpgradePausePayload `json:"setSocketUpgradePause,omitempty"`
+}
+
 type SocketPortMetrics struct {
 	From       *string                    `json:"from,omitempty"`
 	ID         *string                    `json:"id,omitempty"`
@@ -17066,6 +17356,23 @@ type SocketRefFilterInput struct {
 type SocketRefInput struct {
 	By    ObjectRefBy `json:"by"`
 	Input string      `json:"input"`
+}
+
+// Socket selection and desired automatic upgrade state.
+type SocketSetSocketUpgradePauseInput struct {
+	Paused           bool     `json:"paused"`
+	SocketIdentifier []string `json:"socketIdentifier"`
+}
+
+// Automatic upgrade settings after the update.
+type SocketSetSocketUpgradePausePayload struct {
+	Socket []*SocketUpgradePauseState `json:"socket"`
+}
+
+// Automatic upgrade setting for one socket.
+type SocketUpgradePauseState struct {
+	ID     string `json:"id"`
+	Paused bool   `json:"paused"`
 }
 
 // Detailed information about an available socket version.
@@ -17665,6 +17972,7 @@ type SystemGroupRefInput struct {
 	Input string      `json:"input"`
 }
 
+// Filter conditions for VLAN tagging methods.
 type TaggingMethodFilterInput struct {
 	Eq  *TaggingMethod  `json:"eq,omitempty"`
 	In  []TaggingMethod `json:"in,omitempty"`
@@ -19346,13 +19654,15 @@ type UpdateZtnaAppConnectorBwLicensePayload struct {
 }
 
 type UpdateZtnaAppConnectorInput struct {
-	Description          *string                                    `json:"description,omitempty"`
-	GroupName            *string                                    `json:"groupName,omitempty"`
-	ID                   string                                     `json:"id"`
-	LanInterface         *ZtnaAppConnectorLanInterfaceInput         `json:"lanInterface,omitempty"`
-	Location             *ZtnaAppConnectorLocationInput             `json:"location,omitempty"`
-	Name                 *string                                    `json:"name,omitempty"`
-	PreferredPopLocation *ZtnaAppConnectorPreferredPopLocationInput `json:"preferredPopLocation,omitempty"`
+	Description                *string                                    `json:"description,omitempty"`
+	DownstreamMaxBandwidthMbps *string                                    `json:"downstreamMaxBandwidthMbps,omitempty"`
+	GroupName                  *string                                    `json:"groupName,omitempty"`
+	ID                         string                                     `json:"id"`
+	LanInterface               *ZtnaAppConnectorLanInterfaceInput         `json:"lanInterface,omitempty"`
+	Location                   *ZtnaAppConnectorLocationInput             `json:"location,omitempty"`
+	Name                       *string                                    `json:"name,omitempty"`
+	PreferredPopLocation       *ZtnaAppConnectorPreferredPopLocationInput `json:"preferredPopLocation,omitempty"`
+	UpstreamMaxBandwidthMbps   *string                                    `json:"upstreamMaxBandwidthMbps,omitempty"`
 }
 
 type UpdateZtnaAppConnectorPayload struct {
@@ -19721,16 +20031,19 @@ type VlanRange struct {
 
 // Configuration for Wan Firewall action
 type WanFirewallActionConfig struct {
+	RbiProfile       []*RbiProfileRef               `json:"rbiProfile"`
 	UserNotification []*UserNotificationTemplateRef `json:"userNotification"`
 }
 
 // Configuration for Wan Firewall action
 type WanFirewallActionConfigInput struct {
+	RbiProfile       []*RbiProfileRefInput               `json:"rbiProfile"`
 	UserNotification []*UserNotificationTemplateRefInput `json:"userNotification"`
 }
 
 // Configuration for Wan Firewall action
 type WanFirewallActionConfigUpdateInput struct {
+	RbiProfile       []*RbiProfileRefInput               `json:"rbiProfile,omitempty"`
 	UserNotification []*UserNotificationTemplateRefInput `json:"userNotification,omitempty"`
 }
 
@@ -21244,30 +21557,34 @@ type ZtnaAlwaysOnUpdateRuleInput struct {
 }
 
 type ZtnaAppConnector struct {
-	CreatedAt                 *string                                      `json:"createdAt,omitempty"`
-	Description               *string                                      `json:"description,omitempty"`
-	GroupName                 string                                       `json:"groupName"`
-	ID                        string                                       `json:"id"`
-	IsRegistered              bool                                         `json:"isRegistered"`
-	LanInterface              *ZtnaAppConnectorLanInterface                `json:"lanInterface"`
-	Location                  *ZtnaAppConnectorLocation                    `json:"location"`
-	Name                      string                                       `json:"name"`
-	PooledBandwidthAllocation []*ZtnaAppConnectorPooledBandwidthAllocation `json:"pooledBandwidthAllocation"`
-	PreferredPopLocation      *ZtnaAppConnectorPreferredPopLocation        `json:"preferredPopLocation,omitempty"`
-	PrivateAppCount           int64                                        `json:"privateAppCount"`
-	PrivateAppRef             []*PrivateApplicationRef                     `json:"privateAppRef"`
-	SerialNumber              *string                                      `json:"serialNumber,omitempty"`
-	SocketID                  *string                                      `json:"socketId,omitempty"`
-	SocketInfo                *ZtnaAppConnectorSocketInfo                  `json:"socketInfo,omitempty"`
-	SocketModel               *SocketModel                                 `json:"socketModel,omitempty"`
-	Type                      ZtnaAppConnectorType                         `json:"type"`
+	CreatedAt                  *string                                      `json:"createdAt,omitempty"`
+	Description                *string                                      `json:"description,omitempty"`
+	DownstreamMaxBandwidthMbps *string                                      `json:"downstreamMaxBandwidthMbps,omitempty"`
+	GroupName                  string                                       `json:"groupName"`
+	ID                         string                                       `json:"id"`
+	IsRegistered               bool                                         `json:"isRegistered"`
+	LanInterface               *ZtnaAppConnectorLanInterface                `json:"lanInterface"`
+	Location                   *ZtnaAppConnectorLocation                    `json:"location"`
+	ManagementIP               string                                       `json:"managementIp"`
+	Name                       string                                       `json:"name"`
+	PooledBandwidthAllocation  []*ZtnaAppConnectorPooledBandwidthAllocation `json:"pooledBandwidthAllocation"`
+	PreferredPopLocation       *ZtnaAppConnectorPreferredPopLocation        `json:"preferredPopLocation,omitempty"`
+	PrivateAppCount            int64                                        `json:"privateAppCount"`
+	PrivateAppRef              []*PrivateApplicationRef                     `json:"privateAppRef"`
+	SerialNumber               *string                                      `json:"serialNumber,omitempty"`
+	SocketID                   *string                                      `json:"socketId,omitempty"`
+	SocketInfo                 *ZtnaAppConnectorSocketInfo                  `json:"socketInfo,omitempty"`
+	SocketModel                *SocketModel                                 `json:"socketModel,omitempty"`
+	Type                       ZtnaAppConnectorType                         `json:"type"`
+	UpstreamMaxBandwidthMbps   *string                                      `json:"upstreamMaxBandwidthMbps,omitempty"`
 }
 
 type ZtnaAppConnectorConnectivityInfo struct {
-	FirstConnected *string                            `json:"firstConnected,omitempty"`
-	LastConnected  *string                            `json:"lastConnected,omitempty"`
-	PopLocation    *PopLocationRef                    `json:"popLocation,omitempty"`
-	Status         ZtnaAppConnectorConnectivityStatus `json:"status"`
+	FirstConnected   *string                            `json:"firstConnected,omitempty"`
+	LastConnected    *string                            `json:"lastConnected,omitempty"`
+	LastStatusChange *string                            `json:"lastStatusChange,omitempty"`
+	PopLocation      *PopLocationRef                    `json:"popLocation,omitempty"`
+	Status           ZtnaAppConnectorConnectivityStatus `json:"status"`
 }
 
 type ZtnaAppConnectorConnectivityStatusFilterInput struct {
@@ -21350,10 +21667,11 @@ type ZtnaAppConnectorGroupSnapshotPayload struct {
 }
 
 type ZtnaAppConnectorInfo struct {
-	CreatedAt *string                           `json:"createdAt,omitempty"`
-	GroupName string                            `json:"groupName"`
-	Location  *ZtnaAppConnectorLocationSnapshot `json:"location"`
-	Type      ZtnaAppConnectorType              `json:"type"`
+	CreatedAt    *string                           `json:"createdAt,omitempty"`
+	GroupName    string                            `json:"groupName"`
+	Location     *ZtnaAppConnectorLocationSnapshot `json:"location"`
+	ManagementIP *string                           `json:"managementIp,omitempty"`
+	Type         ZtnaAppConnectorType              `json:"type"`
 }
 
 type ZtnaAppConnectorInterfaceConnectivityInfo struct {
@@ -21623,11 +21941,12 @@ type ZtnaAppConnectorSnapshotVersionSummaryItem struct {
 
 // Socket runtime/version info for an assigned App Connector. Null when no socket is assigned.
 type ZtnaAppConnectorSocketInfo struct {
-	RollbackEligibleUntil *string `json:"rollbackEligibleUntil,omitempty"`
-	RollbackTargetVersion *string `json:"rollbackTargetVersion,omitempty"`
-	UpgradesPaused        bool    `json:"upgradesPaused"`
-	Version               *string `json:"version,omitempty"`
-	VersionUpdateTime     *string `json:"versionUpdateTime,omitempty"`
+	RollbackEligibleUntil *string                  `json:"rollbackEligibleUntil,omitempty"`
+	RollbackTargetVersion *string                  `json:"rollbackTargetVersion,omitempty"`
+	Upgrade               *ZtnaAppConnectorUpgrade `json:"upgrade,omitempty"`
+	UpgradesPaused        bool                     `json:"upgradesPaused"`
+	Version               *string                  `json:"version,omitempty"`
+	VersionUpdateTime     *string                  `json:"versionUpdateTime,omitempty"`
 }
 
 // Filter input for ZTNA App Connector type
@@ -21636,6 +21955,12 @@ type ZtnaAppConnectorTypeFilterInput struct {
 	In  []ZtnaAppConnectorType `json:"in,omitempty"`
 	Neq *ZtnaAppConnectorType  `json:"neq,omitempty"`
 	Nin []ZtnaAppConnectorType `json:"nin,omitempty"`
+}
+
+// Current or most recent version operation reported by CC2.
+type ZtnaAppConnectorUpgrade struct {
+	Status        SocketUpgradeStatus `json:"status"`
+	TargetVersion *string             `json:"targetVersion,omitempty"`
 }
 
 type ZtnaAppConnectorUpgradeInfo struct {
@@ -24315,6 +24640,9 @@ const (
 	AuditFieldNameAccount AuditFieldName = "account"
 	//  The id of the account on which the record was created
 	AuditFieldNameAccountID AuditFieldName = "account_id"
+	// Who performed the change: `ADMIN` (in their own session), `API_KEY`, or `SCHEDULED_JOB` (a scheduled task
+	// acting on behalf of the admin in `admin`). Empty for system changes.
+	AuditFieldNameActorType AuditFieldName = "actor_type"
 	//  The admin whose action generated the record
 	AuditFieldNameAdmin AuditFieldName = "admin"
 	//  The ID of the admin whose action generated the record
@@ -24334,11 +24662,16 @@ const (
 	AuditFieldNameModelType AuditFieldName = "model_type"
 	//  Less granular than model_name, a general marker of the modified area: administration, configuration, security
 	AuditFieldNameModule AuditFieldName = "module"
+	//  The ID of the scheduled task that performed the change, when `actor_type` is `SCHEDULED_JOB`
+	AuditFieldNameScheduledJobID AuditFieldName = "scheduled_job_id"
+	//  The name of the scheduled task that performed the change, when `actor_type` is `SCHEDULED_JOB`
+	AuditFieldNameScheduledJobName AuditFieldName = "scheduled_job_name"
 )
 
 var AllAuditFieldName = []AuditFieldName{
 	AuditFieldNameAccount,
 	AuditFieldNameAccountID,
+	AuditFieldNameActorType,
 	AuditFieldNameAdmin,
 	AuditFieldNameAdminID,
 	AuditFieldNameAPIKey,
@@ -24349,11 +24682,13 @@ var AllAuditFieldName = []AuditFieldName{
 	AuditFieldNameModelName,
 	AuditFieldNameModelType,
 	AuditFieldNameModule,
+	AuditFieldNameScheduledJobID,
+	AuditFieldNameScheduledJobName,
 }
 
 func (e AuditFieldName) IsValid() bool {
 	switch e {
-	case AuditFieldNameAccount, AuditFieldNameAccountID, AuditFieldNameAdmin, AuditFieldNameAdminID, AuditFieldNameAPIKey, AuditFieldNameAuditCreationType, AuditFieldNameChangeType, AuditFieldNameCreationDate, AuditFieldNameInsertionDate, AuditFieldNameModelName, AuditFieldNameModelType, AuditFieldNameModule:
+	case AuditFieldNameAccount, AuditFieldNameAccountID, AuditFieldNameActorType, AuditFieldNameAdmin, AuditFieldNameAdminID, AuditFieldNameAPIKey, AuditFieldNameAuditCreationType, AuditFieldNameChangeType, AuditFieldNameCreationDate, AuditFieldNameInsertionDate, AuditFieldNameModelName, AuditFieldNameModelType, AuditFieldNameModule, AuditFieldNameScheduledJobID, AuditFieldNameScheduledJobName:
 		return true
 	}
 	return false
@@ -31615,6 +31950,61 @@ func (e MutationStatus) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Connection SLA threshold mode. Values matching the current Smart defaults are returned as SMART.
+type NetworkConfigConnectionSLAMode string
+
+const (
+	//  Custom SLA thresholds.
+	NetworkConfigConnectionSLAModeCustom NetworkConfigConnectionSLAMode = "CUSTOM"
+	//  Cato Smart SLA thresholds.
+	NetworkConfigConnectionSLAModeSmart NetworkConfigConnectionSLAMode = "SMART"
+)
+
+var AllNetworkConfigConnectionSLAMode = []NetworkConfigConnectionSLAMode{
+	NetworkConfigConnectionSLAModeCustom,
+	NetworkConfigConnectionSLAModeSmart,
+}
+
+func (e NetworkConfigConnectionSLAMode) IsValid() bool {
+	switch e {
+	case NetworkConfigConnectionSLAModeCustom, NetworkConfigConnectionSLAModeSmart:
+		return true
+	}
+	return false
+}
+
+func (e NetworkConfigConnectionSLAMode) String() string {
+	return string(e)
+}
+
+func (e *NetworkConfigConnectionSLAMode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = NetworkConfigConnectionSLAMode(str)
+	return nil
+}
+
+func (e NetworkConfigConnectionSLAMode) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *NetworkConfigConnectionSLAMode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e NetworkConfigConnectionSLAMode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
 // The type of a DHCP option value.
 type NetworkConfigDhcpOptionType string
 
@@ -34370,6 +34760,7 @@ func (e ProtoType) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Level of access granted to an entity.
 type RBACAction string
 
 const (
@@ -38576,6 +38967,7 @@ func (e SubnetType) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// VLAN tagging method of a cloud interconnect.
 type TaggingMethod string
 
 const (

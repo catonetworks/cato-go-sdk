@@ -2,6 +2,10 @@ mutation hardwareUpdateSettings ($accountId: ID!, $hardwareShippingSettingsUpdat
 	hardware(accountId: $accountId) {
 		updateSettings(input: $hardwareShippingSettingsUpdateSettingsInput) {
 			settings {
+				allowedCountry
+				parentAllowedCountry
+				effectiveAllowedCountry
+				countryRestrictionIncludeSelf
 				parentRestrictedIncoterm
 				restrictedIncoterm
 				incotermRestrictionIncludeSelf

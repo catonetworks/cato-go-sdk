@@ -408,6 +408,10 @@ mutation policyWanFirewallMoveRule ($policyMoveRuleInput: PolicyMoveRuleInput!, 
 								id
 								name
 							}
+							rbiProfile {
+								id
+								name
+							}
 						}
 						connectionsOriginList
 					}

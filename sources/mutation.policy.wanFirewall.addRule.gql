@@ -408,6 +408,10 @@ mutation policyWanFirewallAddRule ($wanFirewallAddRuleInput: WanFirewallAddRuleI
 								id
 								name
 							}
+							rbiProfile {
+								id
+								name
+							}
 						}
 						connectionsOriginList
 					}

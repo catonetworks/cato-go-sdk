@@ -5,6 +5,7 @@ query connectivitySnapshotsZtnaAppConnectorSnapshot ($accountId: ID!, $ztnaAppCo
 				id
 				name
 				info {
+					managementIp
 					createdAt
 					groupName
 					type
@@ -18,6 +19,7 @@ query connectivitySnapshotsZtnaAppConnectorSnapshot ($accountId: ID!, $ztnaAppCo
 					status
 					firstConnected
 					lastConnected
+					lastStatusChange
 					popLocation {
 						id
 						name

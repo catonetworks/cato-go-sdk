@@ -8,6 +8,7 @@ query ztnaAppConnectorZtnaAppConnectorListFiltered ($accountId: ID!, $ztnaAppCon
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -43,12 +44,18 @@ query ztnaAppConnectorZtnaAppConnectorListFiltered ($accountId: ID!, $ztnaAppCon
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 			pageInfo {
 				total

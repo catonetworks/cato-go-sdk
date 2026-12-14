@@ -1,0 +1,45 @@
+--- a/cato_api.graphqls
++++ b/cato_api.graphqls
+@@ -2131,18 +2131,30 @@
+ }
+ 
+ """ The AI setting for requests in CMA. User permissions still apply. """
++type CopilotAccountAgentScope {
++  enabled: Boolean!
++}
++
++""" The AI setting for requests in CMA. User permissions still apply. """
+ type CopilotAiAgentModePayload {
+   enabled: Boolean!
+ }
+ 
+ """ AI mutations. """
+ type CopilotMutations {
++  updateAccountAgentScope(input: CopilotUpdateAccountAgentScopeInput!): CopilotUpdateAccountAgentScopePayload @beta
+   updateAiAgentMode(input: CopilotUpdateAiAgentModeInput!): CopilotUpdateAiAgentModePayload @beta
+ }
+ 
+ """ AI queries. """
+ type CopilotQueries {
+   aiAgentMode: CopilotAiAgentModePayload @beta
++  getAccountAgentScope: CopilotAccountAgentScope @beta
++}
++
++""" The AI setting after the update. """
++type CopilotUpdateAccountAgentScopePayload {
++  enabled: Boolean!
+ }
+ 
+ """ The AI setting after the update. """
+@@ -11664,6 +11676,11 @@
+ input ContainerSearchInput {
+   refs: [ContainerRefInput!]! = []
+   types: [ContainerType!]! = []
++}
++
++""" The AI setting to apply. """
++input CopilotUpdateAccountAgentScopeInput {
++  enabled: Boolean!
+ }
+ 
+ """ The AI setting to apply. """

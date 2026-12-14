@@ -70,6 +70,8 @@ type CatoClient interface {
 	LicensingStartServiceTrial(ctx context.Context, accountID string, licensingStartServiceTrialInput cato_models.LicensingStartServiceTrialInput, interceptors ...clientv2.RequestInterceptor) (*LicensingStartServiceTrial, error)
 	LicensingUpdateCommercialLicense(ctx context.Context, accountID string, updateCommercialLicenseInput cato_models.UpdateCommercialLicenseInput, interceptors ...clientv2.RequestInterceptor) (*LicensingUpdateCommercialLicense, error)
 	LicensingUpdateLicenseForManagedAccount(ctx context.Context, accountID string, updateLicenseForManagedAccountInput cato_models.UpdateLicenseForManagedAccountInput, interceptors ...clientv2.RequestInterceptor) (*LicensingUpdateLicenseForManagedAccount, error)
+	NetworkConfigConnectionSLAUpdateSettings(ctx context.Context, accountID string, networkConfigConnectionSLAUpdateSettingsInput cato_models.NetworkConfigConnectionSLAUpdateSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLAUpdateSettings, error)
+	NetworkConfigConnectionSLAUpdateSiteSettings(ctx context.Context, accountID string, networkConfigConnectionSLAUpdateSiteSettingsInput cato_models.NetworkConfigConnectionSLAUpdateSiteSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLAUpdateSiteSettings, error)
 	NetworkConfigDhcpCreateOption(ctx context.Context, accountID string, networkConfigDhcpCreateOptionInput cato_models.NetworkConfigDhcpCreateOptionInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpCreateOption, error)
 	NetworkConfigDhcpCreateRelayGroup(ctx context.Context, accountID string, networkConfigDhcpCreateRelayGroupInput cato_models.NetworkConfigDhcpCreateRelayGroupInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpCreateRelayGroup, error)
 	NetworkConfigDhcpDeleteOption(ctx context.Context, accountID string, networkConfigDhcpDeleteOptionInput cato_models.NetworkConfigDhcpDeleteOptionInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpDeleteOption, error)
@@ -527,6 +529,7 @@ type CatoClient interface {
 	SitesUpdateStaticHostBulk(ctx context.Context, accountID string, updateStaticHostBulkInput cato_models.UpdateStaticHostBulkInput, interceptors ...clientv2.RequestInterceptor) (*SitesUpdateStaticHostBulk, error)
 	SitesUpdateWifiRadioProfile(ctx context.Context, accountID string, updateWifiRadioProfileInput cato_models.UpdateWifiRadioProfileInput, interceptors ...clientv2.RequestInterceptor) (*SitesUpdateWifiRadioProfile, error)
 	SitesUpdateWifiSsid(ctx context.Context, accountID string, updateWifiSsidInput cato_models.UpdateWifiSsidInput, interceptors ...clientv2.RequestInterceptor) (*SitesUpdateWifiSsid, error)
+	SocketSetSocketUpgradePause(ctx context.Context, accountID string, socketSetSocketUpgradePauseInput cato_models.SocketSetSocketUpgradePauseInput, interceptors ...clientv2.RequestInterceptor) (*SocketSetSocketUpgradePause, error)
 	UserCreateUser(ctx context.Context, accountID string, createUserInput cato_models.CreateUserInput, interceptors ...clientv2.RequestInterceptor) (*UserCreateUser, error)
 	UserDeleteUser(ctx context.Context, accountID string, deleteUserInput cato_models.DeleteUserInput, interceptors ...clientv2.RequestInterceptor) (*UserDeleteUser, error)
 	UserDisableUser(ctx context.Context, accountID string, disableUserInput cato_models.DisableUserInput, interceptors ...clientv2.RequestInterceptor) (*UserDisableUser, error)
@@ -628,6 +631,8 @@ type CatoClient interface {
 	HardwareManagementFiltered(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*HardwareManagementFiltered, error)
 	HardwareManagement(ctx context.Context, input *cato_models.SocketInventoryInput, accountID string, socketInventoryDistributionInput *cato_models.SocketInventoryDistributionInput, interceptors ...clientv2.RequestInterceptor) (*HardwareManagement, error)
 	Licensing(ctx context.Context, accountID string, interceptors ...clientv2.RequestInterceptor) (*Licensing, error)
+	NetworkConfigConnectionSLASiteSettings(ctx context.Context, accountID string, networkConfigConnectionSLASiteSettingsInput cato_models.NetworkConfigConnectionSLASiteSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLASiteSettings, error)
+	NetworkConfigConnectionSLASiteSettingsList(ctx context.Context, accountID string, networkConfigConnectionSLASiteSettingsListInput cato_models.NetworkConfigConnectionSLASiteSettingsListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLASiteSettingsList, error)
 	NetworkConfigDhcpOption(ctx context.Context, accountID string, networkConfigDhcpOptionRefInput cato_models.NetworkConfigDhcpOptionRefInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpOption, error)
 	NetworkConfigDhcpOptionList(ctx context.Context, accountID string, networkConfigDhcpOptionListInput cato_models.NetworkConfigDhcpOptionListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpOptionList, error)
 	NetworkConfigDhcpRelayGroup(ctx context.Context, accountID string, networkConfigDhcpRelayGroupRefInput cato_models.NetworkConfigDhcpRelayGroupRefInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigDhcpRelayGroup, error)
@@ -683,8 +688,10 @@ type CatoClient interface {
 	PolicySdpStaticIPAllocationRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicySdpStaticIPAllocationRevisions, error)
 	PolicySiteWebProxyPolicy(ctx context.Context, accountID string, siteWebProxyPolicyInput *cato_models.SiteWebProxyPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicySiteWebProxyPolicy, error)
 	PolicySocketBypassPolicy(ctx context.Context, accountID string, socketBypassPolicyInput *cato_models.SocketBypassPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketBypassPolicy, error)
+	PolicySocketBypassRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketBypassRevisions, error)
 	PolicySocketLanPolicy(ctx context.Context, accountID string, socketLanPolicyInput *cato_models.SocketLanPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketLanPolicy, error)
 	PolicySocketLanPolicyList(ctx context.Context, accountID string, socketLanPolicyListInput cato_models.SocketLanPolicyListInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketLanPolicyList, error)
+	PolicySocketLanRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketLanRevisions, error)
 	PolicySplitTunnelPolicy(ctx context.Context, accountID string, splitTunnelPolicyInput *cato_models.SplitTunnelPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicySplitTunnelPolicy, error)
 	PolicySplitTunnelRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicySplitTunnelRevisions, error)
 	PolicyTerminalServerPolicy(ctx context.Context, accountID string, terminalServerPolicyInput *cato_models.TerminalServerPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicyTerminalServerPolicy, error)
@@ -695,6 +702,7 @@ type CatoClient interface {
 	PolicyWanFirewallPolicyList(ctx context.Context, accountID string, wanFirewallPolicyListInput cato_models.WanFirewallPolicyListInput, interceptors ...clientv2.RequestInterceptor) (*PolicyWanFirewallPolicyList, error)
 	PolicyWanFirewallRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicyWanFirewallRevisions, error)
 	WanNetworkPolicy(ctx context.Context, accountID string, wanNetworkPolicyInput *cato_models.WanNetworkPolicyInput, interceptors ...clientv2.RequestInterceptor) (*WanNetworkPolicy, error)
+	PolicyWanNetworkRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicyWanNetworkRevisions, error)
 	PolicyZtnaAlwaysOnPolicy(ctx context.Context, accountID string, ztnaAlwaysOnPolicyInput *cato_models.ZtnaAlwaysOnPolicyInput, interceptors ...clientv2.RequestInterceptor) (*PolicyZtnaAlwaysOnPolicy, error)
 	PolicyZtnaAlwaysOnRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicyZtnaAlwaysOnRevisions, error)
 	PopLocationsAllocatedIPList(ctx context.Context, accountID string, popLocationAllocatedIPInput *cato_models.PopLocationAllocatedIPInput, interceptors ...clientv2.RequestInterceptor) (*PopLocationsAllocatedIPList, error)
@@ -747,6 +755,7 @@ type CatoClient interface {
 	SiteGeneralDetailsFiltered(ctx context.Context, siteRefInput cato_models.SiteRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteGeneralDetailsFiltered, error)
 	SiteGeneralDetails(ctx context.Context, siteRefInput cato_models.SiteRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteGeneralDetails, error)
 	SiteSocketConfiguration(ctx context.Context, siteSocketConfigurationInput cato_models.SiteSocketConfigurationInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteSocketConfiguration, error)
+	SiteSocketAddOnCardList(ctx context.Context, accountID string, siteSocketAddOnCardListInput cato_models.SiteSocketAddOnCardListInput, interceptors ...clientv2.RequestInterceptor) (*SiteSocketAddOnCardList, error)
 	SiteSocketInterface(ctx context.Context, accountID string, siteSocketInterfaceInput cato_models.SiteSocketInterfaceInput, interceptors ...clientv2.RequestInterceptor) (*SiteSocketInterface, error)
 	SiteSocketInterfaceList(ctx context.Context, accountID string, socketInterfaceListInput cato_models.SocketInterfaceListInput, interceptors ...clientv2.RequestInterceptor) (*SiteSocketInterfaceList, error)
 	SiteStaticHost(ctx context.Context, accountID string, siteRefInput cato_models.SiteRefInput, hostID string, interceptors ...clientv2.RequestInterceptor) (*SiteStaticHost, error)
@@ -10150,7 +10159,11 @@ func (t *HardwareUpdateHwShipping_Hardware) GetUpdateHwShipping() *HardwareUpdat
 type HardwareUpdateSettings_Hardware_UpdateSettings_Settings struct {
 	AllowEditing                   cato_models.HardwareShippingEnablement "json:\"allowEditing\" graphql:\"allowEditing\""
 	AllowEditingAudience           cato_models.HardwareShippingAudience   "json:\"allowEditingAudience\" graphql:\"allowEditingAudience\""
+	AllowedCountry                 []string                               "json:\"allowedCountry\" graphql:\"allowedCountry\""
+	CountryRestrictionIncludeSelf  bool                                   "json:\"countryRestrictionIncludeSelf\" graphql:\"countryRestrictionIncludeSelf\""
+	EffectiveAllowedCountry        []string                               "json:\"effectiveAllowedCountry\" graphql:\"effectiveAllowedCountry\""
 	IncotermRestrictionIncludeSelf bool                                   "json:\"incotermRestrictionIncludeSelf\" graphql:\"incotermRestrictionIncludeSelf\""
+	ParentAllowedCountry           []string                               "json:\"parentAllowedCountry\" graphql:\"parentAllowedCountry\""
 	ParentRestrictedIncoterm       []cato_models.Incoterms                "json:\"parentRestrictedIncoterm\" graphql:\"parentRestrictedIncoterm\""
 	RestrictedIncoterm             []cato_models.Incoterms                "json:\"restrictedIncoterm\" graphql:\"restrictedIncoterm\""
 	ShippingCostVisibility         cato_models.HardwareShippingEnablement "json:\"shippingCostVisibility\" graphql:\"shippingCostVisibility\""
@@ -10169,11 +10182,35 @@ func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetAllowEditin
 	}
 	return &t.AllowEditingAudience
 }
+func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetAllowedCountry() []string {
+	if t == nil {
+		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
+	}
+	return t.AllowedCountry
+}
+func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetCountryRestrictionIncludeSelf() bool {
+	if t == nil {
+		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
+	}
+	return t.CountryRestrictionIncludeSelf
+}
+func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetEffectiveAllowedCountry() []string {
+	if t == nil {
+		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
+	}
+	return t.EffectiveAllowedCountry
+}
 func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetIncotermRestrictionIncludeSelf() bool {
 	if t == nil {
 		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
 	}
 	return t.IncotermRestrictionIncludeSelf
+}
+func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetParentAllowedCountry() []string {
+	if t == nil {
+		t = &HardwareUpdateSettings_Hardware_UpdateSettings_Settings{}
+	}
+	return t.ParentAllowedCountry
 }
 func (t *HardwareUpdateSettings_Hardware_UpdateSettings_Settings) GetParentRestrictedIncoterm() []cato_models.Incoterms {
 	if t == nil {
@@ -13565,6 +13602,474 @@ func (t *LicensingUpdateLicenseForManagedAccount_Licensing) GetUpdateLicenseForM
 		t = &LicensingUpdateLicenseForManagedAccount_Licensing{}
 	}
 	return t.UpdateLicenseForManagedAccount
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds struct {
+	AverageLatencyMs                *int64                                      "json:\"averageLatencyMs,omitempty\" graphql:\"averageLatencyMs\""
+	AverageLatencyTimeWindowPercent *int64                                      "json:\"averageLatencyTimeWindowPercent,omitempty\" graphql:\"averageLatencyTimeWindowPercent\""
+	EvaluationPeriodSeconds         *int64                                      "json:\"evaluationPeriodSeconds,omitempty\" graphql:\"evaluationPeriodSeconds\""
+	Mode                            *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent               *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+	PacketLossTimeWindowPercent     *int64                                      "json:\"packetLossTimeWindowPercent,omitempty\" graphql:\"packetLossTimeWindowPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds) GetAverageLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyMs
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds) GetAverageLatencyTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyTimeWindowPercent
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds) GetEvaluationPeriodSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds{}
+	}
+	return t.EvaluationPeriodSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds) GetPacketLossTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds{}
+	}
+	return t.PacketLossTimeWindowPercent
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds struct {
+	ExcludeLink              bool                                        "json:\"excludeLink\" graphql:\"excludeLink\""
+	ExclusionDurationSeconds *int64                                      "json:\"exclusionDurationSeconds,omitempty\" graphql:\"exclusionDurationSeconds\""
+	JitterMs                 *int64                                      "json:\"jitterMs,omitempty\" graphql:\"jitterMs\""
+	LatencyMs                *int64                                      "json:\"latencyMs,omitempty\" graphql:\"latencyMs\""
+	Mode                     *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent        *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds) GetExcludeLink() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds{}
+	}
+	return t.ExcludeLink
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds) GetExclusionDurationSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds{}
+	}
+	return t.ExclusionDurationSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds) GetJitterMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds{}
+	}
+	return t.JitterMs
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds) GetLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds{}
+	}
+	return t.LatencyMs
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive struct {
+	LastResortIntervalSeconds *int64 "json:\"lastResortIntervalSeconds,omitempty\" graphql:\"lastResortIntervalSeconds\""
+	PrimaryIntervalSeconds    *int64 "json:\"primaryIntervalSeconds,omitempty\" graphql:\"primaryIntervalSeconds\""
+	SecondaryIntervalSeconds  *int64 "json:\"secondaryIntervalSeconds,omitempty\" graphql:\"secondaryIntervalSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive) GetLastResortIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive{}
+	}
+	return t.LastResortIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive) GetPrimaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive{}
+	}
+	return t.PrimaryIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive) GetSecondaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive{}
+	}
+	return t.SecondaryIntervalSeconds
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_LastResortLink struct {
+	ActivateAfterSeconds *int64 "json:\"activateAfterSeconds,omitempty\" graphql:\"activateAfterSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_LastResortLink) GetActivateAfterSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_LastResortLink{}
+	}
+	return t.ActivateAfterSeconds
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop struct {
+	Enabled         bool   "json:\"enabled\" graphql:\"enabled\""
+	IntervalMinutes *int64 "json:\"intervalMinutes,omitempty\" graphql:\"intervalMinutes\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop) GetEnabled() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop{}
+	}
+	return t.Enabled
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop) GetIntervalMinutes() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop{}
+	}
+	return t.IntervalMinutes
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings struct {
+	ActiveActiveThresholds  NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds  "json:\"activeActiveThresholds\" graphql:\"activeActiveThresholds\""
+	ActivePassiveThresholds NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds "json:\"activePassiveThresholds\" graphql:\"activePassiveThresholds\""
+	ID                      string                                                                                                               "json:\"id\" graphql:\"id\""
+	Keepalive               NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive               "json:\"keepalive\" graphql:\"keepalive\""
+	LastResortLink          NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_LastResortLink          "json:\"lastResortLink\" graphql:\"lastResortLink\""
+	ReconnectToPreferredPop NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop "json:\"reconnectToPreferredPop\" graphql:\"reconnectToPreferredPop\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings) GetActiveActiveThresholds() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActiveActiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings{}
+	}
+	return &t.ActiveActiveThresholds
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings) GetActivePassiveThresholds() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ActivePassiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings{}
+	}
+	return &t.ActivePassiveThresholds
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings) GetID() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings{}
+	}
+	return t.ID
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings) GetKeepalive() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_Keepalive {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings{}
+	}
+	return &t.Keepalive
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings) GetLastResortLink() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_LastResortLink {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings{}
+	}
+	return &t.LastResortLink
+}
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings) GetReconnectToPreferredPop() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings_ReconnectToPreferredPop {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings{}
+	}
+	return &t.ReconnectToPreferredPop
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings struct {
+	Settings NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings "json:\"settings\" graphql:\"settings\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings) GetSettings() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings_Settings {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings{}
+	}
+	return &t.Settings
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA struct {
+	UpdateSettings *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings "json:\"updateSettings,omitempty\" graphql:\"updateSettings\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA) GetUpdateSettings() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA_UpdateSettings {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA{}
+	}
+	return t.UpdateSettings
+}
+
+type NetworkConfigConnectionSlaUpdateSettings_NetworkConfig struct {
+	ConnectionSLA NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA "json:\"connectionSla\" graphql:\"connectionSla\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig) GetConnectionSLA() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig_ConnectionSLA {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSettings_NetworkConfig{}
+	}
+	return &t.ConnectionSLA
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site) GetID() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site{}
+	}
+	return t.ID
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site) GetName() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site{}
+	}
+	return t.Name
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds struct {
+	AverageLatencyMs                *int64                                      "json:\"averageLatencyMs,omitempty\" graphql:\"averageLatencyMs\""
+	AverageLatencyTimeWindowPercent *int64                                      "json:\"averageLatencyTimeWindowPercent,omitempty\" graphql:\"averageLatencyTimeWindowPercent\""
+	EvaluationPeriodSeconds         *int64                                      "json:\"evaluationPeriodSeconds,omitempty\" graphql:\"evaluationPeriodSeconds\""
+	Mode                            *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent               *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+	PacketLossTimeWindowPercent     *int64                                      "json:\"packetLossTimeWindowPercent,omitempty\" graphql:\"packetLossTimeWindowPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds) GetAverageLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyMs
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds) GetAverageLatencyTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyTimeWindowPercent
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds) GetEvaluationPeriodSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.EvaluationPeriodSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds) GetPacketLossTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.PacketLossTimeWindowPercent
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds struct {
+	ExcludeLink              bool                                        "json:\"excludeLink\" graphql:\"excludeLink\""
+	ExclusionDurationSeconds *int64                                      "json:\"exclusionDurationSeconds,omitempty\" graphql:\"exclusionDurationSeconds\""
+	JitterMs                 *int64                                      "json:\"jitterMs,omitempty\" graphql:\"jitterMs\""
+	LatencyMs                *int64                                      "json:\"latencyMs,omitempty\" graphql:\"latencyMs\""
+	Mode                     *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent        *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds) GetExcludeLink() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.ExcludeLink
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds) GetExclusionDurationSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.ExclusionDurationSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds) GetJitterMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.JitterMs
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds) GetLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.LatencyMs
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive struct {
+	LastResortIntervalSeconds *int64 "json:\"lastResortIntervalSeconds,omitempty\" graphql:\"lastResortIntervalSeconds\""
+	PrimaryIntervalSeconds    *int64 "json:\"primaryIntervalSeconds,omitempty\" graphql:\"primaryIntervalSeconds\""
+	SecondaryIntervalSeconds  *int64 "json:\"secondaryIntervalSeconds,omitempty\" graphql:\"secondaryIntervalSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive) GetLastResortIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive{}
+	}
+	return t.LastResortIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive) GetPrimaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive{}
+	}
+	return t.PrimaryIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive) GetSecondaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive{}
+	}
+	return t.SecondaryIntervalSeconds
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_LastResortLink struct {
+	ActivateAfterSeconds *int64 "json:\"activateAfterSeconds,omitempty\" graphql:\"activateAfterSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_LastResortLink) GetActivateAfterSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_LastResortLink{}
+	}
+	return t.ActivateAfterSeconds
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop struct {
+	Enabled         bool   "json:\"enabled\" graphql:\"enabled\""
+	IntervalMinutes *int64 "json:\"intervalMinutes,omitempty\" graphql:\"intervalMinutes\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop) GetEnabled() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop{}
+	}
+	return t.Enabled
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop) GetIntervalMinutes() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop{}
+	}
+	return t.IntervalMinutes
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds  "json:\"activeActiveThresholds,omitempty\" graphql:\"activeActiveThresholds\""
+	ActivePassiveThresholds *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds "json:\"activePassiveThresholds,omitempty\" graphql:\"activePassiveThresholds\""
+	Keepalive               *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive               "json:\"keepalive,omitempty\" graphql:\"keepalive\""
+	LastResortLink          *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_LastResortLink          "json:\"lastResortLink,omitempty\" graphql:\"lastResortLink\""
+	ReconnectToPreferredPop *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop "json:\"reconnectToPreferredPop,omitempty\" graphql:\"reconnectToPreferredPop\""
+	Site                    NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site                     "json:\"site\" graphql:\"site\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings) GetActiveActiveThresholds() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActiveActiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings{}
+	}
+	return t.ActiveActiveThresholds
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings) GetActivePassiveThresholds() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ActivePassiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings{}
+	}
+	return t.ActivePassiveThresholds
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings) GetKeepalive() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Keepalive {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings{}
+	}
+	return t.Keepalive
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings) GetLastResortLink() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_LastResortLink {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings{}
+	}
+	return t.LastResortLink
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings) GetReconnectToPreferredPop() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_ReconnectToPreferredPop {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings{}
+	}
+	return t.ReconnectToPreferredPop
+}
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings) GetSite() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings_Site {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings{}
+	}
+	return &t.Site
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings struct {
+	SiteSettings []*NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings "json:\"siteSettings\" graphql:\"siteSettings\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings) GetSiteSettings() []*NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings_SiteSettings {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings{}
+	}
+	return t.SiteSettings
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA struct {
+	UpdateSiteSettings *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings "json:\"updateSiteSettings,omitempty\" graphql:\"updateSiteSettings\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA) GetUpdateSiteSettings() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA_UpdateSiteSettings {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA{}
+	}
+	return t.UpdateSiteSettings
+}
+
+type NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig struct {
+	ConnectionSLA NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA "json:\"connectionSla\" graphql:\"connectionSla\""
+}
+
+func (t *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig) GetConnectionSLA() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig_ConnectionSLA {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig{}
+	}
+	return &t.ConnectionSLA
 }
 
 type NetworkConfigDhcpCreateOption_NetworkConfig_Dhcp_CreateOption_Option struct {
@@ -206671,10 +207176,35 @@ func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionCon
 	return t.Name
 }
 
+type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallAddRule_Policy_WanFirewall_AddRule_Rule_Rule_ActionConfig{}
@@ -209705,10 +210235,35 @@ func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Ru
 	return t.Name
 }
 
+type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallAddSubPolicy_Policy_WanFirewall_AddSubPolicy_Policy_Rules_Rule_ActionConfig{}
@@ -212785,10 +213340,35 @@ func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRe
 	return t.Name
 }
 
+type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallCreatePolicyRevision_Policy_WanFirewall_CreatePolicyRevision_Policy_Rules_Rule_ActionConfig{}
@@ -215865,10 +216445,35 @@ func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicy
 	return t.Name
 }
 
+type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallDiscardPolicyRevision_Policy_WanFirewall_DiscardPolicyRevision_Policy_Rules_Rule_ActionConfig{}
@@ -218945,10 +219550,35 @@ func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionC
 	return t.Name
 }
 
+type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallMoveRule_Policy_WanFirewall_MoveRule_Rule_Rule_ActionConfig{}
@@ -221979,10 +222609,35 @@ func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicy
 	return t.Name
 }
 
+type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallPublishPolicyRevision_Policy_WanFirewall_PublishPolicyRevision_Policy_Rules_Rule_ActionConfig{}
@@ -225059,10 +225714,35 @@ func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_Act
 	return t.Name
 }
 
+type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallRemoveRule_Policy_WanFirewall_RemoveRule_Rule_Rule_ActionConfig{}
@@ -228093,10 +228773,35 @@ func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Pol
 	return t.Name
 }
 
+type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallRemoveSubPolicy_Policy_WanFirewall_RemoveSubPolicy_Policy_Rules_Rule_ActionConfig{}
@@ -231395,10 +232100,35 @@ func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Ru
 	return t.Name
 }
 
+type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallUpdatePolicy_Policy_WanFirewall_UpdatePolicy_Policy_Rules_Rule_ActionConfig{}
@@ -234475,10 +235205,35 @@ func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_Act
 	return t.Name
 }
 
+type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig struct {
+	RbiProfile       []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig) GetRbiProfile() []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig) GetUserNotification() []*PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &PolicyWanFirewallUpdateRule_Policy_WanFirewall_UpdateRule_Rule_Rule_ActionConfig{}
@@ -292312,6 +293067,46 @@ func (t *SitesUpdateWifiSsid_Sites) GetUpdateWifiSsid() *SitesUpdateWifiSsid_Sit
 	return t.UpdateWifiSsid
 }
 
+type SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket struct {
+	ID     string "json:\"id\" graphql:\"id\""
+	Paused bool   "json:\"paused\" graphql:\"paused\""
+}
+
+func (t *SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket) GetID() string {
+	if t == nil {
+		t = &SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket{}
+	}
+	return t.ID
+}
+func (t *SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket) GetPaused() bool {
+	if t == nil {
+		t = &SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket{}
+	}
+	return t.Paused
+}
+
+type SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause struct {
+	Socket []*SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket "json:\"socket\" graphql:\"socket\""
+}
+
+func (t *SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause) GetSocket() []*SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause_Socket {
+	if t == nil {
+		t = &SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause{}
+	}
+	return t.Socket
+}
+
+type SocketSetSocketUpgradePause_Socket struct {
+	SetSocketUpgradePause *SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause "json:\"setSocketUpgradePause,omitempty\" graphql:\"setSocketUpgradePause\""
+}
+
+func (t *SocketSetSocketUpgradePause_Socket) GetSetSocketUpgradePause() *SocketSetSocketUpgradePause_Socket_SetSocketUpgradePause {
+	if t == nil {
+		t = &SocketSetSocketUpgradePause_Socket{}
+	}
+	return t.SetSocketUpgradePause
+}
+
 type UserCreateUser_User_CreateUser_User_AuthInfo struct {
 	AuthMethod cato_models.UserAuthMethod "json:\"authMethod\" graphql:\"authMethod\""
 	AuthStatus cato_models.UserAuthStatus "json:\"authStatus\" graphql:\"authStatus\""
@@ -300415,12 +301210,31 @@ func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaApp
 	return t.Name
 }
 
+type ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                                               "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                                               "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                                                  "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                                               "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                                               "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -300434,6 +301248,12 @@ func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaApp
 		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -300480,22 +301300,25 @@ func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaApp
 }
 
 type ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                                        "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                                        "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                                         "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                                         "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                                           "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                                         "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                                          "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                                        "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                                        "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                                       "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                                               "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                                        "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                                        "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                                        "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                                         "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                                         "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                                           "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                                         "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                                         "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                                          "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                                        "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                                        "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                                       "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                                               "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                                        "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetCreatedAt() *string {
@@ -300509,6 +301332,12 @@ func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaApp
 		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -300533,6 +301362,12 @@ func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaApp
 		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -300593,6 +301428,12 @@ func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaApp
 		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorAddZtnaAppConnectorFiltered_ZtnaAppConnector_AddZtnaAppConnector_PooledBandwidthAllocation struct {
@@ -301298,12 +302139,31 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector
 	return t.Name
 }
 
+type ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                                                                     "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                                                                     "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                                                                        "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                                                                     "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                                                                     "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -301317,6 +302177,12 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector
 		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -301363,22 +302229,25 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector
 }
 
 type ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                                                               "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                                                               "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                                                                "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                                                              "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                                                              "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                                                             "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                                                                     "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                                                              "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                                                               "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                                                               "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                                                               "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                                                                "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                                                              "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                                                              "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                                                             "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                                                                     "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                                                              "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetCreatedAt() *string {
@@ -301392,6 +302261,12 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector
 		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -301416,6 +302291,12 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector
 		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -301476,6 +302357,12 @@ func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector
 		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorAssignSocketToZtnaAppConnectorFiltered_ZtnaAppConnector_AssignSocketToZtnaAppConnector struct {
@@ -302103,12 +302990,31 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZ
 	return t.Name
 }
 
+type ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                                                     "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                                                     "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                                                        "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                                                     "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                                                     "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -302122,6 +303028,12 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZ
 		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -302168,22 +303080,25 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZ
 }
 
 type ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                                               "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                                               "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                                                "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                                              "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                                              "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                                             "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                                                     "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                                              "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                                               "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                                               "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                                               "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                                                "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                                              "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                                              "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                                             "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                                                     "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                                              "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetCreatedAt() *string {
@@ -302197,6 +303112,12 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZ
 		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -302221,6 +303142,12 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZ
 		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -302281,6 +303208,12 @@ func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZ
 		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorRemoveZtnaAppConnectorFiltered_ZtnaAppConnector_RemoveZtnaAppConnector struct {
@@ -302882,12 +303815,31 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConne
 	return t.Name
 }
 
+type ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                                                                             "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                                                                             "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                                                                                "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                                                                             "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                                                                             "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -302901,6 +303853,12 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConne
 		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -302947,22 +303905,25 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConne
 }
 
 type ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                                                                      "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                                                                       "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                                                                       "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                                                                         "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                                                                       "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                                                                        "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                                                                      "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                                                                      "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                                                                     "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                                                                             "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                                                                      "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                                                                      "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                                                                      "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                                                                       "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                                                                       "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                                                                         "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                                                                       "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                                                                       "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                                                                        "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                                                                      "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                                                                      "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                                                                     "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                                                                             "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                                                                      "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetCreatedAt() *string {
@@ -302976,6 +303937,12 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConne
 		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -303000,6 +303967,12 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConne
 		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -303060,6 +304033,12 @@ func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConne
 		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFiltered_ZtnaAppConnector_UnassignSocketFromZtnaAppConnector struct {
@@ -303647,12 +304626,31 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZ
 	return t.Name
 }
 
+type ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                                                     "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                                                     "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                                                        "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                                                     "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                                                     "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -303666,6 +304664,12 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZ
 		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -303712,22 +304716,25 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZ
 }
 
 type ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                                               "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                                               "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                                                "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                                              "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                                              "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                                             "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                                                     "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                                              "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                                              "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                                              "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                                               "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                                               "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                                                 "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                                               "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                                               "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                                                "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                                              "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                                              "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                                             "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                                                     "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                                              "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetCreatedAt() *string {
@@ -303741,6 +304748,12 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZ
 		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -303765,6 +304778,12 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZ
 		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -303825,6 +304844,12 @@ func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZ
 		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorUpdateZtnaAppConnectorFiltered_ZtnaAppConnector_UpdateZtnaAppConnector struct {
@@ -316639,10 +317664,11 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshot
 }
 
 type ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info struct {
-	CreatedAt *string                                                                                                                               "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	GroupName string                                                                                                                                "json:\"groupName\" graphql:\"groupName\""
-	Location  ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info_Location "json:\"location\" graphql:\"location\""
-	Type      cato_models.ZtnaAppConnectorType                                                                                                      "json:\"type\" graphql:\"type\""
+	CreatedAt    *string                                                                                                                               "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	GroupName    string                                                                                                                                "json:\"groupName\" graphql:\"groupName\""
+	Location     ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info_Location "json:\"location\" graphql:\"location\""
+	ManagementIP *string                                                                                                                               "json:\"managementIp,omitempty\" graphql:\"managementIp\""
+	Type         cato_models.ZtnaAppConnectorType                                                                                                      "json:\"type\" graphql:\"type\""
 }
 
 func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info) GetCreatedAt() *string {
@@ -316662,6 +317688,12 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshot
 		t = &ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info{}
 	}
 	return &t.Location
+}
+func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info) GetManagementIP() *string {
+	if t == nil {
+		t = &ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info{}
+	}
+	return t.ManagementIP
 }
 func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Info) GetType() *cato_models.ZtnaAppConnectorType {
 	if t == nil {
@@ -316689,10 +317721,11 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshot
 }
 
 type ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity struct {
-	FirstConnected *string                                                                                                                                           "json:\"firstConnected,omitempty\" graphql:\"firstConnected\""
-	LastConnected  *string                                                                                                                                           "json:\"lastConnected,omitempty\" graphql:\"lastConnected\""
-	PopLocation    *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity_PopLocation "json:\"popLocation,omitempty\" graphql:\"popLocation\""
-	Status         cato_models.ZtnaAppConnectorConnectivityStatus                                                                                                    "json:\"status\" graphql:\"status\""
+	FirstConnected   *string                                                                                                                                           "json:\"firstConnected,omitempty\" graphql:\"firstConnected\""
+	LastConnected    *string                                                                                                                                           "json:\"lastConnected,omitempty\" graphql:\"lastConnected\""
+	LastStatusChange *string                                                                                                                                           "json:\"lastStatusChange,omitempty\" graphql:\"lastStatusChange\""
+	PopLocation      *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity_PopLocation "json:\"popLocation,omitempty\" graphql:\"popLocation\""
+	Status           cato_models.ZtnaAppConnectorConnectivityStatus                                                                                                    "json:\"status\" graphql:\"status\""
 }
 
 func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity) GetFirstConnected() *string {
@@ -316706,6 +317739,12 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshot
 		t = &ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity{}
 	}
 	return t.LastConnected
+}
+func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity) GetLastStatusChange() *string {
+	if t == nil {
+		t = &ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity{}
+	}
+	return t.LastStatusChange
 }
 func (t *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity) GetPopLocation() *ConnectivitySnapshotsZtnaAppConnectorGroupSnapshot_ConnectivitySnapshots_ZtnaAppConnectorGroupSnapshot_Items_Connectors_Connectivity_PopLocation {
 	if t == nil {
@@ -317074,10 +318113,11 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_Ztn
 }
 
 type ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info struct {
-	CreatedAt *string                                                                                                          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	GroupName string                                                                                                           "json:\"groupName\" graphql:\"groupName\""
-	Location  ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info_Location "json:\"location\" graphql:\"location\""
-	Type      cato_models.ZtnaAppConnectorType                                                                                 "json:\"type\" graphql:\"type\""
+	CreatedAt    *string                                                                                                          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	GroupName    string                                                                                                           "json:\"groupName\" graphql:\"groupName\""
+	Location     ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info_Location "json:\"location\" graphql:\"location\""
+	ManagementIP *string                                                                                                          "json:\"managementIp,omitempty\" graphql:\"managementIp\""
+	Type         cato_models.ZtnaAppConnectorType                                                                                 "json:\"type\" graphql:\"type\""
 }
 
 func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info) GetCreatedAt() *string {
@@ -317097,6 +318137,12 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_Ztn
 		t = &ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info{}
 	}
 	return &t.Location
+}
+func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info) GetManagementIP() *string {
+	if t == nil {
+		t = &ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info{}
+	}
+	return t.ManagementIP
 }
 func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Info) GetType() *cato_models.ZtnaAppConnectorType {
 	if t == nil {
@@ -317124,10 +318170,11 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_Ztn
 }
 
 type ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity struct {
-	FirstConnected *string                                                                                                                      "json:\"firstConnected,omitempty\" graphql:\"firstConnected\""
-	LastConnected  *string                                                                                                                      "json:\"lastConnected,omitempty\" graphql:\"lastConnected\""
-	PopLocation    *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity_PopLocation "json:\"popLocation,omitempty\" graphql:\"popLocation\""
-	Status         cato_models.ZtnaAppConnectorConnectivityStatus                                                                               "json:\"status\" graphql:\"status\""
+	FirstConnected   *string                                                                                                                      "json:\"firstConnected,omitempty\" graphql:\"firstConnected\""
+	LastConnected    *string                                                                                                                      "json:\"lastConnected,omitempty\" graphql:\"lastConnected\""
+	LastStatusChange *string                                                                                                                      "json:\"lastStatusChange,omitempty\" graphql:\"lastStatusChange\""
+	PopLocation      *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity_PopLocation "json:\"popLocation,omitempty\" graphql:\"popLocation\""
+	Status           cato_models.ZtnaAppConnectorConnectivityStatus                                                                               "json:\"status\" graphql:\"status\""
 }
 
 func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity) GetFirstConnected() *string {
@@ -317141,6 +318188,12 @@ func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_Ztn
 		t = &ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity{}
 	}
 	return t.LastConnected
+}
+func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity) GetLastStatusChange() *string {
+	if t == nil {
+		t = &ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity{}
+	}
+	return t.LastStatusChange
 }
 func (t *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity) GetPopLocation() *ConnectivitySnapshotsZtnaAppConnectorSnapshot_ConnectivitySnapshots_ZtnaAppConnectorSnapshot_Items_Connectivity_PopLocation {
 	if t == nil {
@@ -329044,6 +330097,499 @@ func (t *Licensing_Licensing) GetLicensingInfo() *Licensing_Licensing_LicensingI
 		t = &Licensing_Licensing{}
 	}
 	return t.LicensingInfo
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site) GetID() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site{}
+	}
+	return t.ID
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site) GetName() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site{}
+	}
+	return t.Name
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds struct {
+	AverageLatencyMs                *int64                                      "json:\"averageLatencyMs,omitempty\" graphql:\"averageLatencyMs\""
+	AverageLatencyTimeWindowPercent *int64                                      "json:\"averageLatencyTimeWindowPercent,omitempty\" graphql:\"averageLatencyTimeWindowPercent\""
+	EvaluationPeriodSeconds         *int64                                      "json:\"evaluationPeriodSeconds,omitempty\" graphql:\"evaluationPeriodSeconds\""
+	Mode                            *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent               *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+	PacketLossTimeWindowPercent     *int64                                      "json:\"packetLossTimeWindowPercent,omitempty\" graphql:\"packetLossTimeWindowPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds) GetAverageLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyMs
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds) GetAverageLatencyTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyTimeWindowPercent
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds) GetEvaluationPeriodSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.EvaluationPeriodSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds) GetPacketLossTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds{}
+	}
+	return t.PacketLossTimeWindowPercent
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds struct {
+	ExcludeLink              bool                                        "json:\"excludeLink\" graphql:\"excludeLink\""
+	ExclusionDurationSeconds *int64                                      "json:\"exclusionDurationSeconds,omitempty\" graphql:\"exclusionDurationSeconds\""
+	JitterMs                 *int64                                      "json:\"jitterMs,omitempty\" graphql:\"jitterMs\""
+	LatencyMs                *int64                                      "json:\"latencyMs,omitempty\" graphql:\"latencyMs\""
+	Mode                     *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent        *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds) GetExcludeLink() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.ExcludeLink
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds) GetExclusionDurationSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.ExclusionDurationSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds) GetJitterMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.JitterMs
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds) GetLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.LatencyMs
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive struct {
+	LastResortIntervalSeconds *int64 "json:\"lastResortIntervalSeconds,omitempty\" graphql:\"lastResortIntervalSeconds\""
+	PrimaryIntervalSeconds    *int64 "json:\"primaryIntervalSeconds,omitempty\" graphql:\"primaryIntervalSeconds\""
+	SecondaryIntervalSeconds  *int64 "json:\"secondaryIntervalSeconds,omitempty\" graphql:\"secondaryIntervalSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive) GetLastResortIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive{}
+	}
+	return t.LastResortIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive) GetPrimaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive{}
+	}
+	return t.PrimaryIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive) GetSecondaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive{}
+	}
+	return t.SecondaryIntervalSeconds
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_LastResortLink struct {
+	ActivateAfterSeconds *int64 "json:\"activateAfterSeconds,omitempty\" graphql:\"activateAfterSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_LastResortLink) GetActivateAfterSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_LastResortLink{}
+	}
+	return t.ActivateAfterSeconds
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop struct {
+	Enabled         bool   "json:\"enabled\" graphql:\"enabled\""
+	IntervalMinutes *int64 "json:\"intervalMinutes,omitempty\" graphql:\"intervalMinutes\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop) GetEnabled() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop{}
+	}
+	return t.Enabled
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop) GetIntervalMinutes() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop{}
+	}
+	return t.IntervalMinutes
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds  "json:\"activeActiveThresholds,omitempty\" graphql:\"activeActiveThresholds\""
+	ActivePassiveThresholds *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds "json:\"activePassiveThresholds,omitempty\" graphql:\"activePassiveThresholds\""
+	Keepalive               *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive               "json:\"keepalive,omitempty\" graphql:\"keepalive\""
+	LastResortLink          *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_LastResortLink          "json:\"lastResortLink,omitempty\" graphql:\"lastResortLink\""
+	ReconnectToPreferredPop *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop "json:\"reconnectToPreferredPop,omitempty\" graphql:\"reconnectToPreferredPop\""
+	Site                    NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site                     "json:\"site\" graphql:\"site\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings) GetActiveActiveThresholds() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActiveActiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings{}
+	}
+	return t.ActiveActiveThresholds
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings) GetActivePassiveThresholds() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ActivePassiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings{}
+	}
+	return t.ActivePassiveThresholds
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings) GetKeepalive() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Keepalive {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings{}
+	}
+	return t.Keepalive
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings) GetLastResortLink() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_LastResortLink {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings{}
+	}
+	return t.LastResortLink
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings) GetReconnectToPreferredPop() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_ReconnectToPreferredPop {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings{}
+	}
+	return t.ReconnectToPreferredPop
+}
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings) GetSite() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings_Site {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings{}
+	}
+	return &t.Site
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA struct {
+	SiteSettings *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings "json:\"siteSettings,omitempty\" graphql:\"siteSettings\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA) GetSiteSettings() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA_SiteSettings {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA{}
+	}
+	return t.SiteSettings
+}
+
+type NetworkConfigConnectionSlaSiteSettings_NetworkConfig struct {
+	ConnectionSLA NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA "json:\"connectionSla\" graphql:\"connectionSla\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettings_NetworkConfig) GetConnectionSLA() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig_ConnectionSLA {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettings_NetworkConfig{}
+	}
+	return &t.ConnectionSLA
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site) GetID() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site{}
+	}
+	return t.ID
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site) GetName() string {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site{}
+	}
+	return t.Name
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds struct {
+	AverageLatencyMs                *int64                                      "json:\"averageLatencyMs,omitempty\" graphql:\"averageLatencyMs\""
+	AverageLatencyTimeWindowPercent *int64                                      "json:\"averageLatencyTimeWindowPercent,omitempty\" graphql:\"averageLatencyTimeWindowPercent\""
+	EvaluationPeriodSeconds         *int64                                      "json:\"evaluationPeriodSeconds,omitempty\" graphql:\"evaluationPeriodSeconds\""
+	Mode                            *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent               *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+	PacketLossTimeWindowPercent     *int64                                      "json:\"packetLossTimeWindowPercent,omitempty\" graphql:\"packetLossTimeWindowPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds) GetAverageLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyMs
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds) GetAverageLatencyTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds{}
+	}
+	return t.AverageLatencyTimeWindowPercent
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds) GetEvaluationPeriodSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds{}
+	}
+	return t.EvaluationPeriodSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds) GetPacketLossTimeWindowPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds{}
+	}
+	return t.PacketLossTimeWindowPercent
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds struct {
+	ExcludeLink              bool                                        "json:\"excludeLink\" graphql:\"excludeLink\""
+	ExclusionDurationSeconds *int64                                      "json:\"exclusionDurationSeconds,omitempty\" graphql:\"exclusionDurationSeconds\""
+	JitterMs                 *int64                                      "json:\"jitterMs,omitempty\" graphql:\"jitterMs\""
+	LatencyMs                *int64                                      "json:\"latencyMs,omitempty\" graphql:\"latencyMs\""
+	Mode                     *cato_models.NetworkConfigConnectionSLAMode "json:\"mode,omitempty\" graphql:\"mode\""
+	PacketLossPercent        *int64                                      "json:\"packetLossPercent,omitempty\" graphql:\"packetLossPercent\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds) GetExcludeLink() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds{}
+	}
+	return t.ExcludeLink
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds) GetExclusionDurationSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds{}
+	}
+	return t.ExclusionDurationSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds) GetJitterMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds{}
+	}
+	return t.JitterMs
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds) GetLatencyMs() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds{}
+	}
+	return t.LatencyMs
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds) GetMode() *cato_models.NetworkConfigConnectionSLAMode {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds{}
+	}
+	return t.Mode
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds) GetPacketLossPercent() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds{}
+	}
+	return t.PacketLossPercent
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive struct {
+	LastResortIntervalSeconds *int64 "json:\"lastResortIntervalSeconds,omitempty\" graphql:\"lastResortIntervalSeconds\""
+	PrimaryIntervalSeconds    *int64 "json:\"primaryIntervalSeconds,omitempty\" graphql:\"primaryIntervalSeconds\""
+	SecondaryIntervalSeconds  *int64 "json:\"secondaryIntervalSeconds,omitempty\" graphql:\"secondaryIntervalSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive) GetLastResortIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive{}
+	}
+	return t.LastResortIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive) GetPrimaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive{}
+	}
+	return t.PrimaryIntervalSeconds
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive) GetSecondaryIntervalSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive{}
+	}
+	return t.SecondaryIntervalSeconds
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_LastResortLink struct {
+	ActivateAfterSeconds *int64 "json:\"activateAfterSeconds,omitempty\" graphql:\"activateAfterSeconds\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_LastResortLink) GetActivateAfterSeconds() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_LastResortLink{}
+	}
+	return t.ActivateAfterSeconds
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop struct {
+	Enabled         bool   "json:\"enabled\" graphql:\"enabled\""
+	IntervalMinutes *int64 "json:\"intervalMinutes,omitempty\" graphql:\"intervalMinutes\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop) GetEnabled() bool {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop{}
+	}
+	return t.Enabled
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop) GetIntervalMinutes() *int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop{}
+	}
+	return t.IntervalMinutes
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items struct {
+	ActiveActiveThresholds  *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds  "json:\"activeActiveThresholds,omitempty\" graphql:\"activeActiveThresholds\""
+	ActivePassiveThresholds *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds "json:\"activePassiveThresholds,omitempty\" graphql:\"activePassiveThresholds\""
+	Keepalive               *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive               "json:\"keepalive,omitempty\" graphql:\"keepalive\""
+	LastResortLink          *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_LastResortLink          "json:\"lastResortLink,omitempty\" graphql:\"lastResortLink\""
+	ReconnectToPreferredPop *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop "json:\"reconnectToPreferredPop,omitempty\" graphql:\"reconnectToPreferredPop\""
+	Site                    NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site                     "json:\"site\" graphql:\"site\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items) GetActiveActiveThresholds() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActiveActiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items{}
+	}
+	return t.ActiveActiveThresholds
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items) GetActivePassiveThresholds() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ActivePassiveThresholds {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items{}
+	}
+	return t.ActivePassiveThresholds
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items) GetKeepalive() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Keepalive {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items{}
+	}
+	return t.Keepalive
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items) GetLastResortLink() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_LastResortLink {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items{}
+	}
+	return t.LastResortLink
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items) GetReconnectToPreferredPop() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_ReconnectToPreferredPop {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items{}
+	}
+	return t.ReconnectToPreferredPop
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items) GetSite() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items_Site {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items{}
+	}
+	return &t.Site
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Paging{}
+	}
+	return t.Total
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList struct {
+	Items  []*NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items "json:\"items\" graphql:\"items\""
+	Paging NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Paging   "json:\"paging\" graphql:\"paging\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList) GetItems() []*NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Items {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList{}
+	}
+	return t.Items
+}
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList) GetPaging() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList_Paging {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList{}
+	}
+	return &t.Paging
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA struct {
+	SiteSettingsList *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList "json:\"siteSettingsList,omitempty\" graphql:\"siteSettingsList\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA) GetSiteSettingsList() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA_SiteSettingsList {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA{}
+	}
+	return t.SiteSettingsList
+}
+
+type NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig struct {
+	ConnectionSLA NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA "json:\"connectionSla\" graphql:\"connectionSla\""
+}
+
+func (t *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig) GetConnectionSLA() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig_ConnectionSLA {
+	if t == nil {
+		t = &NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig{}
+	}
+	return &t.ConnectionSLA
 }
 
 type NetworkConfigDhcpOption_NetworkConfig_Dhcp_Option struct {
@@ -356412,6 +357958,135 @@ func (t *PolicySocketBypassPolicy_Policy) GetSocketBypass() *PolicySocketBypassP
 	return t.SocketBypass
 }
 
+type PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision struct {
+	Audit       *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                     "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                    "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                    "json:\"description\" graphql:\"description\""
+	ID          string                                                                    "json:\"id\" graphql:\"id\""
+	Name        string                                                                    "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                           "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                    "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetAudit() *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision_Audit {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetID() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetName() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Paging{}
+	}
+	return t.Total
+}
+
+type PolicySocketBypassRevisions_Policy_SocketBypass_Revisions struct {
+	Paging   PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Paging      "json:\"paging\" graphql:\"paging\""
+	Revision []*PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision "json:\"revision\" graphql:\"revision\""
+}
+
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions) GetPaging() *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Paging {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions{}
+	}
+	return &t.Paging
+}
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions) GetRevision() []*PolicySocketBypassRevisions_Policy_SocketBypass_Revisions_Revision {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass_Revisions{}
+	}
+	return t.Revision
+}
+
+type PolicySocketBypassRevisions_Policy_SocketBypass struct {
+	Revisions *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions "json:\"revisions,omitempty\" graphql:\"revisions\""
+}
+
+func (t *PolicySocketBypassRevisions_Policy_SocketBypass) GetRevisions() *PolicySocketBypassRevisions_Policy_SocketBypass_Revisions {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy_SocketBypass{}
+	}
+	return t.Revisions
+}
+
+type PolicySocketBypassRevisions_Policy struct {
+	SocketBypass *PolicySocketBypassRevisions_Policy_SocketBypass "json:\"socketBypass,omitempty\" graphql:\"socketBypass\""
+}
+
+func (t *PolicySocketBypassRevisions_Policy) GetSocketBypass() *PolicySocketBypassRevisions_Policy_SocketBypass {
+	if t == nil {
+		t = &PolicySocketBypassRevisions_Policy{}
+	}
+	return t.SocketBypass
+}
+
 type PolicySocketLanPolicy_Policy_SocketLan_Policy_Rules_Audit struct {
 	UpdatedBy   string "json:\"updatedBy\" graphql:\"updatedBy\""
 	UpdatedTime string "json:\"updatedTime\" graphql:\"updatedTime\""
@@ -358883,6 +360558,135 @@ type PolicySocketLanPolicyList_Policy struct {
 func (t *PolicySocketLanPolicyList_Policy) GetSocketLan() *PolicySocketLanPolicyList_Policy_SocketLan {
 	if t == nil {
 		t = &PolicySocketLanPolicyList_Policy{}
+	}
+	return t.SocketLan
+}
+
+type PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision struct {
+	Audit       *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                               "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                              "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                              "json:\"description\" graphql:\"description\""
+	ID          string                                                              "json:\"id\" graphql:\"id\""
+	Name        string                                                              "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                     "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                              "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetAudit() *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision_Audit {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetID() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetName() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicySocketLanRevisions_Policy_SocketLan_Revisions_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions_Paging{}
+	}
+	return t.Total
+}
+
+type PolicySocketLanRevisions_Policy_SocketLan_Revisions struct {
+	Paging   PolicySocketLanRevisions_Policy_SocketLan_Revisions_Paging      "json:\"paging\" graphql:\"paging\""
+	Revision []*PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision "json:\"revision\" graphql:\"revision\""
+}
+
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions) GetPaging() *PolicySocketLanRevisions_Policy_SocketLan_Revisions_Paging {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions{}
+	}
+	return &t.Paging
+}
+func (t *PolicySocketLanRevisions_Policy_SocketLan_Revisions) GetRevision() []*PolicySocketLanRevisions_Policy_SocketLan_Revisions_Revision {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan_Revisions{}
+	}
+	return t.Revision
+}
+
+type PolicySocketLanRevisions_Policy_SocketLan struct {
+	Revisions *PolicySocketLanRevisions_Policy_SocketLan_Revisions "json:\"revisions,omitempty\" graphql:\"revisions\""
+}
+
+func (t *PolicySocketLanRevisions_Policy_SocketLan) GetRevisions() *PolicySocketLanRevisions_Policy_SocketLan_Revisions {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy_SocketLan{}
+	}
+	return t.Revisions
+}
+
+type PolicySocketLanRevisions_Policy struct {
+	SocketLan *PolicySocketLanRevisions_Policy_SocketLan "json:\"socketLan,omitempty\" graphql:\"socketLan\""
+}
+
+func (t *PolicySocketLanRevisions_Policy) GetSocketLan() *PolicySocketLanRevisions_Policy_SocketLan {
+	if t == nil {
+		t = &PolicySocketLanRevisions_Policy{}
 	}
 	return t.SocketLan
 }
@@ -363977,10 +365781,35 @@ func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_Use
 	return t.Name
 }
 
+type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile struct {
+	ID   string "json:\"id\" graphql:\"id\""
+	Name string "json:\"name\" graphql:\"name\""
+}
+
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile) GetID() string {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.ID
+}
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile) GetName() string {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile{}
+	}
+	return t.Name
+}
+
 type WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig struct {
+	RbiProfile       []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile       "json:\"rbiProfile\" graphql:\"rbiProfile\""
 	UserNotification []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_UserNotification "json:\"userNotification\" graphql:\"userNotification\""
 }
 
+func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig) GetRbiProfile() []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_RbiProfile {
+	if t == nil {
+		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig{}
+	}
+	return t.RbiProfile
+}
 func (t *WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig) GetUserNotification() []*WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig_UserNotification {
 	if t == nil {
 		t = &WanFirewallPolicy_Policy_WanFirewall_Policy_Rules_Rule_ActionConfig{}
@@ -367317,6 +369146,135 @@ type WanNetworkPolicy_Policy struct {
 func (t *WanNetworkPolicy_Policy) GetWanNetwork() *WanNetworkPolicy_Policy_WanNetwork {
 	if t == nil {
 		t = &WanNetworkPolicy_Policy{}
+	}
+	return t.WanNetwork
+}
+
+type PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit struct {
+	PublishedBy   string "json:\"publishedBy\" graphql:\"publishedBy\""
+	PublishedTime string "json:\"publishedTime\" graphql:\"publishedTime\""
+}
+
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit) GetPublishedBy() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit{}
+	}
+	return t.PublishedBy
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit) GetPublishedTime() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit{}
+	}
+	return t.PublishedTime
+}
+
+type PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision struct {
+	Audit       *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit "json:\"audit,omitempty\" graphql:\"audit\""
+	Changes     int64                                                                 "json:\"changes\" graphql:\"changes\""
+	CreatedTime string                                                                "json:\"createdTime\" graphql:\"createdTime\""
+	Description string                                                                "json:\"description\" graphql:\"description\""
+	ID          string                                                                "json:\"id\" graphql:\"id\""
+	Name        string                                                                "json:\"name\" graphql:\"name\""
+	State       cato_models.PolicyRevisionState                                       "json:\"state\" graphql:\"state\""
+	UpdatedTime string                                                                "json:\"updatedTime\" graphql:\"updatedTime\""
+}
+
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetAudit() *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision_Audit {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.Audit
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetChanges() int64 {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.Changes
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetCreatedTime() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.CreatedTime
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetDescription() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.Description
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetID() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.ID
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetName() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.Name
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetState() *cato_models.PolicyRevisionState {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return &t.State
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision) GetUpdatedTime() string {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision{}
+	}
+	return t.UpdatedTime
+}
+
+type PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Paging{}
+	}
+	return t.Total
+}
+
+type PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions struct {
+	Paging   PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Paging      "json:\"paging\" graphql:\"paging\""
+	Revision []*PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision "json:\"revision\" graphql:\"revision\""
+}
+
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions) GetPaging() *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Paging {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions{}
+	}
+	return &t.Paging
+}
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions) GetRevision() []*PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions_Revision {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions{}
+	}
+	return t.Revision
+}
+
+type PolicyWanNetworkRevisions_Policy_WanNetwork struct {
+	Revisions *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions "json:\"revisions,omitempty\" graphql:\"revisions\""
+}
+
+func (t *PolicyWanNetworkRevisions_Policy_WanNetwork) GetRevisions() *PolicyWanNetworkRevisions_Policy_WanNetwork_Revisions {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy_WanNetwork{}
+	}
+	return t.Revisions
+}
+
+type PolicyWanNetworkRevisions_Policy struct {
+	WanNetwork *PolicyWanNetworkRevisions_Policy_WanNetwork "json:\"wanNetwork,omitempty\" graphql:\"wanNetwork\""
+}
+
+func (t *PolicyWanNetworkRevisions_Policy) GetWanNetwork() *PolicyWanNetworkRevisions_Policy_WanNetwork {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions_Policy{}
 	}
 	return t.WanNetwork
 }
@@ -380354,6 +382312,64 @@ func (t *SiteSocketConfiguration_Site) GetSiteSocketConfiguration() *SiteSocketC
 		t = &SiteSocketConfiguration_Site{}
 	}
 	return t.SiteSocketConfiguration
+}
+
+type SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items struct {
+	ExpansionSlotNumber cato_models.SocketAddOnExpansionSlotNumber "json:\"expansionSlotNumber\" graphql:\"expansionSlotNumber\""
+	Type                cato_models.SocketAddOnType                "json:\"type\" graphql:\"type\""
+}
+
+func (t *SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items) GetExpansionSlotNumber() *cato_models.SocketAddOnExpansionSlotNumber {
+	if t == nil {
+		t = &SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items{}
+	}
+	return &t.ExpansionSlotNumber
+}
+func (t *SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items) GetType() *cato_models.SocketAddOnType {
+	if t == nil {
+		t = &SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items{}
+	}
+	return &t.Type
+}
+
+type SiteSocketAddOnCardList_Site_SocketAddOnCardList_Paging struct {
+	Total int64 "json:\"total\" graphql:\"total\""
+}
+
+func (t *SiteSocketAddOnCardList_Site_SocketAddOnCardList_Paging) GetTotal() int64 {
+	if t == nil {
+		t = &SiteSocketAddOnCardList_Site_SocketAddOnCardList_Paging{}
+	}
+	return t.Total
+}
+
+type SiteSocketAddOnCardList_Site_SocketAddOnCardList struct {
+	Items  []*SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items "json:\"items\" graphql:\"items\""
+	Paging SiteSocketAddOnCardList_Site_SocketAddOnCardList_Paging   "json:\"paging\" graphql:\"paging\""
+}
+
+func (t *SiteSocketAddOnCardList_Site_SocketAddOnCardList) GetItems() []*SiteSocketAddOnCardList_Site_SocketAddOnCardList_Items {
+	if t == nil {
+		t = &SiteSocketAddOnCardList_Site_SocketAddOnCardList{}
+	}
+	return t.Items
+}
+func (t *SiteSocketAddOnCardList_Site_SocketAddOnCardList) GetPaging() *SiteSocketAddOnCardList_Site_SocketAddOnCardList_Paging {
+	if t == nil {
+		t = &SiteSocketAddOnCardList_Site_SocketAddOnCardList{}
+	}
+	return &t.Paging
+}
+
+type SiteSocketAddOnCardList_Site struct {
+	SocketAddOnCardList *SiteSocketAddOnCardList_Site_SocketAddOnCardList "json:\"socketAddOnCardList,omitempty\" graphql:\"socketAddOnCardList\""
+}
+
+func (t *SiteSocketAddOnCardList_Site) GetSocketAddOnCardList() *SiteSocketAddOnCardList_Site_SocketAddOnCardList {
+	if t == nil {
+		t = &SiteSocketAddOnCardList_Site{}
+	}
+	return t.SocketAddOnCardList
 }
 
 type SiteSocketInterface_Site_SocketInterface_Lan struct {
@@ -397387,12 +399403,31 @@ func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnec
 	return t.Name
 }
 
+type ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                        "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                        "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                           "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                        "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                        "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -397406,6 +399441,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnec
 		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -397452,22 +399493,25 @@ func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnec
 }
 
 type ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                 "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                 "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                  "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                  "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                    "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                  "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                   "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                 "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                 "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                        "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                 "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                 "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                 "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                  "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                  "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                    "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                  "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                  "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                   "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                 "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                 "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                        "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                 "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector) GetCreatedAt() *string {
@@ -397481,6 +399525,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnec
 		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -397505,6 +399555,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnec
 		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -397565,6 +399621,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnec
 		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorZtnaAppConnectorFiltered_ZtnaAppConnector struct {
@@ -398137,12 +400199,31 @@ func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppCo
 	return t.Name
 }
 
+type ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade struct {
+	Status        cato_models.SocketUpgradeStatus "json:\"status\" graphql:\"status\""
+	TargetVersion *string                         "json:\"targetVersion,omitempty\" graphql:\"targetVersion\""
+}
+
+func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade) GetStatus() *cato_models.SocketUpgradeStatus {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return &t.Status
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade) GetTargetVersion() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade{}
+	}
+	return t.TargetVersion
+}
+
 type ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo struct {
-	RollbackEligibleUntil *string "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
-	RollbackTargetVersion *string "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
-	UpgradesPaused        bool    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
-	Version               *string "json:\"version,omitempty\" graphql:\"version\""
-	VersionUpdateTime     *string "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
+	RollbackEligibleUntil *string                                                                                                                 "json:\"rollbackEligibleUntil,omitempty\" graphql:\"rollbackEligibleUntil\""
+	RollbackTargetVersion *string                                                                                                                 "json:\"rollbackTargetVersion,omitempty\" graphql:\"rollbackTargetVersion\""
+	Upgrade               *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade "json:\"upgrade,omitempty\" graphql:\"upgrade\""
+	UpgradesPaused        bool                                                                                                                    "json:\"upgradesPaused\" graphql:\"upgradesPaused\""
+	Version               *string                                                                                                                 "json:\"version,omitempty\" graphql:\"version\""
+	VersionUpdateTime     *string                                                                                                                 "json:\"versionUpdateTime,omitempty\" graphql:\"versionUpdateTime\""
 }
 
 func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo) GetRollbackEligibleUntil() *string {
@@ -398156,6 +400237,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppCo
 		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo{}
 	}
 	return t.RollbackTargetVersion
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo) GetUpgrade() *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo_Upgrade {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo{}
+	}
+	return t.Upgrade
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo) GetUpgradesPaused() bool {
 	if t == nil {
@@ -398202,22 +400289,25 @@ func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppCo
 }
 
 type ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector struct {
-	CreatedAt                 *string                                                                                                                          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
-	Description               *string                                                                                                                          "json:\"description,omitempty\" graphql:\"description\""
-	GroupName                 string                                                                                                                           "json:\"groupName\" graphql:\"groupName\""
-	ID                        string                                                                                                                           "json:\"id\" graphql:\"id\""
-	IsRegistered              bool                                                                                                                             "json:\"isRegistered\" graphql:\"isRegistered\""
-	Location                  ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
-	Name                      string                                                                                                                           "json:\"name\" graphql:\"name\""
-	PooledBandwidthAllocation []*ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
-	PreferredPopLocation      *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
-	PrivateAppCount           int64                                                                                                                            "json:\"privateAppCount\" graphql:\"privateAppCount\""
-	PrivateAppRef             []*ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
-	SerialNumber              *string                                                                                                                          "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
-	SocketID                  *string                                                                                                                          "json:\"socketId,omitempty\" graphql:\"socketId\""
-	SocketInfo                *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
-	SocketModel               *cato_models.SocketModel                                                                                                         "json:\"socketModel,omitempty\" graphql:\"socketModel\""
-	Type                      cato_models.ZtnaAppConnectorType                                                                                                 "json:\"type\" graphql:\"type\""
+	CreatedAt                  *string                                                                                                                          "json:\"createdAt,omitempty\" graphql:\"createdAt\""
+	Description                *string                                                                                                                          "json:\"description,omitempty\" graphql:\"description\""
+	DownstreamMaxBandwidthMbps *string                                                                                                                          "json:\"downstreamMaxBandwidthMbps,omitempty\" graphql:\"downstreamMaxBandwidthMbps\""
+	GroupName                  string                                                                                                                           "json:\"groupName\" graphql:\"groupName\""
+	ID                         string                                                                                                                           "json:\"id\" graphql:\"id\""
+	IsRegistered               bool                                                                                                                             "json:\"isRegistered\" graphql:\"isRegistered\""
+	Location                   ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_Location                     "json:\"location\" graphql:\"location\""
+	ManagementIP               string                                                                                                                           "json:\"managementIp\" graphql:\"managementIp\""
+	Name                       string                                                                                                                           "json:\"name\" graphql:\"name\""
+	PooledBandwidthAllocation  []*ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PooledBandwidthAllocation "json:\"pooledBandwidthAllocation\" graphql:\"pooledBandwidthAllocation\""
+	PreferredPopLocation       *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PreferredPopLocation        "json:\"preferredPopLocation,omitempty\" graphql:\"preferredPopLocation\""
+	PrivateAppCount            int64                                                                                                                            "json:\"privateAppCount\" graphql:\"privateAppCount\""
+	PrivateAppRef              []*ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_PrivateAppRef             "json:\"privateAppRef\" graphql:\"privateAppRef\""
+	SerialNumber               *string                                                                                                                          "json:\"serialNumber,omitempty\" graphql:\"serialNumber\""
+	SocketID                   *string                                                                                                                          "json:\"socketId,omitempty\" graphql:\"socketId\""
+	SocketInfo                 *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector_SocketInfo                  "json:\"socketInfo,omitempty\" graphql:\"socketInfo\""
+	SocketModel                *cato_models.SocketModel                                                                                                         "json:\"socketModel,omitempty\" graphql:\"socketModel\""
+	Type                       cato_models.ZtnaAppConnectorType                                                                                                 "json:\"type\" graphql:\"type\""
+	UpstreamMaxBandwidthMbps   *string                                                                                                                          "json:\"upstreamMaxBandwidthMbps,omitempty\" graphql:\"upstreamMaxBandwidthMbps\""
 }
 
 func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetCreatedAt() *string {
@@ -398231,6 +400321,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppCo
 		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
 	}
 	return t.Description
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetDownstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
+	}
+	return t.DownstreamMaxBandwidthMbps
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetGroupName() string {
 	if t == nil {
@@ -398255,6 +400351,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppCo
 		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
 	}
 	return &t.Location
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetManagementIP() string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
+	}
+	return t.ManagementIP
 }
 func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetName() string {
 	if t == nil {
@@ -398315,6 +400417,12 @@ func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppCo
 		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
 	}
 	return &t.Type
+}
+func (t *ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector) GetUpstreamMaxBandwidthMbps() *string {
+	if t == nil {
+		t = &ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_ZtnaAppConnector{}
+	}
+	return t.UpstreamMaxBandwidthMbps
 }
 
 type ZtnaAppConnectorZtnaAppConnectorListFiltered_ZtnaAppConnector_ZtnaAppConnectorList_PageInfo struct {
@@ -399409,6 +401517,28 @@ func (t *LicensingUpdateLicenseForManagedAccount) GetLicensing() *LicensingUpdat
 		t = &LicensingUpdateLicenseForManagedAccount{}
 	}
 	return t.Licensing
+}
+
+type NetworkConfigConnectionSLAUpdateSettings struct {
+	NetworkConfig *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *NetworkConfigConnectionSLAUpdateSettings) GetNetworkConfig() *NetworkConfigConnectionSlaUpdateSettings_NetworkConfig {
+	if t == nil {
+		t = &NetworkConfigConnectionSLAUpdateSettings{}
+	}
+	return t.NetworkConfig
+}
+
+type NetworkConfigConnectionSLAUpdateSiteSettings struct {
+	NetworkConfig *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *NetworkConfigConnectionSLAUpdateSiteSettings) GetNetworkConfig() *NetworkConfigConnectionSlaUpdateSiteSettings_NetworkConfig {
+	if t == nil {
+		t = &NetworkConfigConnectionSLAUpdateSiteSettings{}
+	}
+	return t.NetworkConfig
 }
 
 type NetworkConfigDhcpCreateOption struct {
@@ -404438,6 +406568,17 @@ func (t *SitesUpdateWifiSsid) GetSites() *SitesUpdateWifiSsid_Sites {
 	return &t.Sites
 }
 
+type SocketSetSocketUpgradePause struct {
+	Socket *SocketSetSocketUpgradePause_Socket "json:\"socket,omitempty\" graphql:\"socket\""
+}
+
+func (t *SocketSetSocketUpgradePause) GetSocket() *SocketSetSocketUpgradePause_Socket {
+	if t == nil {
+		t = &SocketSetSocketUpgradePause{}
+	}
+	return t.Socket
+}
+
 type UserCreateUser struct {
 	User UserCreateUser_User "json:\"user\" graphql:\"user\""
 }
@@ -405549,6 +407690,28 @@ func (t *Licensing) GetLicensing() *Licensing_Licensing {
 	return t.Licensing
 }
 
+type NetworkConfigConnectionSLASiteSettings struct {
+	NetworkConfig *NetworkConfigConnectionSlaSiteSettings_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *NetworkConfigConnectionSLASiteSettings) GetNetworkConfig() *NetworkConfigConnectionSlaSiteSettings_NetworkConfig {
+	if t == nil {
+		t = &NetworkConfigConnectionSLASiteSettings{}
+	}
+	return t.NetworkConfig
+}
+
+type NetworkConfigConnectionSLASiteSettingsList struct {
+	NetworkConfig *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
+}
+
+func (t *NetworkConfigConnectionSLASiteSettingsList) GetNetworkConfig() *NetworkConfigConnectionSlaSiteSettingsList_NetworkConfig {
+	if t == nil {
+		t = &NetworkConfigConnectionSLASiteSettingsList{}
+	}
+	return t.NetworkConfig
+}
+
 type NetworkConfigDhcpOption struct {
 	NetworkConfig *NetworkConfigDhcpOption_NetworkConfig "json:\"networkConfig,omitempty\" graphql:\"networkConfig\""
 }
@@ -406154,6 +408317,17 @@ func (t *PolicySocketBypassPolicy) GetPolicy() *PolicySocketBypassPolicy_Policy 
 	return &t.Policy
 }
 
+type PolicySocketBypassRevisions struct {
+	Policy PolicySocketBypassRevisions_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicySocketBypassRevisions) GetPolicy() *PolicySocketBypassRevisions_Policy {
+	if t == nil {
+		t = &PolicySocketBypassRevisions{}
+	}
+	return &t.Policy
+}
+
 type PolicySocketLanPolicy struct {
 	Policy PolicySocketLanPolicy_Policy "json:\"policy\" graphql:\"policy\""
 }
@@ -406172,6 +408346,17 @@ type PolicySocketLanPolicyList struct {
 func (t *PolicySocketLanPolicyList) GetPolicy() *PolicySocketLanPolicyList_Policy {
 	if t == nil {
 		t = &PolicySocketLanPolicyList{}
+	}
+	return &t.Policy
+}
+
+type PolicySocketLanRevisions struct {
+	Policy PolicySocketLanRevisions_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicySocketLanRevisions) GetPolicy() *PolicySocketLanRevisions_Policy {
+	if t == nil {
+		t = &PolicySocketLanRevisions{}
 	}
 	return &t.Policy
 }
@@ -406282,6 +408467,17 @@ type WanNetworkPolicy struct {
 func (t *WanNetworkPolicy) GetPolicy() *WanNetworkPolicy_Policy {
 	if t == nil {
 		t = &WanNetworkPolicy{}
+	}
+	return &t.Policy
+}
+
+type PolicyWanNetworkRevisions struct {
+	Policy PolicyWanNetworkRevisions_Policy "json:\"policy\" graphql:\"policy\""
+}
+
+func (t *PolicyWanNetworkRevisions) GetPolicy() *PolicyWanNetworkRevisions_Policy {
+	if t == nil {
+		t = &PolicyWanNetworkRevisions{}
 	}
 	return &t.Policy
 }
@@ -406854,6 +409050,17 @@ type SiteSocketConfiguration struct {
 func (t *SiteSocketConfiguration) GetSite() *SiteSocketConfiguration_Site {
 	if t == nil {
 		t = &SiteSocketConfiguration{}
+	}
+	return &t.Site
+}
+
+type SiteSocketAddOnCardList struct {
+	Site SiteSocketAddOnCardList_Site "json:\"site\" graphql:\"site\""
+}
+
+func (t *SiteSocketAddOnCardList) GetSite() *SiteSocketAddOnCardList_Site {
+	if t == nil {
+		t = &SiteSocketAddOnCardList{}
 	}
 	return &t.Site
 }
@@ -409849,6 +412056,10 @@ const HardwareUpdateSettingsDocument = `mutation hardwareUpdateSettings ($accoun
 	hardware(accountId: $accountId) {
 		updateSettings(input: $hardwareShippingSettingsUpdateSettingsInput) {
 			settings {
+				allowedCountry
+				parentAllowedCountry
+				effectiveAllowedCountry
+				countryRestrictionIncludeSelf
 				parentRestrictedIncoterm
 				restrictedIncoterm
 				incotermRestrictionIncludeSelf
@@ -410577,6 +412788,127 @@ func (c *Client) LicensingUpdateLicenseForManagedAccount(ctx context.Context, ac
 
 	var res LicensingUpdateLicenseForManagedAccount
 	if err := c.Client.Post(ctx, "licensingUpdateLicenseForManagedAccount", LicensingUpdateLicenseForManagedAccountDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const NetworkConfigConnectionSLAUpdateSettingsDocument = `mutation networkConfigConnectionSlaUpdateSettings ($accountId: ID!, $networkConfigConnectionSlaUpdateSettingsInput: NetworkConfigConnectionSlaUpdateSettingsInput!) {
+	networkConfig(accountId: $accountId) {
+		connectionSla {
+			updateSettings(input: $networkConfigConnectionSlaUpdateSettingsInput) {
+				settings {
+					id
+					activePassiveThresholds {
+						mode
+						evaluationPeriodSeconds
+						packetLossPercent
+						packetLossTimeWindowPercent
+						averageLatencyMs
+						averageLatencyTimeWindowPercent
+					}
+					activeActiveThresholds {
+						mode
+						packetLossPercent
+						latencyMs
+						jitterMs
+						excludeLink
+						exclusionDurationSeconds
+					}
+					keepalive {
+						primaryIntervalSeconds
+						secondaryIntervalSeconds
+						lastResortIntervalSeconds
+					}
+					lastResortLink {
+						activateAfterSeconds
+					}
+					reconnectToPreferredPop {
+						enabled
+						intervalMinutes
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) NetworkConfigConnectionSLAUpdateSettings(ctx context.Context, accountID string, networkConfigConnectionSLAUpdateSettingsInput cato_models.NetworkConfigConnectionSLAUpdateSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLAUpdateSettings, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"networkConfigConnectionSlaUpdateSettingsInput": networkConfigConnectionSLAUpdateSettingsInput,
+	}
+
+	var res NetworkConfigConnectionSLAUpdateSettings
+	if err := c.Client.Post(ctx, "networkConfigConnectionSlaUpdateSettings", NetworkConfigConnectionSLAUpdateSettingsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const NetworkConfigConnectionSLAUpdateSiteSettingsDocument = `mutation networkConfigConnectionSlaUpdateSiteSettings ($accountId: ID!, $networkConfigConnectionSlaUpdateSiteSettingsInput: NetworkConfigConnectionSlaUpdateSiteSettingsInput!) {
+	networkConfig(accountId: $accountId) {
+		connectionSla {
+			updateSiteSettings(input: $networkConfigConnectionSlaUpdateSiteSettingsInput) {
+				siteSettings {
+					site {
+						id
+						name
+					}
+					activePassiveThresholds {
+						mode
+						evaluationPeriodSeconds
+						packetLossPercent
+						packetLossTimeWindowPercent
+						averageLatencyMs
+						averageLatencyTimeWindowPercent
+					}
+					activeActiveThresholds {
+						mode
+						packetLossPercent
+						latencyMs
+						jitterMs
+						excludeLink
+						exclusionDurationSeconds
+					}
+					keepalive {
+						primaryIntervalSeconds
+						secondaryIntervalSeconds
+						lastResortIntervalSeconds
+					}
+					lastResortLink {
+						activateAfterSeconds
+					}
+					reconnectToPreferredPop {
+						enabled
+						intervalMinutes
+					}
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) NetworkConfigConnectionSLAUpdateSiteSettings(ctx context.Context, accountID string, networkConfigConnectionSLAUpdateSiteSettingsInput cato_models.NetworkConfigConnectionSLAUpdateSiteSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLAUpdateSiteSettings, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"networkConfigConnectionSlaUpdateSiteSettingsInput": networkConfigConnectionSLAUpdateSiteSettingsInput,
+	}
+
+	var res NetworkConfigConnectionSLAUpdateSiteSettings
+	if err := c.Client.Post(ctx, "networkConfigConnectionSlaUpdateSiteSettings", NetworkConfigConnectionSLAUpdateSiteSettingsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -447499,6 +449831,10 @@ const PolicyWanFirewallAddRuleDocument = `mutation policyWanFirewallAddRule ($wa
 								id
 								name
 							}
+							rbiProfile {
+								id
+								name
+							}
 						}
 						connectionsOriginList
 					}
@@ -448036,6 +450372,10 @@ const PolicyWanFirewallAddSubPolicyDocument = `mutation policyWanFirewallAddSubP
 									id
 									name
 								}
+								rbiProfile {
+									id
+									name
+								}
 							}
 							connectionsOriginList
 						}
@@ -448548,6 +450888,10 @@ const PolicyWanFirewallCreatePolicyRevisionDocument = `mutation policyWanFirewal
 							}
 							actionConfig {
 								userNotification {
+									id
+									name
+								}
+								rbiProfile {
 									id
 									name
 								}
@@ -449066,6 +451410,10 @@ const PolicyWanFirewallDiscardPolicyRevisionDocument = `mutation policyWanFirewa
 									id
 									name
 								}
+								rbiProfile {
+									id
+									name
+								}
 							}
 							connectionsOriginList
 						}
@@ -449573,6 +451921,10 @@ const PolicyWanFirewallMoveRuleDocument = `mutation policyWanFirewallMoveRule ($
 						}
 						actionConfig {
 							userNotification {
+								id
+								name
+							}
+							rbiProfile {
 								id
 								name
 							}
@@ -450113,6 +452465,10 @@ const PolicyWanFirewallPublishPolicyRevisionDocument = `mutation policyWanFirewa
 									id
 									name
 								}
+								rbiProfile {
+									id
+									name
+								}
 							}
 							connectionsOriginList
 						}
@@ -450620,6 +452976,10 @@ const PolicyWanFirewallRemoveRuleDocument = `mutation policyWanFirewallRemoveRul
 						}
 						actionConfig {
 							userNotification {
+								id
+								name
+							}
+							rbiProfile {
 								id
 								name
 							}
@@ -451157,6 +453517,10 @@ const PolicyWanFirewallRemoveSubPolicyDocument = `mutation policyWanFirewallRemo
 							}
 							actionConfig {
 								userNotification {
+									id
+									name
+								}
+								rbiProfile {
 									id
 									name
 								}
@@ -451735,6 +454099,10 @@ const PolicyWanFirewallUpdatePolicyDocument = `mutation policyWanFirewallUpdateP
 									id
 									name
 								}
+								rbiProfile {
+									id
+									name
+								}
 							}
 							connectionsOriginList
 						}
@@ -452242,6 +454610,10 @@ const PolicyWanFirewallUpdateRuleDocument = `mutation policyWanFirewallUpdateRul
 						}
 						actionConfig {
 							userNotification {
+								id
+								name
+							}
+							rbiProfile {
 								id
 								name
 							}
@@ -465948,6 +468320,36 @@ func (c *Client) SitesUpdateWifiSsid(ctx context.Context, accountID string, upda
 	return &res, nil
 }
 
+const SocketSetSocketUpgradePauseDocument = `mutation socketSetSocketUpgradePause ($accountId: ID!, $socketSetSocketUpgradePauseInput: SocketSetSocketUpgradePauseInput!) {
+	socket(accountId: $accountId) {
+		setSocketUpgradePause(input: $socketSetSocketUpgradePauseInput) {
+			socket {
+				id
+				paused
+			}
+		}
+	}
+}
+`
+
+func (c *Client) SocketSetSocketUpgradePause(ctx context.Context, accountID string, socketSetSocketUpgradePauseInput cato_models.SocketSetSocketUpgradePauseInput, interceptors ...clientv2.RequestInterceptor) (*SocketSetSocketUpgradePause, error) {
+	vars := map[string]any{
+		"accountId":                        accountID,
+		"socketSetSocketUpgradePauseInput": socketSetSocketUpgradePauseInput,
+	}
+
+	var res SocketSetSocketUpgradePause
+	if err := c.Client.Post(ctx, "socketSetSocketUpgradePause", SocketSetSocketUpgradePauseDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const UserCreateUserDocument = `mutation userCreateUser ($accountId: ID!, $createUserInput: CreateUserInput!) {
 	user(accountId: $accountId) {
 		createUser(input: $createUserInput) {
@@ -467452,6 +469854,7 @@ const ZtnaAppConnectorAddZtnaAppConnectorFilteredDocument = `mutation ztnaAppCon
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -467487,12 +469890,18 @@ const ZtnaAppConnectorAddZtnaAppConnectorFilteredDocument = `mutation ztnaAppCon
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 			pooledBandwidthAllocation {
 				allocationId
@@ -467532,6 +469941,7 @@ const ZtnaAppConnectorAddZtnaAppConnectorDocument = `mutation ztnaAppConnectorAd
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -467567,12 +469977,18 @@ const ZtnaAppConnectorAddZtnaAppConnectorDocument = `mutation ztnaAppConnectorAd
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 			pooledBandwidthAllocation {
 				allocationId
@@ -467673,6 +470089,7 @@ const ZtnaAppConnectorAssignSocketToZtnaAppConnectorFilteredDocument = `mutation
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -467708,12 +470125,18 @@ const ZtnaAppConnectorAssignSocketToZtnaAppConnectorFilteredDocument = `mutation
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -467748,6 +470171,7 @@ const ZtnaAppConnectorAssignSocketToZtnaAppConnectorDocument = `mutation ztnaApp
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -467783,12 +470207,18 @@ const ZtnaAppConnectorAssignSocketToZtnaAppConnectorDocument = `mutation ztnaApp
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -467882,6 +470312,7 @@ const ZtnaAppConnectorRemoveZtnaAppConnectorFilteredDocument = `mutation ztnaApp
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -467917,12 +470348,18 @@ const ZtnaAppConnectorRemoveZtnaAppConnectorFilteredDocument = `mutation ztnaApp
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -467957,6 +470394,7 @@ const ZtnaAppConnectorRemoveZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -467992,12 +470430,18 @@ const ZtnaAppConnectorRemoveZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -468063,6 +470507,7 @@ const ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFilteredDocument = `muta
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -468098,12 +470543,18 @@ const ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorFilteredDocument = `muta
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -468138,6 +470589,7 @@ const ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorDocument = `mutation ztn
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -468173,12 +470625,18 @@ const ZtnaAppConnectorUnassignSocketFromZtnaAppConnectorDocument = `mutation ztn
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -468242,6 +470700,7 @@ const ZtnaAppConnectorUpdateZtnaAppConnectorFilteredDocument = `mutation ztnaApp
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -468277,12 +470736,18 @@ const ZtnaAppConnectorUpdateZtnaAppConnectorFilteredDocument = `mutation ztnaApp
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -468317,6 +470782,7 @@ const ZtnaAppConnectorUpdateZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -468352,12 +470818,18 @@ const ZtnaAppConnectorUpdateZtnaAppConnectorDocument = `mutation ztnaAppConnecto
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}
@@ -471109,6 +473581,7 @@ const ConnectivitySnapshotsZtnaAppConnectorGroupSnapshotDocument = `query connec
 					id
 					name
 					info {
+						managementIp
 						createdAt
 						groupName
 						type
@@ -471122,6 +473595,7 @@ const ConnectivitySnapshotsZtnaAppConnectorGroupSnapshotDocument = `query connec
 						status
 						firstConnected
 						lastConnected
+						lastStatusChange
 						popLocation {
 							id
 							name
@@ -471195,6 +473669,7 @@ const ConnectivitySnapshotsZtnaAppConnectorSnapshotDocument = `query connectivit
 				id
 				name
 				info {
+					managementIp
 					createdAt
 					groupName
 					type
@@ -471208,6 +473683,7 @@ const ConnectivitySnapshotsZtnaAppConnectorSnapshotDocument = `query connectivit
 					status
 					firstConnected
 					lastConnected
+					lastStatusChange
 					popLocation {
 						id
 						name
@@ -474008,6 +476484,131 @@ func (c *Client) Licensing(ctx context.Context, accountID string, interceptors .
 
 	var res Licensing
 	if err := c.Client.Post(ctx, "licensing", LicensingDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const NetworkConfigConnectionSLASiteSettingsDocument = `query networkConfigConnectionSlaSiteSettings ($accountId: ID!, $networkConfigConnectionSlaSiteSettingsInput: NetworkConfigConnectionSlaSiteSettingsInput!) {
+	networkConfig(accountId: $accountId) {
+		connectionSla {
+			siteSettings(input: $networkConfigConnectionSlaSiteSettingsInput) {
+				site {
+					id
+					name
+				}
+				activePassiveThresholds {
+					mode
+					evaluationPeriodSeconds
+					packetLossPercent
+					packetLossTimeWindowPercent
+					averageLatencyMs
+					averageLatencyTimeWindowPercent
+				}
+				activeActiveThresholds {
+					mode
+					packetLossPercent
+					latencyMs
+					jitterMs
+					excludeLink
+					exclusionDurationSeconds
+				}
+				keepalive {
+					primaryIntervalSeconds
+					secondaryIntervalSeconds
+					lastResortIntervalSeconds
+				}
+				lastResortLink {
+					activateAfterSeconds
+				}
+				reconnectToPreferredPop {
+					enabled
+					intervalMinutes
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) NetworkConfigConnectionSLASiteSettings(ctx context.Context, accountID string, networkConfigConnectionSLASiteSettingsInput cato_models.NetworkConfigConnectionSLASiteSettingsInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLASiteSettings, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"networkConfigConnectionSlaSiteSettingsInput": networkConfigConnectionSLASiteSettingsInput,
+	}
+
+	var res NetworkConfigConnectionSLASiteSettings
+	if err := c.Client.Post(ctx, "networkConfigConnectionSlaSiteSettings", NetworkConfigConnectionSLASiteSettingsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const NetworkConfigConnectionSLASiteSettingsListDocument = `query networkConfigConnectionSlaSiteSettingsList ($accountId: ID!, $networkConfigConnectionSlaSiteSettingsListInput: NetworkConfigConnectionSlaSiteSettingsListInput!) {
+	networkConfig(accountId: $accountId) {
+		connectionSla {
+			siteSettingsList(input: $networkConfigConnectionSlaSiteSettingsListInput) {
+				items {
+					site {
+						id
+						name
+					}
+					activePassiveThresholds {
+						mode
+						evaluationPeriodSeconds
+						packetLossPercent
+						packetLossTimeWindowPercent
+						averageLatencyMs
+						averageLatencyTimeWindowPercent
+					}
+					activeActiveThresholds {
+						mode
+						packetLossPercent
+						latencyMs
+						jitterMs
+						excludeLink
+						exclusionDurationSeconds
+					}
+					keepalive {
+						primaryIntervalSeconds
+						secondaryIntervalSeconds
+						lastResortIntervalSeconds
+					}
+					lastResortLink {
+						activateAfterSeconds
+					}
+					reconnectToPreferredPop {
+						enabled
+						intervalMinutes
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) NetworkConfigConnectionSLASiteSettingsList(ctx context.Context, accountID string, networkConfigConnectionSLASiteSettingsListInput cato_models.NetworkConfigConnectionSLASiteSettingsListInput, interceptors ...clientv2.RequestInterceptor) (*NetworkConfigConnectionSLASiteSettingsList, error) {
+	vars := map[string]any{
+		"accountId": accountID,
+		"networkConfigConnectionSlaSiteSettingsListInput": networkConfigConnectionSLASiteSettingsListInput,
+	}
+
+	var res NetworkConfigConnectionSLASiteSettingsList
+	if err := c.Client.Post(ctx, "networkConfigConnectionSlaSiteSettingsList", NetworkConfigConnectionSLASiteSettingsListDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -479675,6 +482276,50 @@ func (c *Client) PolicySocketBypassPolicy(ctx context.Context, accountID string,
 	return &res, nil
 }
 
+const PolicySocketBypassRevisionsDocument = `query policySocketBypassRevisions ($accountId: ID!, $policyRevisionsInput: PolicyRevisionsInput!) {
+	policy(accountId: $accountId) {
+		socketBypass {
+			revisions(input: $policyRevisionsInput) {
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicySocketBypassRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketBypassRevisions, error) {
+	vars := map[string]any{
+		"accountId":            accountID,
+		"policyRevisionsInput": policyRevisionsInput,
+	}
+
+	var res PolicySocketBypassRevisions
+	if err := c.Client.Post(ctx, "policySocketBypassRevisions", PolicySocketBypassRevisionsDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const PolicySocketLanPolicyDocument = `query policySocketLanPolicy ($accountId: ID!, $socketLanPolicyInput: SocketLanPolicyInput) {
 	policy(accountId: $accountId) {
 		socketLan {
@@ -480107,6 +482752,50 @@ func (c *Client) PolicySocketLanPolicyList(ctx context.Context, accountID string
 
 	var res PolicySocketLanPolicyList
 	if err := c.Client.Post(ctx, "policySocketLanPolicyList", PolicySocketLanPolicyListDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const PolicySocketLanRevisionsDocument = `query policySocketLanRevisions ($accountId: ID!, $policyRevisionsInput: PolicyRevisionsInput!) {
+	policy(accountId: $accountId) {
+		socketLan {
+			revisions(input: $policyRevisionsInput) {
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicySocketLanRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicySocketLanRevisions, error) {
+	vars := map[string]any{
+		"accountId":            accountID,
+		"policyRevisionsInput": policyRevisionsInput,
+	}
+
+	var res PolicySocketLanRevisions
+	if err := c.Client.Post(ctx, "policySocketLanRevisions", PolicySocketLanRevisionsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -481105,6 +483794,10 @@ const WanFirewallPolicyDocument = `query wanFirewallPolicy ($accountId: ID!, $wa
 								id
 								name
 							}
+							rbiProfile {
+								id
+								name
+							}
 						}
 						connectionsOriginList
 					}
@@ -481685,6 +484378,50 @@ func (c *Client) WanNetworkPolicy(ctx context.Context, accountID string, wanNetw
 
 	var res WanNetworkPolicy
 	if err := c.Client.Post(ctx, "wanNetworkPolicy", WanNetworkPolicyDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+const PolicyWanNetworkRevisionsDocument = `query policyWanNetworkRevisions ($accountId: ID!, $policyRevisionsInput: PolicyRevisionsInput!) {
+	policy(accountId: $accountId) {
+		wanNetwork {
+			revisions(input: $policyRevisionsInput) {
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}
+}
+`
+
+func (c *Client) PolicyWanNetworkRevisions(ctx context.Context, accountID string, policyRevisionsInput cato_models.PolicyRevisionsInput, interceptors ...clientv2.RequestInterceptor) (*PolicyWanNetworkRevisions, error) {
+	vars := map[string]any{
+		"accountId":            accountID,
+		"policyRevisionsInput": policyRevisionsInput,
+	}
+
+	var res PolicyWanNetworkRevisions
+	if err := c.Client.Post(ctx, "policyWanNetworkRevisions", PolicyWanNetworkRevisionsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -484940,6 +487677,39 @@ func (c *Client) SiteSocketConfiguration(ctx context.Context, siteSocketConfigur
 	return &res, nil
 }
 
+const SiteSocketAddOnCardListDocument = `query siteSocketAddOnCardList ($accountId: ID!, $siteSocketAddOnCardListInput: SiteSocketAddOnCardListInput!) {
+	site(accountId: $accountId) {
+		socketAddOnCardList(input: $siteSocketAddOnCardListInput) {
+			items {
+				expansionSlotNumber
+				type
+			}
+			paging {
+				total
+			}
+		}
+	}
+}
+`
+
+func (c *Client) SiteSocketAddOnCardList(ctx context.Context, accountID string, siteSocketAddOnCardListInput cato_models.SiteSocketAddOnCardListInput, interceptors ...clientv2.RequestInterceptor) (*SiteSocketAddOnCardList, error) {
+	vars := map[string]any{
+		"accountId":                    accountID,
+		"siteSocketAddOnCardListInput": siteSocketAddOnCardListInput,
+	}
+
+	var res SiteSocketAddOnCardList
+	if err := c.Client.Post(ctx, "siteSocketAddOnCardList", SiteSocketAddOnCardListDocument, &res, vars, interceptors...); err != nil {
+		if c.Client.ParseDataWhenErrors {
+			return &res, err
+		}
+
+		return nil, err
+	}
+
+	return &res, nil
+}
+
 const SiteSocketInterfaceDocument = `query siteSocketInterface ($accountId: ID!, $siteSocketInterfaceInput: SiteSocketInterfaceInput!) {
 	site(accountId: $accountId) {
 		socketInterface(input: $siteSocketInterfaceInput) {
@@ -488129,6 +490899,7 @@ const ZtnaAppConnectorZtnaAppConnectorFilteredDocument = `query ztnaAppConnector
 			description
 			serialNumber
 			socketId
+			managementIp
 			type
 			socketModel
 			isRegistered
@@ -488164,12 +490935,18 @@ const ZtnaAppConnectorZtnaAppConnectorFilteredDocument = `query ztnaAppConnector
 				versionUpdateTime
 				rollbackEligibleUntil
 				upgradesPaused
+				upgrade {
+					status
+					targetVersion
+				}
 			}
 			pooledBandwidthAllocation {
 				allocationId
 				licenseId
 				bw
 			}
+			upstreamMaxBandwidthMbps
+			downstreamMaxBandwidthMbps
 		}
 	}
 }
@@ -488202,6 +490979,7 @@ const ZtnaAppConnectorZtnaAppConnectorDocument = `query ztnaAppConnectorZtnaAppC
 			description
 			serialNumber
 			socketId
+			managementIp
 			type
 			socketModel
 			isRegistered
@@ -488237,12 +491015,18 @@ const ZtnaAppConnectorZtnaAppConnectorDocument = `query ztnaAppConnectorZtnaAppC
 				versionUpdateTime
 				rollbackEligibleUntil
 				upgradesPaused
+				upgrade {
+					status
+					targetVersion
+				}
 			}
 			pooledBandwidthAllocation {
 				allocationId
 				licenseId
 				bw
 			}
+			upstreamMaxBandwidthMbps
+			downstreamMaxBandwidthMbps
 		}
 	}
 }
@@ -488306,6 +491090,7 @@ const ZtnaAppConnectorZtnaAppConnectorListFilteredDocument = `query ztnaAppConne
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -488341,12 +491126,18 @@ const ZtnaAppConnectorZtnaAppConnectorListFilteredDocument = `query ztnaAppConne
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 			pageInfo {
 				total
@@ -488384,6 +491175,7 @@ const ZtnaAppConnectorZtnaAppConnectorListDocument = `query ztnaAppConnectorZtna
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -488419,12 +491211,18 @@ const ZtnaAppConnectorZtnaAppConnectorListDocument = `query ztnaAppConnectorZtna
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 			pageInfo {
 				total
@@ -488511,6 +491309,8 @@ var DocumentOperationNames = map[string]string{
 	LicensingStartServiceTrialDocument:                                 "licensingStartServiceTrial",
 	LicensingUpdateCommercialLicenseDocument:                           "licensingUpdateCommercialLicense",
 	LicensingUpdateLicenseForManagedAccountDocument:                    "licensingUpdateLicenseForManagedAccount",
+	NetworkConfigConnectionSLAUpdateSettingsDocument:                   "networkConfigConnectionSlaUpdateSettings",
+	NetworkConfigConnectionSLAUpdateSiteSettingsDocument:               "networkConfigConnectionSlaUpdateSiteSettings",
 	NetworkConfigDhcpCreateOptionDocument:                              "networkConfigDhcpCreateOption",
 	NetworkConfigDhcpCreateRelayGroupDocument:                          "networkConfigDhcpCreateRelayGroup",
 	NetworkConfigDhcpDeleteOptionDocument:                              "networkConfigDhcpDeleteOption",
@@ -488968,6 +491768,7 @@ var DocumentOperationNames = map[string]string{
 	SitesUpdateStaticHostBulkDocument:                                  "sitesUpdateStaticHostBulk",
 	SitesUpdateWifiRadioProfileDocument:                                "sitesUpdateWifiRadioProfile",
 	SitesUpdateWifiSsidDocument:                                        "sitesUpdateWifiSsid",
+	SocketSetSocketUpgradePauseDocument:                                "socketSetSocketUpgradePause",
 	UserCreateUserDocument:                                             "userCreateUser",
 	UserDeleteUserDocument:                                             "userDeleteUser",
 	UserDisableUserDocument:                                            "userDisableUser",
@@ -489069,6 +491870,8 @@ var DocumentOperationNames = map[string]string{
 	HardwareManagementFilteredDocument:                                 "hardwareManagementFiltered",
 	HardwareManagementDocument:                                         "hardwareManagement",
 	LicensingDocument:                                                  "licensing",
+	NetworkConfigConnectionSLASiteSettingsDocument:                     "networkConfigConnectionSlaSiteSettings",
+	NetworkConfigConnectionSLASiteSettingsListDocument:                 "networkConfigConnectionSlaSiteSettingsList",
 	NetworkConfigDhcpOptionDocument:                                    "networkConfigDhcpOption",
 	NetworkConfigDhcpOptionListDocument:                                "networkConfigDhcpOptionList",
 	NetworkConfigDhcpRelayGroupDocument:                                "networkConfigDhcpRelayGroup",
@@ -489124,8 +491927,10 @@ var DocumentOperationNames = map[string]string{
 	PolicySdpStaticIPAllocationRevisionsDocument:             "policySdpStaticIpAllocationRevisions",
 	PolicySiteWebProxyPolicyDocument:                         "policySiteWebProxyPolicy",
 	PolicySocketBypassPolicyDocument:                         "policySocketBypassPolicy",
+	PolicySocketBypassRevisionsDocument:                      "policySocketBypassRevisions",
 	PolicySocketLanPolicyDocument:                            "policySocketLanPolicy",
 	PolicySocketLanPolicyListDocument:                        "policySocketLanPolicyList",
+	PolicySocketLanRevisionsDocument:                         "policySocketLanRevisions",
 	PolicySplitTunnelPolicyDocument:                          "policySplitTunnelPolicy",
 	PolicySplitTunnelRevisionsDocument:                       "policySplitTunnelRevisions",
 	PolicyTerminalServerPolicyDocument:                       "policyTerminalServerPolicy",
@@ -489136,6 +491941,7 @@ var DocumentOperationNames = map[string]string{
 	PolicyWanFirewallPolicyListDocument:                      "policyWanFirewallPolicyList",
 	PolicyWanFirewallRevisionsDocument:                       "policyWanFirewallRevisions",
 	WanNetworkPolicyDocument:                                 "wanNetworkPolicy",
+	PolicyWanNetworkRevisionsDocument:                        "policyWanNetworkRevisions",
 	PolicyZtnaAlwaysOnPolicyDocument:                         "policyZtnaAlwaysOnPolicy",
 	PolicyZtnaAlwaysOnRevisionsDocument:                      "policyZtnaAlwaysOnRevisions",
 	PopLocationsAllocatedIPListDocument:                      "popLocationsAllocatedIpList",
@@ -489188,6 +491994,7 @@ var DocumentOperationNames = map[string]string{
 	SiteGeneralDetailsFilteredDocument:                   "siteGeneralDetailsFiltered",
 	SiteGeneralDetailsDocument:                           "siteGeneralDetails",
 	SiteSocketConfigurationDocument:                      "siteSocketConfiguration",
+	SiteSocketAddOnCardListDocument:                      "siteSocketAddOnCardList",
 	SiteSocketInterfaceDocument:                          "siteSocketInterface",
 	SiteSocketInterfaceListDocument:                      "siteSocketInterfaceList",
 	SiteStaticHostDocument:                               "siteStaticHost",

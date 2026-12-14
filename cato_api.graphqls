@@ -103,6 +103,7 @@ type Mutation {
   sandbox(accountId: ID!): SandboxMutations @rollout
   site(accountId: ID!): SiteMutations!
   sites(accountId: ID!): SiteMutations! @deprecated(reason: "in favor of site")
+  socket(accountId: ID!): SocketMutations
   user(accountId: ID!): UserMutations!
   webProxyConfig(accountId: ID!): WebProxyConfigMutations!
   xdr(accountId: ID!): XdrMutations!
@@ -2886,6 +2887,7 @@ type Entity {
   type: EntityType!
 }
 
+""" Access permissions for the current caller on an entity. """
 type EntityAccess {
   action: RBACAction!
 }
@@ -3447,7 +3449,11 @@ type HardwareQueries {
 type HardwareShippingSettings {
   allowEditing: HardwareShippingEnablement!
   allowEditingAudience: HardwareShippingAudience!
+  allowedCountry: [String!]!
+  countryRestrictionIncludeSelf: Boolean!
+  effectiveAllowedCountry: [String!]!
   incotermRestrictionIncludeSelf: Boolean!
+  parentAllowedCountry: [String!]!
   parentRestrictedIncoterm: [Incoterms!]!
   restrictedIncoterm: [Incoterms!]!
   shippingCostVisibility: HardwareShippingEnablement!
@@ -4640,6 +4646,131 @@ type NOCaaSLicense implements License {
   status: LicenseStatus!
 }
 
+""" Account-level active-active SLA thresholds. """
+type NetworkConfigConnectionSlaActiveActiveThresholds {
+  excludeLink: Boolean!
+  exclusionDurationSeconds: Int
+  jitterMs: Int
+  latencyMs: Int
+  mode: NetworkConfigConnectionSlaMode
+  packetLossPercent: Int
+}
+
+""" Account-level active-passive SLA thresholds. """
+type NetworkConfigConnectionSlaActivePassiveThresholds {
+  averageLatencyMs: Int
+  averageLatencyTimeWindowPercent: Int
+  evaluationPeriodSeconds: Int
+  mode: NetworkConfigConnectionSlaMode
+  packetLossPercent: Int
+  packetLossTimeWindowPercent: Int
+}
+
+""" Account-level keepalive settings. """
+type NetworkConfigConnectionSlaKeepalive {
+  lastResortIntervalSeconds: Int
+  primaryIntervalSeconds: Int
+  secondaryIntervalSeconds: Int
+}
+
+""" Account-level last-resort link settings. """
+type NetworkConfigConnectionSlaLastResortLink {
+  activateAfterSeconds: Int
+}
+
+""" Connection SLA write operations for the account. """
+type NetworkConfigConnectionSlaMutations {
+  updateSettings(input: NetworkConfigConnectionSlaUpdateSettingsInput!): NetworkConfigConnectionSlaUpdateSettingsPayload @rollout @beta
+  updateSiteSettings(input: NetworkConfigConnectionSlaUpdateSiteSettingsInput!): NetworkConfigConnectionSlaUpdateSiteSettingsPayload @rollout @beta
+}
+
+""" Connection SLA read operations for the account. """
+type NetworkConfigConnectionSlaQueries {
+  settings: NetworkConfigConnectionSlaSettings @rollout @beta
+  siteSettings(input: NetworkConfigConnectionSlaSiteSettingsInput!): NetworkConfigConnectionSlaSiteSettings @rollout @beta
+  siteSettingsList(input: NetworkConfigConnectionSlaSiteSettingsListInput! = {sort:{site:{direction:ASC,priority:1}},paging:{limit:100,from:0}}): NetworkConfigConnectionSlaSiteSettingsListPayload @rollout @beta
+}
+
+""" Account-level preferred PoP reconnection settings. """
+type NetworkConfigConnectionSlaReconnectToPreferredPop {
+  enabled: Boolean!
+  intervalMinutes: Int
+}
+
+""" Account-level Connection SLA settings. Defaults apply when no settings have been configured. """
+type NetworkConfigConnectionSlaSettings {
+  activeActiveThresholds: NetworkConfigConnectionSlaActiveActiveThresholds!
+  activePassiveThresholds: NetworkConfigConnectionSlaActivePassiveThresholds!
+  id: ID!
+  keepalive: NetworkConfigConnectionSlaKeepalive!
+  lastResortLink: NetworkConfigConnectionSlaLastResortLink!
+  reconnectToPreferredPop: NetworkConfigConnectionSlaReconnectToPreferredPop!
+}
+
+""" Site-specific active-active SLA thresholds. """
+type NetworkConfigConnectionSlaSiteActiveActiveThresholds {
+  excludeLink: Boolean!
+  exclusionDurationSeconds: Int
+  jitterMs: Int
+  latencyMs: Int
+  mode: NetworkConfigConnectionSlaMode
+  packetLossPercent: Int
+}
+
+""" Site-specific active-passive SLA thresholds. """
+type NetworkConfigConnectionSlaSiteActivePassiveThresholds {
+  averageLatencyMs: Int
+  averageLatencyTimeWindowPercent: Int
+  evaluationPeriodSeconds: Int
+  mode: NetworkConfigConnectionSlaMode
+  packetLossPercent: Int
+  packetLossTimeWindowPercent: Int
+}
+
+""" Site-specific keepalive settings. """
+type NetworkConfigConnectionSlaSiteKeepalive {
+  lastResortIntervalSeconds: Int
+  primaryIntervalSeconds: Int
+  secondaryIntervalSeconds: Int
+}
+
+""" Site-specific last-resort link settings. """
+type NetworkConfigConnectionSlaSiteLastResortLink {
+  activateAfterSeconds: Int
+}
+
+""" Site-specific preferred PoP reconnection settings. """
+type NetworkConfigConnectionSlaSiteReconnectToPreferredPop {
+  enabled: Boolean!
+  intervalMinutes: Int
+}
+
+""" The site's Connection SLA overrides. Overridden groups contain their full configured values; inherited groups are null. """
+type NetworkConfigConnectionSlaSiteSettings {
+  activeActiveThresholds: NetworkConfigConnectionSlaSiteActiveActiveThresholds
+  activePassiveThresholds: NetworkConfigConnectionSlaSiteActivePassiveThresholds
+  keepalive: NetworkConfigConnectionSlaSiteKeepalive
+  lastResortLink: NetworkConfigConnectionSlaSiteLastResortLink
+  reconnectToPreferredPop: NetworkConfigConnectionSlaSiteReconnectToPreferredPop
+  site: SiteRef!
+}
+
+""" A page of sites with Connection SLA overrides. """
+type NetworkConfigConnectionSlaSiteSettingsListPayload {
+  items: [NetworkConfigConnectionSlaSiteSettings!]!
+  paging: PageInfo!
+}
+
+""" Result of updating the account-level Connection SLA settings. """
+type NetworkConfigConnectionSlaUpdateSettingsPayload {
+  settings: NetworkConfigConnectionSlaSettings!
+}
+
+""" Result of updating site Connection SLA overrides. """
+type NetworkConfigConnectionSlaUpdateSiteSettingsPayload {
+  siteSettings: [NetworkConfigConnectionSlaSiteSettings!]!
+}
+
 """ Result of creating DHCP options. """
 type NetworkConfigDhcpCreateOptionPayload {
   option: [NetworkConfigDhcpOption!]!
@@ -4937,6 +5068,7 @@ type NetworkConfigDnsUpdateSuffixSetPayload {
 
 """ Network-configuration write operations. """
 type NetworkConfigMutations {
+  connectionSla: NetworkConfigConnectionSlaMutations!
   dhcp: NetworkConfigDhcpMutations! @ga
   dns: NetworkConfigDnsMutations! @ga
   snmp: NetworkConfigSnmpMutations! @ga
@@ -4945,6 +5077,7 @@ type NetworkConfigMutations {
 
 """ Network-configuration read operations. """
 type NetworkConfigQueries {
+  connectionSla: NetworkConfigConnectionSlaQueries!
   dhcp: NetworkConfigDhcpQueries! @ga
   dns: NetworkConfigDnsQueries! @ga
   snmp: NetworkConfigSnmpQueries! @ga
@@ -7358,6 +7491,7 @@ type SiteQueries {
   siteBgpStatus(input: SiteBgpStatusInput!): SiteBgpStatus @beta
   siteGeneralDetails(site: SiteRefInput!): SiteGeneralDetailsPayload @beta
   siteSocketConfiguration(input: SiteSocketConfigurationInput!): SiteSocketConfiguration @beta
+  socketAddOnCardList(input: SiteSocketAddOnCardListInput!): SiteSocketAddOnCardListPayload @beta
   socketInterface(input: SiteSocketInterfaceInput!): SiteSocketInterface @beta
   socketInterfaceList(input: SocketInterfaceListInput!): SocketInterfaceListPayload @beta
   staticHost(site: SiteRefInput!, hostId: ID!): StaticHostPayload @beta
@@ -7393,6 +7527,12 @@ type SiteSnapshot {
   operationalStatus: OperationalStatus
   popName: String
   protoId: ID
+}
+
+""" The configured socket add-on cards and their total count. """
+type SiteSocketAddOnCardListPayload {
+  items: [SocketAddOnCard!]!
+  paging: PageInfo!
 }
 
 type SiteSocketConfiguration {
@@ -7699,7 +7839,7 @@ type SocketBypassPolicyMutations {
 
 type SocketBypassPolicyQueries {
   policy(input: SocketBypassPolicyInput): SocketBypassPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type SocketBypassRule implements IPolicyRule {
@@ -7882,6 +8022,7 @@ type SocketLanFirewallPolicyRef implements ObjectRef & PolicyRef {
   name: String!
 }
 
+""" Represents the socket LAN firewall. """
 type SocketLanFirewallRule implements IPolicyRule {
   action: SocketLanFirewallAction!
   application: SocketLanFirewallApplication!
@@ -8000,7 +8141,7 @@ type SocketLanPolicyMutations {
 type SocketLanPolicyQueries {
   policy(input: SocketLanPolicyInput): SocketLanPolicy! @beta
   policyList(input: SocketLanPolicyListInput! = {sort:{name:{direction:ASC,priority:1},policyLevel:{direction:ASC,priority:2}},paging:{limit:100,from:0}}): SocketLanPolicyListPayload! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type SocketLanPolicyRef implements ObjectRef & PolicyRef {
@@ -8014,6 +8155,13 @@ type SocketLanRemoveSubPolicyMutationPayload implements IPolicyMutationPayload {
   status: PolicyMutationStatus!
 }
 
+"""
+A model for defining socket LAN policies.
+The policy is defined by a network rule to govern transport (LAN/WAN). and Firewall dictates Action (Allow/Block).
+If traffic matches LAN transport, it will be evaluated by the relevant LAN Firewall rules.
+Otherwise, it will be routed to the PoP, to be evaluated by WAN traffic. This policy only matches LAN traffic
+(when both source and destination belongs to the same site)
+"""
 type SocketLanRule implements IPolicyRule {
   description: String!
   destination: SocketLanDestination!
@@ -8081,6 +8229,11 @@ type SocketLanSubPolicyPayload implements SubPolicyPayload {
   properties: [SubPolicyProperty!]!
 }
 
+""" Account socket management operations. """
+type SocketMutations {
+  setSocketUpgradePause(input: SocketSetSocketUpgradePauseInput!): SocketSetSocketUpgradePausePayload @beta
+}
+
 type SocketPortMetrics {
   from: DateTime
   id: ID
@@ -8116,6 +8269,17 @@ type SocketPortMetricsTimeSeries {
 type SocketRef implements ObjectRef {
   id: ID!
   name: String!
+}
+
+""" Automatic upgrade settings after the update. """
+type SocketSetSocketUpgradePausePayload {
+  socket: [SocketUpgradePauseState!]!
+}
+
+""" Automatic upgrade setting for one socket. """
+type SocketUpgradePauseState {
+  id: ID!
+  paused: Boolean!
 }
 
 """ Detailed information about an available socket version. """
@@ -9168,6 +9332,7 @@ type VlanRange {
 
 """ Configuration for Wan Firewall action """
 type WanFirewallActionConfig {
+  rbiProfile: [RbiProfileRef!]!
   userNotification: [UserNotificationTemplateRef!]!
 }
 
@@ -9413,7 +9578,7 @@ type WanNetworkPolicyMutations {
 
 type WanNetworkPolicyQueries {
   policy(input: WanNetworkPolicyInput): WanNetworkPolicy! @beta
-  revisions: PolicyRevisionsPayload @beta
+  revisions(input: PolicyRevisionsInput! = {filter:{state:{in:[UNPUBLISHED]}},sort:{state:{direction:ASC,priority:1},updatedTime:{direction:DESC,priority:2}},paging:{limit:100,from:0}}): PolicyRevisionsPayload @beta
 }
 
 type WanNetworkPolicyRef implements ObjectRef & PolicyRef {
@@ -9776,11 +9941,13 @@ type ZtnaAlwaysOnTime {
 type ZtnaAppConnector {
   createdAt: DateTime
   description: String
+  downstreamMaxBandwidthMbps: NetworkBandwidth
   groupName: String!
   id: ID!
   isRegistered: Boolean!
   lanInterface: ZtnaAppConnectorLanInterface! @rollout
   location: ZtnaAppConnectorLocation!
+  managementIp: IPAddress!
   name: String!
   pooledBandwidthAllocation: [ZtnaAppConnectorPooledBandwidthAllocation!]!
   preferredPopLocation: ZtnaAppConnectorPreferredPopLocation
@@ -9791,11 +9958,13 @@ type ZtnaAppConnector {
   socketInfo: ZtnaAppConnectorSocketInfo
   socketModel: SocketModel
   type: ZtnaAppConnectorType!
+  upstreamMaxBandwidthMbps: NetworkBandwidth
 }
 
 type ZtnaAppConnectorConnectivityInfo {
   firstConnected: DateTime
   lastConnected: DateTime
+  lastStatusChange: DateTime
   popLocation: PopLocationRef
   status: ZtnaAppConnectorConnectivityStatus!
 }
@@ -9844,6 +10013,7 @@ type ZtnaAppConnectorInfo {
   createdAt: DateTime
   groupName: String!
   location: ZtnaAppConnectorLocationSnapshot!
+  managementIp: IPAddress
   type: ZtnaAppConnectorType!
 }
 
@@ -9999,9 +10169,16 @@ type ZtnaAppConnectorSnapshotVersionSummaryItem {
 type ZtnaAppConnectorSocketInfo {
   rollbackEligibleUntil: DateTime
   rollbackTargetVersion: String
+  upgrade: ZtnaAppConnectorUpgrade
   upgradesPaused: Boolean!
   version: String
   versionUpdateTime: DateTime
+}
+
+""" Current or most recent version operation reported by CC2. """
+type ZtnaAppConnectorUpgrade {
+  status: SocketUpgradeStatus!
+  targetVersion: String
 }
 
 type ZtnaAppConnectorUpgradeInfo {
@@ -10358,6 +10535,7 @@ input AddZtnaAppConnectorBwLicenseInput {
 """ Input for creating a new ZTNA App Connector """
 input AddZtnaAppConnectorInput {
   description: String
+  downstreamMaxBandwidthMbps: NetworkBandwidth
   groupName: String!
   lanInterface: ZtnaAppConnectorLanInterfaceInput @rollout
   location: ZtnaAppConnectorLocationInput!
@@ -10365,6 +10543,7 @@ input AddZtnaAppConnectorInput {
   pooledBandwidthAllocation: [ZtnaAppConnectorPooledBandwidthAllocationInput!]
   preferredPopLocation: ZtnaAppConnectorPreferredPopLocationInput! = {preferredOnly:false,automatic:true}
   type: ZtnaAppConnectorType!
+  upstreamMaxBandwidthMbps: NetworkBandwidth
 }
 
 """
@@ -10413,6 +10592,7 @@ input AiSecurityEndUsersSessionConversationInput {
   userId: ID
 }
 
+""" Identifies an allocated IP address by its ID or name. """
 input AllocatedIpRefInput {
   by: ObjectRefBy! = ID
   input: String!
@@ -11516,6 +11696,7 @@ input CountryRefFilterInput {
   nin: [CountryRefInput!]
 }
 
+""" Identifies a country by ID or name. """
 input CountryRefInput {
   by: ObjectRefBy! = ID
   input: String!
@@ -12369,6 +12550,7 @@ input FqdnContainerSearchInput {
   ref: ContainerRefInput!
 }
 
+""" Filters results by text. The operation defines which fields are searched. """
 input FreeTextFilterInput {
   search: String!
 }
@@ -12490,7 +12672,7 @@ input HardwareSearchInput {
 
 """ One shipment of a single hardware model to a destination country. """
 input HardwareShipmentInput {
-  country: String!
+  countryCode: String!
   incoterm: Incoterms!
   productName: String!
   quantity: Int!
@@ -12499,6 +12681,8 @@ input HardwareShipmentInput {
 input HardwareShippingSettingsUpdateSettingsInput {
   allowEditing: Boolean
   allowEditingAudience: HardwareShippingAudience
+  allowedCountryCodes: [String!]
+  countryRestrictionIncludeSelf: Boolean
   incotermRestrictionIncludeSelf: Boolean!
   restrictedIncoterm: [Incoterms!]!
   shippingCostVisibility: Boolean
@@ -13024,6 +13208,133 @@ input Measure {
 input MoveSocketsToAccountInput {
   socketIds: [ID!]!
   targetAccountId: ID!
+}
+
+""" Changes to account active-active SLA thresholds. """
+input NetworkConfigConnectionSlaActiveActiveThresholdsInput {
+  excludeLink: Boolean
+  exclusionDurationSeconds: Int
+  jitterMs: Int
+  latencyMs: Int
+  mode: NetworkConfigConnectionSlaMode
+  packetLossPercent: Int
+}
+
+""" Changes to account active-passive SLA thresholds. """
+input NetworkConfigConnectionSlaActivePassiveThresholdsInput {
+  averageLatencyMs: Int
+  averageLatencyTimeWindowPercent: Int
+  evaluationPeriodSeconds: Int
+  mode: NetworkConfigConnectionSlaMode
+  packetLossPercent: Int
+  packetLossTimeWindowPercent: Int
+}
+
+""" Changes to account keepalive settings. """
+input NetworkConfigConnectionSlaKeepaliveInput {
+  lastResortIntervalSeconds: Int
+  primaryIntervalSeconds: Int
+  secondaryIntervalSeconds: Int
+}
+
+""" Changes to account last-resort link settings. """
+input NetworkConfigConnectionSlaLastResortLinkInput {
+  activateAfterSeconds: Int
+}
+
+""" Changes to account preferred PoP reconnection settings. """
+input NetworkConfigConnectionSlaReconnectToPreferredPopInput {
+  enabled: Boolean
+  intervalMinutes: Int
+}
+
+""" Changes to site active-active SLA thresholds. """
+input NetworkConfigConnectionSlaSiteActiveActiveThresholdsInput {
+  excludeLink: Boolean
+  exclusionDurationSeconds: Int
+  jitterMs: Int
+  latencyMs: Int
+  mode: NetworkConfigConnectionSlaMode
+  overrideAccount: Boolean
+  packetLossPercent: Int
+}
+
+""" Changes to site active-passive SLA thresholds. """
+input NetworkConfigConnectionSlaSiteActivePassiveThresholdsInput {
+  averageLatencyMs: Int
+  averageLatencyTimeWindowPercent: Int
+  evaluationPeriodSeconds: Int
+  mode: NetworkConfigConnectionSlaMode
+  overrideAccount: Boolean
+  packetLossPercent: Int
+  packetLossTimeWindowPercent: Int
+}
+
+""" Changes to site keepalive settings. """
+input NetworkConfigConnectionSlaSiteKeepaliveInput {
+  lastResortIntervalSeconds: Int
+  overrideAccount: Boolean
+  primaryIntervalSeconds: Int
+  secondaryIntervalSeconds: Int
+}
+
+""" Changes to site last-resort link settings. """
+input NetworkConfigConnectionSlaSiteLastResortLinkInput {
+  activateAfterSeconds: Int
+  overrideAccount: Boolean
+}
+
+""" Changes to site preferred PoP reconnection settings. """
+input NetworkConfigConnectionSlaSiteReconnectToPreferredPopInput {
+  enabled: Boolean
+  intervalMinutes: Int
+  overrideAccount: Boolean
+}
+
+""" Site filters for Connection SLA overrides. """
+input NetworkConfigConnectionSlaSiteSettingsFilterInput {
+  site: SiteRefFilterInput
+}
+
+""" Input for reading a site's Connection SLA overrides. """
+input NetworkConfigConnectionSlaSiteSettingsInput {
+  site: SiteRefInput!
+}
+
+""" Filtering, sorting, and pagination for site Connection SLA overrides. """
+input NetworkConfigConnectionSlaSiteSettingsListInput {
+  filter: NetworkConfigConnectionSlaSiteSettingsFilterInput
+  paging: PagingInput! = {limit:100,from:0}
+  sort: NetworkConfigConnectionSlaSiteSettingsSortInput! = {site:{direction:ASC,priority:1}}
+}
+
+""" Sort options for site Connection SLA overrides. """
+input NetworkConfigConnectionSlaSiteSettingsSortInput {
+  site: SortOrderInput
+}
+
+""" Partial site settings. Omitted fields remain unchanged; null is rejected unless stated otherwise. Enable an override to change inherited values. Enabling it copies the account group before applying supplied values. """
+input NetworkConfigConnectionSlaSiteSettingsUpdateInput {
+  activeActiveThresholds: NetworkConfigConnectionSlaSiteActiveActiveThresholdsInput
+  activePassiveThresholds: NetworkConfigConnectionSlaSiteActivePassiveThresholdsInput
+  keepalive: NetworkConfigConnectionSlaSiteKeepaliveInput
+  lastResortLink: NetworkConfigConnectionSlaSiteLastResortLinkInput
+  reconnectToPreferredPop: NetworkConfigConnectionSlaSiteReconnectToPreferredPopInput
+  site: SiteRefInput!
+}
+
+""" Partial account settings. Omitted fields remain unchanged; null is rejected unless stated otherwise. An empty input makes no changes. """
+input NetworkConfigConnectionSlaUpdateSettingsInput {
+  activeActiveThresholds: NetworkConfigConnectionSlaActiveActiveThresholdsInput
+  activePassiveThresholds: NetworkConfigConnectionSlaActivePassiveThresholdsInput
+  keepalive: NetworkConfigConnectionSlaKeepaliveInput
+  lastResortLink: NetworkConfigConnectionSlaLastResortLinkInput
+  reconnectToPreferredPop: NetworkConfigConnectionSlaReconnectToPreferredPopInput
+}
+
+""" Input for updating site Connection SLA overrides. Requires at least one site; each site can appear only once. """
+input NetworkConfigConnectionSlaUpdateSiteSettingsInput {
+  siteSettings: [NetworkConfigConnectionSlaSiteSettingsUpdateInput!]!
 }
 
 """ Input for creating DHCP options. """
@@ -14062,6 +14373,7 @@ input PopLocationRefFilterInput {
   nin: [PopLocationRefInput!]
 }
 
+""" Identifies a PoP location by ID or name. """
 input PopLocationRefInput {
   by: ObjectRefBy! = ID
   input: String!
@@ -15096,6 +15408,11 @@ input SiteRefInput {
   input: String!
 }
 
+""" Input for listing the socket add-on cards configured on a site. """
+input SiteSocketAddOnCardListInput {
+  site: SiteRefInput!
+}
+
 input SiteSocketConfigurationInput {
   site: SiteRefInput!
 }
@@ -15923,6 +16240,12 @@ input SocketRefInput {
   input: String!
 }
 
+""" Socket selection and desired automatic upgrade state. """
+input SocketSetSocketUpgradePauseInput {
+  paused: Boolean!
+  socketIdentifier: [String!]!
+}
+
 input SortInput {
   field: String
   order: DirectionInput
@@ -16164,6 +16487,7 @@ input SystemGroupRefInput {
   input: String!
 }
 
+""" Filter conditions for VLAN tagging methods. """
 input TaggingMethodFilterInput {
   eq: TaggingMethod
   in: [TaggingMethod!]
@@ -16945,12 +17269,14 @@ input UpdateZtnaAppConnectorBwLicenseInput {
 
 input UpdateZtnaAppConnectorInput {
   description: String
+  downstreamMaxBandwidthMbps: NetworkBandwidth
   groupName: String
   id: ID!
   lanInterface: ZtnaAppConnectorLanInterfaceInput @rollout
   location: ZtnaAppConnectorLocationInput
   name: String
   preferredPopLocation: ZtnaAppConnectorPreferredPopLocationInput
+  upstreamMaxBandwidthMbps: NetworkBandwidth
 }
 
 """
@@ -17131,18 +17457,20 @@ input VendorPredicate {
 
 """ Configuration for Wan Firewall action """
 input WanFirewallActionConfigInput {
+  rbiProfile: [RbiProfileRefInput!]! = []
   userNotification: [UserNotificationTemplateRefInput!]! = []
 }
 
 """ Configuration for Wan Firewall action """
 input WanFirewallActionConfigUpdateInput {
+  rbiProfile: [RbiProfileRefInput!]
   userNotification: [UserNotificationTemplateRefInput!]
 }
 
 """ Configuration supplied when working with wan firewall add rule data. """
 input WanFirewallAddRuleDataInput {
   action: WanFirewallActionEnum! = BLOCK
-  actionConfig: WanFirewallActionConfigInput! = {userNotification:[]}
+  actionConfig: WanFirewallActionConfigInput! = {userNotification:[],rbiProfile:[]}
   activePeriod: PolicyRuleActivePeriodInput! = {useEffectiveFrom:false,useExpiresAt:false}
   application: WanFirewallApplicationInput! = {application:[],appCategory:[],customApp:[],customCategory:[],sanctionedAppsCategory:[],domain:[],fqdn:[],ip:[],subnet:[],ipRange:[],globalIpRange:[],group:[]}
   connectionOrigin: ConnectionOriginEnum! = ANY@deprecated(reason: "use connectionsOriginList instead. Planned end-of-life (EoL) date: November 13, 2026.")
@@ -18613,6 +18941,11 @@ enum AuditFieldName {
   account
   """ The id of the account on which the record was created """
   account_id
+  """
+  Who performed the change: `ADMIN` (in their own session), `API_KEY`, or `SCHEDULED_JOB` (a scheduled task
+  acting on behalf of the admin in `admin`). Empty for system changes.
+  """
+  actor_type
   """ The admin whose action generated the record """
   admin
   """ The ID of the admin whose action generated the record """
@@ -18632,6 +18965,10 @@ enum AuditFieldName {
   model_type
   """ Less granular than model_name, a general marker of the modified area: administration, configuration, security """
   module
+  """ The ID of the scheduled task that performed the change, when `actor_type` is `SCHEDULED_JOB` """
+  scheduled_job_id
+  """ The name of the scheduled task that performed the change, when `actor_type` is `SCHEDULED_JOB` """
+  scheduled_job_name
 }
 
 enum AuthType {
@@ -20632,6 +20969,14 @@ enum MutationStatus {
   SUCCESS
 }
 
+""" Connection SLA threshold mode. Values matching the current Smart defaults are returned as SMART. """
+enum NetworkConfigConnectionSlaMode {
+  """ Custom SLA thresholds. """
+  CUSTOM
+  """ Cato Smart SLA thresholds. """
+  SMART
+}
+
 """ The type of a DHCP option value. """
 enum NetworkConfigDhcpOptionType {
   """ ASCII text. """
@@ -21179,6 +21524,7 @@ enum ProtoType {
   VSOCKET_VGX_ESX
 }
 
+""" Level of access granted to an entity. """
 enum RBACAction {
   EDIT
   NONE
@@ -21940,6 +22286,7 @@ enum SubnetType {
   VLAN
 }
 
+""" VLAN tagging method of a cloud interconnect. """
 enum TaggingMethod {
   DOT1Q
   QINQ
