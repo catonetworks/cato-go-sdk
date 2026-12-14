@@ -5358,6 +5358,19 @@ type CustomCategoryRefInput struct {
 	Input string      `json:"input"`
 }
 
+type CustomCategoryToGroupsMapping struct {
+	CustomCategoryID   string  `json:"customCategoryId"`
+	CustomCategoryName string  `json:"customCategoryName"`
+	GroupAvailable     bool    `json:"groupAvailable"`
+	GroupID            string  `json:"groupId"`
+	GroupName          *string `json:"groupName,omitempty"`
+}
+
+type CustomCategoryToGroupsMappingPayload struct {
+	Items  []*CustomCategoryToGroupsMapping `json:"items"`
+	Paging *PageInfo                        `json:"paging"`
+}
+
 type CustomHeaderAuth struct {
 	AuthType AuthType `json:"authType"`
 	Name     string   `json:"name"`
@@ -7300,9 +7313,10 @@ type GroupsMutations struct {
 
 // Queries for reading groups-related information
 type GroupsQueries struct {
-	Group     *Group                 `json:"group,omitempty"`
-	GroupList *GroupListPayload      `json:"groupList,omitempty"`
-	WhereUsed *GroupWhereUsedPayload `json:"whereUsed,omitempty"`
+	CustomCategoryToGroupsMapping *CustomCategoryToGroupsMappingPayload `json:"customCategoryToGroupsMapping"`
+	Group                         *Group                                `json:"group,omitempty"`
+	GroupList                     *GroupListPayload                     `json:"groupList,omitempty"`
+	WhereUsed                     *GroupWhereUsedPayload                `json:"whereUsed,omitempty"`
 }
 
 // Basic Site Ha readiness information

@@ -1,4 +1,4 @@
-mutation ztnaAppConnectorUpdateZtnaAppConnectorFiltered ($accountId: ID!, $updateZtnaAppConnectorInput: UpdateZtnaAppConnectorInput!) {
+mutation ztnaAppConnectorUpdateZtnaAppConnector ($accountId: ID!, $updateZtnaAppConnectorInput: UpdateZtnaAppConnectorInput!) {
 	ztnaAppConnector(accountId: $accountId) {
 		updateZtnaAppConnector(input: $updateZtnaAppConnectorInput) {
 			ztnaAppConnector {

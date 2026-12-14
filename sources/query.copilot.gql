@@ -1,4 +1,4 @@
-query copilotFiltered ($accountId: ID!) {
+query copilot ($accountId: ID!) {
 	copilot(accountId: $accountId) {
 		aiAgentMode {
 			enabled

@@ -261,29 +261,15 @@ runs this same sync script before generating the SDK. If the CLI PR advances,
 rerun from its new commit. The generated SDK PR records the CLI PR and commit
 dependency and must not merge or tag before that commit reaches CLI `main`.
 
-Operations affected by response-field filtering provide a `Filtered` method,
-for example `HardwareManagementFiltered` and `SiteGeneralDetailsFiltered`.
-These methods use the CLI selections that omit rollout response fields.
-`CopilotFiltered` also omits the retired `getAccountAgentScope` selection.
-The original methods also use these rollout-safe selections. Existing callers
-do not need to switch to a `Filtered` method. Original operation names, account
-scoping, response types, getters, and input signatures remain unchanged. Fields
-omitted from a response have their Go zero values; they do not prove a feature
-is disabled on the account.
+Operations whose selections omit rollout fields use those selections directly
+under their CLI operation names. Migrate `SiteGeneralDetails` calls to
+`SiteSiteGeneralDetails` and remove the distribution argument from calls to
+`HardwareManagement`. Generated response types contain the fields selected by
+each operation.
 
-The `retain_copilot_account_agent_scope.patch` schema patch retains the retired
-Copilot scope types and fields needed to regenerate the published API. It does
-not restore server support for `CopilotUpdateAccountAgentScope`; callers of
-that legacy mutation still receive the server response.
-
-The checked-in `*.legacy.gql` documents retain the released Go types during
-generation only. `make generate` then runs `gqlops filter-client` to replace the
-original request documents with the safe selections and remove unused request
-variables. It preserves the optional `HardwareManagement` distribution argument
-for source compatibility but does not send it. Use `make generate` rather than
-running `gqlgenc` directly; `make generate-check` verifies both generation steps.
-Filtering happens before requests are sent, including mutations; it does not
-retry failed mutations or detect rollout status at runtime.
+The `retain_copilot_account_agent_scope.patch` schema patch allows the SDK-only
+`CopilotUpdateAccountAgentScope` mutation to compile. The server may reject
+that retired operation.
 
 Before generation, validate operation names, semantic keys, schema
 compatibility, file paths, and manifest coverage:
