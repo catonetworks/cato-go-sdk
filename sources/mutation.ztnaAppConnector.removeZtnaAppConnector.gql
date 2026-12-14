@@ -1,4 +1,4 @@
-mutation ztnaAppConnectorRemoveZtnaAppConnectorFiltered ($accountId: ID!, $removeZtnaAppConnectorInput: RemoveZtnaAppConnectorInput!) {
+mutation ztnaAppConnectorRemoveZtnaAppConnector ($accountId: ID!, $removeZtnaAppConnectorInput: RemoveZtnaAppConnectorInput!) {
 	ztnaAppConnector(accountId: $accountId) {
 		removeZtnaAppConnector(input: $removeZtnaAppConnectorInput) {
 			ztnaAppConnector {

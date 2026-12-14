@@ -11,7 +11,7 @@ import (
 	cato_models "github.com/catonetworks/cato-go-sdk/models"
 )
 
-func TestCopilotRetainsAccountAgentScopeAPI(t *testing.T) {
+func TestCopilotRequests(t *testing.T) {
 	t.Parallel()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var request struct {
@@ -51,10 +51,6 @@ func TestCopilotRetainsAccountAgentScopeAPI(t *testing.T) {
 	}
 	if !response.GetCopilot().GetAiAgentMode().GetEnabled() {
 		t.Fatal("AI agent mode response lost")
-	}
-	// The released response type/getter remains available even though it is no longer requested.
-	if response.GetCopilot().GetGetAccountAgentScope() != nil {
-		t.Fatal("omitted account agent scope should be nil")
 	}
 	input := cato_models.CopilotUpdateAccountAgentScopeInput{Enabled: true}
 	_, err = client.CopilotUpdateAccountAgentScope(context.Background(), "123", input)

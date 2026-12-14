@@ -1,0 +1,13 @@
+query groupsCustomCategoryToGroupsMapping($accountId: ID!, $pagingInput: PagingInput!) {
+	groups(accountId: $accountId) {
+		customCategoryToGroupsMapping(paging: $pagingInput) {
+			items {
+				customCategoryId
+				customCategoryName
+				groupId
+				groupName
+				groupAvailable
+			}
+		}
+	}
+}

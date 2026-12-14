@@ -2324,6 +2324,19 @@ type CustomCategoryRef implements ObjectRef {
   name: String!
 }
 
+type CustomCategoryToGroupsMapping {
+  customCategoryId: ID!
+  customCategoryName: String!
+  groupAvailable: Boolean!
+  groupId: ID!
+  groupName: String
+}
+
+type CustomCategoryToGroupsMappingPayload {
+  items: [CustomCategoryToGroupsMapping!]!
+  paging: PageInfo!
+}
+
 type CustomHeaderAuth implements AuthInterface {
   authType: AuthType!
   name: String!
@@ -3383,6 +3396,7 @@ type GroupsMutations {
 
 """ Queries for reading groups-related information """
 type GroupsQueries {
+  customCategoryToGroupsMapping(paging: PagingInput!, customCategoryIds: [ID!]): CustomCategoryToGroupsMappingPayload!
   group(input: GroupRefInput!): Group @beta
   groupList(input: GroupListInput = {paging:{limit:100,from:0},sort:{name:{direction:ASC,priority:1}}}): GroupListPayload @beta
   whereUsed(input: GroupRefInput!): GroupWhereUsedPayload @beta

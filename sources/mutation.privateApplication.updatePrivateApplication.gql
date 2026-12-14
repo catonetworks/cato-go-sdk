@@ -1,4 +1,4 @@
-mutation privateApplicationUpdatePrivateApplicationFiltered ($accountId: ID!, $updatePrivateApplicationInput: UpdatePrivateApplicationInput!) {
+mutation privateApplicationUpdatePrivateApplication ($accountId: ID!, $updatePrivateApplicationInput: UpdatePrivateApplicationInput!) {
 	privateApplication(accountId: $accountId) {
 		updatePrivateApplication(input: $updatePrivateApplicationInput) {
 			application {
