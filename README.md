@@ -262,8 +262,8 @@ rerun from its new commit. The generated SDK PR records the CLI PR and commit
 dependency and must not merge or tag before that commit reaches CLI `main`.
 
 Operations whose selections omit rollout fields use those selections directly
-under their CLI operation names. Migrate `SiteGeneralDetails` calls to
-`SiteSiteGeneralDetails` and remove the distribution argument from calls to
+under the operation names in `sources/`. The site details method is
+`SiteGeneralDetails`. Remove the distribution argument from calls to
 `HardwareManagement`. Generated response types contain the fields selected by
 each operation.
 

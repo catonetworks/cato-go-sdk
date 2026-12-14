@@ -50,7 +50,7 @@ func TestHardwareManagementUsesCLIOperation(t *testing.T) {
 	}
 }
 
-func TestRolloutDocumentsUseCLIOperationNames(t *testing.T) {
+func TestRolloutDocumentsUseCanonicalOperationNames(t *testing.T) {
 	documents := map[string]string{
 		"mutation privateApplicationCreatePrivateApplication":         PrivateApplicationCreatePrivateApplicationDocument,
 		"mutation privateApplicationUpdatePrivateApplication":         PrivateApplicationUpdatePrivateApplicationDocument,
@@ -64,7 +64,7 @@ func TestRolloutDocumentsUseCLIOperationNames(t *testing.T) {
 		"query hardwareManagement":                                    HardwareManagementDocument,
 		"query privateApplicationPrivateApplication":                  PrivateApplicationPrivateApplicationDocument,
 		"query privateApplicationPrivateApplicationList":              PrivateApplicationPrivateApplicationListDocument,
-		"query siteSiteGeneralDetails":                                SiteSiteGeneralDetailsDocument,
+		"query siteGeneralDetails":                                    SiteGeneralDetailsDocument,
 		"query ztnaAppConnectorZtnaAppConnector":                      ZtnaAppConnectorZtnaAppConnectorDocument,
 		"query ztnaAppConnectorZtnaAppConnectorList":                  ZtnaAppConnectorZtnaAppConnectorListDocument,
 	}
@@ -74,7 +74,7 @@ func TestRolloutDocumentsUseCLIOperationNames(t *testing.T) {
 			t.Errorf("document begins with %q, want %q", firstLine, declaration)
 		}
 	}
-	if strings.Contains(SiteSiteGeneralDetailsDocument, "siteBandwidthLimit") {
+	if strings.Contains(SiteGeneralDetailsDocument, "siteBandwidthLimit") {
 		t.Error("site query selects rollout field siteBandwidthLimit")
 	}
 }

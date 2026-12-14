@@ -741,7 +741,7 @@ type CatoClient interface {
 	SiteSecondaryGCPVSocket(ctx context.Context, accountID string, secondaryGCPVSocketInput cato_models.SecondaryGCPVSocketInput, interceptors ...clientv2.RequestInterceptor) (*SiteSecondaryGCPVSocket, error)
 	SiteSiteBackhauling(ctx context.Context, accountID string, siteRefInput cato_models.SiteRefInput, interceptors ...clientv2.RequestInterceptor) (*SiteSiteBackhauling, error)
 	SiteSiteBgpStatus(ctx context.Context, accountID string, siteBgpStatusInput cato_models.SiteBgpStatusInput, interceptors ...clientv2.RequestInterceptor) (*SiteSiteBgpStatus, error)
-	SiteSiteGeneralDetails(ctx context.Context, siteRefInput cato_models.SiteRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteSiteGeneralDetails, error)
+	SiteGeneralDetails(ctx context.Context, siteRefInput cato_models.SiteRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteGeneralDetails, error)
 	SiteSocketConfiguration(ctx context.Context, siteSocketConfigurationInput cato_models.SiteSocketConfigurationInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteSocketConfiguration, error)
 	SiteSocketAddOnCardList(ctx context.Context, accountID string, siteSocketAddOnCardListInput cato_models.SiteSocketAddOnCardListInput, interceptors ...clientv2.RequestInterceptor) (*SiteSocketAddOnCardList, error)
 	SiteSocketInterface(ctx context.Context, accountID string, siteSocketInterfaceInput cato_models.SiteSocketInterfaceInput, interceptors ...clientv2.RequestInterceptor) (*SiteSocketInterface, error)
@@ -377442,25 +377442,25 @@ func (t *SiteSiteBgpStatus_Site) GetSiteBgpStatus() *SiteSiteBgpStatus_Site_Site
 	return t.SiteBgpStatus
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site struct {
+type SiteGeneralDetails_Site_SiteGeneralDetails_Site struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site) GetID() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_Site) GetID() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_Site{}
 	}
 	return t.ID
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site) GetName() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_Site) GetName() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_Site{}
 	}
 	return t.Name
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation struct {
+type SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation struct {
 	Address     *string "json:\"address,omitempty\" graphql:\"address\""
 	CityName    *string "json:\"cityName,omitempty\" graphql:\"cityName\""
 	CountryCode string  "json:\"countryCode\" graphql:\"countryCode\""
@@ -377468,190 +377468,190 @@ type SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation struct {
 	Timezone    string  "json:\"timezone\" graphql:\"timezone\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetAddress() *string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetAddress() *string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
 	}
 	return t.Address
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetCityName() *string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetCityName() *string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
 	}
 	return t.CityName
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetCountryCode() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetCountryCode() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
 	}
 	return t.CountryCode
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetStateCode() *string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetStateCode() *string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
 	}
 	return t.StateCode
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetTimezone() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation) GetTimezone() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation{}
 	}
 	return t.Timezone
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary struct {
+type SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary) GetID() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary) GetID() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary{}
 	}
 	return t.ID
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary) GetName() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary) GetName() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary{}
 	}
 	return t.Name
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary struct {
+type SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary struct {
 	ID   string "json:\"id\" graphql:\"id\""
 	Name string "json:\"name\" graphql:\"name\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary) GetID() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary) GetID() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary{}
 	}
 	return t.ID
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary) GetName() string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary) GetName() string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary{}
 	}
 	return t.Name
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload struct {
-	PreferredOnly bool                                                                                                    "json:\"preferredOnly\" graphql:\"preferredOnly\""
-	Primary       *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary   "json:\"primary,omitempty\" graphql:\"primary\""
-	Secondary     *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary "json:\"secondary,omitempty\" graphql:\"secondary\""
+type SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload struct {
+	PreferredOnly bool                                                                                                "json:\"preferredOnly\" graphql:\"preferredOnly\""
+	Primary       *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary   "json:\"primary,omitempty\" graphql:\"primary\""
+	Secondary     *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary "json:\"secondary,omitempty\" graphql:\"secondary\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload) GetPreferredOnly() bool {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload) GetPreferredOnly() bool {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload{}
 	}
 	return t.PreferredOnly
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload) GetPrimary() *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload) GetPrimary() *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Primary {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload{}
 	}
 	return t.Primary
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload) GetSecondary() *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload) GetSecondary() *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload_Secondary {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload{}
 	}
 	return t.Secondary
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours struct {
+type SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours struct {
 	FromTimeMinuteOffset *int64                  "json:\"fromTimeMinuteOffset,omitempty\" graphql:\"fromTimeMinuteOffset\""
 	Override             bool                    "json:\"override\" graphql:\"override\""
 	ToTimeMinuteOffset   *int64                  "json:\"toTimeMinuteOffset,omitempty\" graphql:\"toTimeMinuteOffset\""
 	WorkingDays          []cato_models.DayOfWeek "json:\"workingDays\" graphql:\"workingDays\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetFromTimeMinuteOffset() *int64 {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetFromTimeMinuteOffset() *int64 {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
 	}
 	return t.FromTimeMinuteOffset
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetOverride() bool {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetOverride() bool {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
 	}
 	return t.Override
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetToTimeMinuteOffset() *int64 {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetToTimeMinuteOffset() *int64 {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
 	}
 	return t.ToTimeMinuteOffset
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetWorkingDays() []cato_models.DayOfWeek {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours) GetWorkingDays() []cato_models.DayOfWeek {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours{}
 	}
 	return t.WorkingDays
 }
 
-type SiteSiteGeneralDetails_Site_SiteGeneralDetails struct {
-	Description                                   *string                                                                                       "json:\"description,omitempty\" graphql:\"description\""
-	DisableACLForSip                              bool                                                                                          "json:\"disableAclForSip\" graphql:\"disableAclForSip\""
-	PreferredPopLocationSiteGeneralDetailsPayload *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload "json:\"preferredPopLocationSiteGeneralDetailsPayload,omitempty\" graphql:\"preferredPopLocationSiteGeneralDetailsPayload\""
-	Site                                          SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site                                           "json:\"site\" graphql:\"site\""
-	SiteLocation                                  SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation                                   "json:\"siteLocation\" graphql:\"siteLocation\""
-	SiteType                                      cato_models.SiteType                                                                          "json:\"siteType\" graphql:\"siteType\""
-	WorkingHours                                  *SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours                                  "json:\"workingHours,omitempty\" graphql:\"workingHours\""
+type SiteGeneralDetails_Site_SiteGeneralDetails struct {
+	Description                                   *string                                                                                   "json:\"description,omitempty\" graphql:\"description\""
+	DisableACLForSip                              bool                                                                                      "json:\"disableAclForSip\" graphql:\"disableAclForSip\""
+	PreferredPopLocationSiteGeneralDetailsPayload *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload "json:\"preferredPopLocationSiteGeneralDetailsPayload,omitempty\" graphql:\"preferredPopLocationSiteGeneralDetailsPayload\""
+	Site                                          SiteGeneralDetails_Site_SiteGeneralDetails_Site                                           "json:\"site\" graphql:\"site\""
+	SiteLocation                                  SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation                                   "json:\"siteLocation\" graphql:\"siteLocation\""
+	SiteType                                      cato_models.SiteType                                                                      "json:\"siteType\" graphql:\"siteType\""
+	WorkingHours                                  *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours                                  "json:\"workingHours,omitempty\" graphql:\"workingHours\""
 }
 
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetDescription() *string {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetDescription() *string {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return t.Description
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetDisableACLForSip() bool {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetDisableACLForSip() bool {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return t.DisableACLForSip
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetPreferredPopLocationSiteGeneralDetailsPayload() *SiteSiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetPreferredPopLocationSiteGeneralDetailsPayload() *SiteGeneralDetails_Site_SiteGeneralDetails_PreferredPopLocationSiteGeneralDetailsPayload {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return t.PreferredPopLocationSiteGeneralDetailsPayload
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetSite() *SiteSiteGeneralDetails_Site_SiteGeneralDetails_Site {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetSite() *SiteGeneralDetails_Site_SiteGeneralDetails_Site {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return &t.Site
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetSiteLocation() *SiteSiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetSiteLocation() *SiteGeneralDetails_Site_SiteGeneralDetails_SiteLocation {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return &t.SiteLocation
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetSiteType() *cato_models.SiteType {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetSiteType() *cato_models.SiteType {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return &t.SiteType
 }
-func (t *SiteSiteGeneralDetails_Site_SiteGeneralDetails) GetWorkingHours() *SiteSiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours {
+func (t *SiteGeneralDetails_Site_SiteGeneralDetails) GetWorkingHours() *SiteGeneralDetails_Site_SiteGeneralDetails_WorkingHours {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site_SiteGeneralDetails{}
+		t = &SiteGeneralDetails_Site_SiteGeneralDetails{}
 	}
 	return t.WorkingHours
 }
 
-type SiteSiteGeneralDetails_Site struct {
-	SiteGeneralDetails *SiteSiteGeneralDetails_Site_SiteGeneralDetails "json:\"siteGeneralDetails,omitempty\" graphql:\"siteGeneralDetails\""
+type SiteGeneralDetails_Site struct {
+	SiteGeneralDetails *SiteGeneralDetails_Site_SiteGeneralDetails "json:\"siteGeneralDetails,omitempty\" graphql:\"siteGeneralDetails\""
 }
 
-func (t *SiteSiteGeneralDetails_Site) GetSiteGeneralDetails() *SiteSiteGeneralDetails_Site_SiteGeneralDetails {
+func (t *SiteGeneralDetails_Site) GetSiteGeneralDetails() *SiteGeneralDetails_Site_SiteGeneralDetails {
 	if t == nil {
-		t = &SiteSiteGeneralDetails_Site{}
+		t = &SiteGeneralDetails_Site{}
 	}
 	return t.SiteGeneralDetails
 }
@@ -403624,13 +403624,13 @@ func (t *SiteSiteBgpStatus) GetSite() *SiteSiteBgpStatus_Site {
 	return &t.Site
 }
 
-type SiteSiteGeneralDetails struct {
-	Site SiteSiteGeneralDetails_Site "json:\"site\" graphql:\"site\""
+type SiteGeneralDetails struct {
+	Site SiteGeneralDetails_Site "json:\"site\" graphql:\"site\""
 }
 
-func (t *SiteSiteGeneralDetails) GetSite() *SiteSiteGeneralDetails_Site {
+func (t *SiteGeneralDetails) GetSite() *SiteGeneralDetails_Site {
 	if t == nil {
-		t = &SiteSiteGeneralDetails{}
+		t = &SiteGeneralDetails{}
 	}
 	return &t.Site
 }
@@ -481213,7 +481213,7 @@ func (c *Client) SiteSiteBgpStatus(ctx context.Context, accountID string, siteBg
 	return &res, nil
 }
 
-const SiteSiteGeneralDetailsDocument = `query siteSiteGeneralDetails ($siteRefInput: SiteRefInput!, $accountId: ID!) {
+const SiteGeneralDetailsDocument = `query siteGeneralDetails ($siteRefInput: SiteRefInput!, $accountId: ID!) {
 	site(accountId: $accountId) {
 		siteGeneralDetails(site: $siteRefInput) {
 			site {
@@ -481252,14 +481252,14 @@ const SiteSiteGeneralDetailsDocument = `query siteSiteGeneralDetails ($siteRefIn
 }
 `
 
-func (c *Client) SiteSiteGeneralDetails(ctx context.Context, siteRefInput cato_models.SiteRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteSiteGeneralDetails, error) {
+func (c *Client) SiteGeneralDetails(ctx context.Context, siteRefInput cato_models.SiteRefInput, accountID string, interceptors ...clientv2.RequestInterceptor) (*SiteGeneralDetails, error) {
 	vars := map[string]any{
 		"siteRefInput": siteRefInput,
 		"accountId":    accountID,
 	}
 
-	var res SiteSiteGeneralDetails
-	if err := c.Client.Post(ctx, "siteSiteGeneralDetails", SiteSiteGeneralDetailsDocument, &res, vars, interceptors...); err != nil {
+	var res SiteGeneralDetails
+	if err := c.Client.Post(ctx, "siteGeneralDetails", SiteGeneralDetailsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -485460,7 +485460,7 @@ var DocumentOperationNames = map[string]string{
 	SiteSecondaryGCPVSocketDocument:                   "siteSecondaryGcpVSocket",
 	SiteSiteBackhaulingDocument:                       "siteSiteBackhauling",
 	SiteSiteBgpStatusDocument:                         "siteSiteBgpStatus",
-	SiteSiteGeneralDetailsDocument:                    "siteSiteGeneralDetails",
+	SiteGeneralDetailsDocument:                        "siteGeneralDetails",
 	SiteSocketConfigurationDocument:                   "siteSocketConfiguration",
 	SiteSocketAddOnCardListDocument:                   "siteSocketAddOnCardList",
 	SiteSocketInterfaceDocument:                       "siteSocketInterface",

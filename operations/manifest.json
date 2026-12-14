@@ -11156,12 +11156,12 @@
       "key": "query.site.siteGeneralDetails",
       "kind": "query",
       "sdk_file": "sources/query.site.siteGeneralDetails.gql",
-      "sdk_name": "siteSiteGeneralDetails",
+      "sdk_name": "siteGeneralDetails",
       "variables": [
         "siteRefInput",
         "accountId"
       ],
-      "document_sha256": "ef75438a927ed82b5a6d3c7244f908caa4f016952125e68f9cb5db2441e06700",
+      "document_sha256": "d62185e45b96ff87f070bbaef4d57cb4e8565dbbfc006f898001855f7524dc78",
       "cli_file": "queryPayloads/query.site.siteGeneralDetails.txt",
       "cli_name": "siteSiteGeneralDetails",
       "cli_sha256": "06b02b00764a090908ae6bd9d576987cc26cfd0f5ae1cc0dfbab666a5605ee90",
