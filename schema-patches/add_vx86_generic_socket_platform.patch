@@ -1,11 +1,9 @@
 --- a/cato_api.graphqls
 +++ b/cato_api.graphqls
-@@ -16448,8 +16448,9 @@
- enum SocketPlatform {
-   AWS1500
-   AZ1500
+@@ -25019,6 +25019,7 @@
    ESX1500
    GCP1500
+   OCI1500
 +  VX86_GENERIC
    X1500
    X1500B_BR2

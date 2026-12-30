@@ -1,9 +1,9 @@
 --- a/cato_api.graphqls
 +++ b/cato_api.graphqls
-@@ -5910,10 +5910,14 @@
- }
+@@ -7057,11 +7057,15 @@
  
  type RBACMutations {
+   adminRoles: RbacAdminRolesMutations!
 +  addRbacAssignments(input: AddRbacAssignmentsInput!): AddRbacAssignmentsPayload! @beta
 +  updateRbacAssignment(input: UpdateRbacAssignmentInput!): UpdateRbacAssignmentPayload! @beta
 +  removeRbacAssignment(input: RemoveRbacAssignmentInput!): RemoveRbacAssignmentPayload! @beta
@@ -11,14 +11,15 @@
  }
  
  type RBACQueries {
+   adminRoles: RbacAdminRolesQueries!
 +  rbacAssignmentList(input: RBACAssignmentListInput!): RBACAssignmentListPayload @beta
    roleManagement: RoleManagementQueries!
  }
  
-@@ -20386,3 +20390,159 @@
+@@ -26042,4 +26046,126 @@
+ 
  """ Possible result types for value. """
  union Value = DateValue | Entity | StringValue
- 
 +
 +
 +input AddRbacAssignmentsInput {
@@ -39,48 +40,15 @@
 +    paging: PageInfo!
 +}
 +
-+enum AdminDataObfuscationStatus {
-+    OBFUSCATED,
-+    UNOBFUSCATED,
-+    DISABLED
-+}
-+
 +type AllowedEntityType {
 +    id: ID!
 +    type: AuthorizedEntityType!
 +    name: String
 +}
 +
-+type AuthorizedEntity {
-+    id: ID!
-+    type: AuthorizedEntityType!
-+    name: String
-+    action: RBACAction!
-+}
-+
-+input AuthorizedEntityRefInput {
-+    type: AuthorizedEntityType!
-+    ref: ObjectRefInput!
-+    action: RBACAction!
-+}
-+
-+enum AuthorizedEntityType {
-+    SITE,
-+    USERSGROUP,
-+    GROUP,
-+    SYSTEMGROUP,
-+    WAN_FIREWALL_POLICY,
-+    INTERNET_FIREWALL_POLICY,
-+}
-+
 +type AuthorizedEntityV2 {
 +    isEditable: Boolean!
 +    entity: AllowedEntityType
-+}
-+
-+input ObjectRefInput{
-+    input: String!
-+    by: ObjectRefBy! = ID # default ref by id
 +}
 +
 +type RBACAssignment {
@@ -126,7 +94,7 @@
 +        }
 +    }
 +}
-+
+ 
 +type RBACAssignmentListPayload {
 +    "List of RBAC Assignments"
 +    items: [RBACAssignment!]!

@@ -17,3 +17,7 @@ SDK-only canonical operations; existing CLI provenance is retained.
 Two SDK-only role read projections include namespace/paging typename markers to
 distinguish absent objects from malformed non-null namespaces without changing
 existing operation documents.
+
+`AdminDataObfuscationStatus`, `AuthorizedEntity`, `AuthorizedEntityRefInput`,
+`AuthorizedEntityType` and `ObjectRefInput` are published upstream (with the
+`rbac.adminRoles` API) and are no longer defined by the patch.
